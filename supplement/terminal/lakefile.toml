@@ -1,0 +1,45 @@
+name = "terminal"
+version = "0.1.0"
+defaultTargets = ["Terminal"]
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+[[lean_lib]]
+name = "Terminal"
+[[lean_lib]]
+name = "CausalCore"
+[[lean_lib]]
+name = "AgeLadder"
+[[lean_lib]]
+name = "RCMinimax"
+[[lean_lib]]
+name = "FilterDiameter"
+[[lean_lib]]
+name = "LayerCollision"
+[[lean_lib]]
+name = "RCFull"
+[[lean_lib]]
+name = "RCProduct"
+[[lean_lib]]
+name = "PowerLawFilter"
+[[lean_lib]]
+name = "BoundedRealInput"
+[[lean_lib]]
+name = "ComputableDecoders"
+[[lean_lib]]
+name = "RandomizedCheckpoint"
+[[lean_lib]]
+name = "RandomizedLower"
+[[lean_lib]]
+name = "KernelCore"
+[[lean_lib]]
+name = "GeneralKernel"
+[[lean_lib]]
+name = "ExtremalGeometry"
+[[lean_lib]]
+name = "CompositionalNetwork"
+[[lean_lib]]
+name = "PositiveAdjointODE"
+[[lean_lib]]
+name = "MonotoneFixpointVerify"

@@ -1,0 +1,89 @@
+\section{What a Label Can Remember}\label{sec:labels}\label{sec:foundations-equiv}
+
+Before studying specific dynamics or filters, we isolate the minimal set-theoretic mechanism deciding when finite histories can share a checkpoint label. This foundation requires only a correctness relation $\mathrm{ok}$ (derived from feasible sets and metric tolerance), an update rule, and explicit knowledge of which clock values are visible at update and readout. Neither positivity, linearity, nor stationarity enters here.
+
+\subsection{Valid-answer sets, \texttt{FutureCompat}, and closed covers}\label{sec:valid-answers-covers}
+
+Given a correctness tolerance $e\ge 0$ in output metric space $(\mathcal{Y},d)$ and feasible set $Y(w)\subseteq\mathcal{Y}$ (Eq.~\eqref{eq:feasible-set}), define the \emph{set of valid answers} after prefix~$w$ by
+\begin{equation}
+J_e(w) = \bigcap_{y\in Y(w)} \overline{B}(y,e)\,.
+\label{eq:valid-answers}
+\end{equation}
+For bounded nonempty scalar fibers,
+$J_e(w)=[\sup Y(w)-e,\,\inf Y(w)+e]$, empty if $2e<\operatorname{diam}Y(w)$. Thus a wider fiber leaves a narrower interval of valid answers (Figure~\ref{fig:cover-piercing}(a)). In other metrics $D/2$ can underestimate~\eqref{eq:full-history-radius}. For the three vertices $z_i$ of a unit equilateral triangle in the Euclidean plane with centroid $g$, the mean squared distance from $y$ is $\|y-g\|^2+1/3$. The largest squared distance is at least this mean, with equality at $g$. A constant fiber of these vertices therefore has $D=1$ and $E_\infty=1/\sqrt{3}$, so $e=0.55$ is infeasible.
+
+Two histories $v,w\in\mathcal{U}^*$ are \emph{future-compatible} under correctness relation $\mathrm{ok}\colon\mathcal{U}^*\times\mathcal{Y}\to\mathrm{Prop}$ (for instance, $\mathrm{ok}(w,y)\iff y\in J_e(w)$) if every shared future continuation admits one common valid prediction:
+\begin{equation}
+\mathrm{FutureCompat}_{\mathrm{ok}}(v,w) \iff \forall x\in\mathcal{U}^*,\ \exists y\in\mathcal{Y},\ \mathrm{ok}(vx,y)\wedge \mathrm{ok}(wx,y)\,.
+\label{eq:future-compat}
+\end{equation}
+The relation is symmetric. For a single history,
+\[
+ \mathrm{FutureCompat}_{\mathrm{ok}}(w,w)
+ \iff \forall x\in\mathcal U^*,\ \exists y\in\mathcal Y,\ \mathrm{ok}(wx,y).
+\]
+Taking the empty continuation shows that global reflexivity is equivalent to feasibility at every history. For example, a continuation with $Y(wx)=\{0,2\}$ at $e=1/2$ defeats self-compatibility of $w$. Even with feasibility, compatibility can fail transitivity~\cite{paull}. Three histories with constant future answer intervals $[0,1]$, $[1,2]$ and $[2,3]$ illustrate the distinction from Nerode congruence~\cite{nerode} and probabilistic causal states~\cite{crutchfieldyoung1989,shalizi}. The equivalence below imposes coherence directly. The self-compatibility criterion is formalized in \texttt{CausalCore.lean} as \texttt{Checkpoint.futureCompat\_self\_iff}.
+
+\begin{theorem}[Master history-compression equivalence and closed covers]\label{thm:history-equiv}
+Fix specification $\mathrm{ok}\colon\mathcal{U}^*\times\mathcal{Y}\to\mathrm{Prop}$ and integer $K\ge 1$ (\texttt{CausalCore.lean}).
+\begin{enumerate}
+\item (Shift-aligned future incompatibility.) Let $A$ be a $K$-state time-varying checkpoint machine with clock sequence $c\colon\mathbb{N}\to\mathcal{C}$ satisfying $\mathrm{ok}$. Any family $\{w_0,\dots,w_{m-1}\}\subset\mathcal{U}^*$ of pairwise future-incompatible prefixes that are shift-aligned to a common future clock stream $t_0\in\mathbb{N}$,
+\begin{equation*}
+\forall i<m,\ \forall s\ge 0,\qquad c(|w_i|+s) = c(t_0+s)\,,
+\end{equation*}
+satisfies $m\le K$. In particular, pairwise future-incompatible autonomous witnesses or equal-length clocked witnesses ($|w_i|=t_0$) satisfy $m\le K$, and so do equal-phase witnesses of a $P$-periodic clock ($|w_i|\equiv t_0\pmod P$).
+\item (Autonomous partition equivalence.) An autonomous $K$-state sequential predictor solving $\mathrm{ok}$ exists if and only if $\mathcal{U}^*$ admits a partition $\Pi\colon\mathcal{U}^*\to\mathrm{Fin}\,K$ that is transition-closed ($\Pi(v)=\Pi(w)\implies \Pi(vu)=\Pi(wu)$ for all $u\in\mathcal{U}$) and readout-coherent ($\forall q\in\mathrm{Fin}\,K,\ \exists y_q\in\mathcal{Y},\ \forall w\in \Pi^{-1}(q),\ \mathrm{ok}(w,y_q)$).
+\item (Closed covers on finite information graphs.) Suppose a finite reachable information state set~$X$ with initial state $x_0$, deterministic update $F\colon X\times\mathcal{U}\to X$, and compatible output sets $\{Y_x\}_{x\in X}$ captures all history constraints. Then an autonomous $K$-label predictor meeting metric tolerance~$\varepsilon$ exists if and only if there exist at most~$K$ possibly overlapping subsets $C_s\subseteq X$ covering $X$, decoder centers $g_s\in\mathcal{Y}$, and successors $\tau(s,u)$ obeying
+\begin{equation}
+\bigcup_{x\in C_s} Y_x \subseteq \overline{B}(g_s,\varepsilon)\,,\qquad F(C_s,u)\subseteq C_{\tau(s,u)}\qquad\text{for all }s,u\,.
+\label{eq:closed-cover}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For~(1) (\texttt{Checkpoint.incompat\_clique\_lower}), if two shift-aligned prefixes $w_i,w_j$ landed at the same state $s\in\mathrm{Fin}\,K$, agreement of all future clock values $c(|w_i|+s)=c(t_0+s)=c(|w_j|+s)$ implies by induction (\texttt{Checkpoint.run\_clock\_congr}) that every common suffix~$x$ reaches the same state and outputs the same prediction~$y$, contradicting $\neg\mathrm{FutureCompat}_{\mathrm{ok}}(w_i,w_j)$. (Notice equality of current clock phase $c(|w_i|)=c_0$ alone is strictly too weak: a one-state machine outputting the clock itself separates any two prefixes whose clocks diverge one step later.) For~(2) (\texttt{Checkpoint.autonomous\_history\_compression\_iff}), reached autonomous states induce a transition-closed readout-coherent partition, and conversely advancing block indices simulates the machine. For~(3) (paper proof, checked over finite models by Z3 SMT~\cite{z3}), letting $C_s$ collect states reached under label~$s$ gives the forward cover, while initializing at $s_0$ with $x_0\in C_{s_0}$ preserves $x_t\in C_{s_t}$ by induction along~\eqref{eq:closed-cover}. Overlap between subsets $C_s$ permits distinct histories landing at the same $x\in X$ to carry distinct checkpoint labels.
+\end{proof}
+
+Over finite alphabets and rational scalar intervals $Y_x=[L_x,U_x]$, Theorem~\ref{thm:history-equiv}(3) yields an exact Boolean--linear real arithmetic SAT/SMT formulation ($\bigvee_s b_{xs}$, $b_{xs}\implies U_x-\varepsilon\le g_s\le L_x+\varepsilon$, and $\bigvee_{t=1}^K \bigwedge_{x\in X}(b_{xs}\implies b_{F(x,u),t})$). The separation between overlapping covers and disjoint state partitions appears cleanly on a bounded integer integrator.
+
+\begin{corollary}[Saturating integrator]\label{thm:saturating-integrator}
+Consider an integer accumulator on $[0,M]$ ($M\ge 0$), initialized at $0$ and shifted by $u_t\in\{-1,1\}$ with clipping to $[0,M]$. For every tolerance $\varepsilon\ge 0$, set $r=\min\{M,\lfloor 2\varepsilon\rfloor\}$. The exact minimum number of autonomous persistent labels is $K^*_{\mathrm{aut}}(\varepsilon)=M-r+1$. By contrast, any predictor whose labels form a disjoint transition-closed partition of physical states $\{0,\dots,M\}$ requires all $M+1$ labels whenever $\varepsilon<M/2$.
+\end{corollary}
+\begin{proof}
+Covering $[0,M]$ by overlapping intervals $[i,i+r]$ ($0\le i\le M-r$) with midpoint readout and clipped shift $i\mapsto\min(M-r,\max(0,i+u))$ preserves cover membership~\eqref{eq:closed-cover} (illustrated for $M=4,\varepsilon=1$ in Figure~\ref{fig:cover-piercing}(b)). Conversely, if states collide along $1^i$ and $1^j$ ($0\le i<j\le M-r$), pumping $1^{j-i}$ saturates at~$M$ while holding label~$i$, separating outputs by $M-i>2\varepsilon$ via Theorem~\ref{thm:history-equiv}(1). Under disjoint partitioning, equality $q_x=q_y$ ($x<y$) propagates by $x$ then $y-x-1$ decrements down to $\{0,1\}$, collapsing $[0,M]$ into one block of radius~$M/2$.
+\end{proof}
+
+\input{figures/cover_piercing_figure}
+
+\subsection{Present-answer packing and ordered-chain interval piercing}\label{sec:piercing}
+
+Theorem~\ref{thm:history-equiv}(1) provides our \emph{future-incompatibility} lower-bound mechanism. The second converse mechanism requires only \emph{present-answer packing}: at any single common readout phase $c_0$, $m$ histories $\{w_0,\dots,w_{m-1}\}$ whose valid-answer sets $J_e(w_i)$ are pairwise disjoint force distinct outputs at $c_0$ and therefore at least $K\ge m$ persistent labels (\texttt{CausalCore.same\_time} applying \texttt{Terminal.chain\_criterion}). For scalar targets with compact constraint $(z,y)\in\mathcal{P}$ ($a(z)=\min\{y : (z,y)\in\mathcal{P}\}$, $b(z)=\max\{y : (z,y)\in\mathcal{P}\}$), interval piercing~\cite{piercing} turns present-answer disjointness into an exact minimax characterization.
+
+\begin{theorem}[Scalar interval piercing and geometric uncertain-gain law]\label{thm:chain-gain}
+Let $\mathcal{P}$ be a nonempty compact set of observation--target pairs $(z,y)$ with scalar target $y\in\mathbb{R}$, and fix $K\ge 1$ labels (\texttt{Terminal.lean}).
+\begin{enumerate}
+\item (Ordered-chain criterion.) A deterministic $K$-label decoder achieves worst-case error at most~$e$ if and only if no $(K+1)$-point chain $(z_0,\dots,z_K)$ with $p_i\le q_i$, $(z_i,p_i),(z_i,q_i)\in\mathcal{P}$ satisfies $q_{i+1}-p_i > 2e$ for all $0\le i<K$. Equivalently, minimax error obeys $2E_K = \max d$ subject to those constraints; for bounded rational polyhedra, this yields a finite linear program.
+\item (Gain-uncertain instrument.) When $0\le z\le 1$ and $rz\le y\le z$ ($0\le r<1$), the exact minimax error is
+\begin{equation}
+E_K = \frac{1-r}{2(1-r^K)}\,,
+\label{eq:gain-minimax}
+\end{equation}
+attained by geometric bin endpoints $t_i=(1-r^i)/(1-r^K)$ ($0\le i\le K$).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Error~$e$ holds iff the finite center set hits every fiber interval $J_e(z)=[b(z)-e,\,a(z)+e]$. The Lean core \texttt{Terminal.chain\_criterion} proves this equivalence for arbitrary finite subsets of~$\mathcal{P}$, after which compactness transfers greedy right-endpoint piercing to arbitrary compact $\mathcal{P}$ and bounded rational polyhedra translate maximal chain separation into one LP. Substituting $t_{i+1}=rt_i+2E_K$ telescopes geometrically to~\eqref{eq:gain-minimax}, matching the $(K+1)$-point chain on $z_i=t_i$.
+\end{proof}
+
+At $r=1/2$,~\eqref{eq:gain-minimax} yields excess $1/[4(2^K-1)]$ above intrinsic error $1/4$ ($11$ labels for $1/4096$ excess, versus $1{,}024$ uniform bins). On a three-site spatial chain ($v_0,v_1,v_2\in[-1,1]$, $|v_1-v_0|\le 1/4$, $|v_2-v_1|\le 1/2$) observing $(v_0,v_2)$ to estimate $(v_0+v_1+2v_2)/4$, the LP delivers exact optima $17/32$, $19/64$, and $23/128$ at $2,4,8$ labels. Moreover, finite message sizes invert asymptotic sensor rankings: an additive sensor $|z_A-y|\le 1/5$ ($1/5+3/(10K)$) trails a multiplicative sensor $z_B/2\le y\le z_B$ ($2^K/[4(2^K-1)]$) at $K=5$ ($8/31<13/50$) yet beats it at $K=6$ ($1/4<16/63$).
+
+\subsection{Independent known-dynamics branch (\texorpdfstring{$D=0$}{D=0})}\label{sec:known-branch}
+
+When system parameters are completely known ($\Theta=\{\theta_0\}$, so $D=0$ and $\delta=\varepsilon>0$), finite-state equivalence specializes directly to intrinsic state geometry. On binary relaxation filters ($x_t=ax_{t-1}+(1-a)u_t$), suffix trees plus equal-time separated sets pin down the exact state count, while separated similarities and linear state-space systems follow the same upper-cover/lower-packing template using Hutchinson similarity dimension and Kalman rank (developed in full in Appendix~\ref{app:temporal}).
+
+\begin{corollary}[Known binary relaxation]\label{thm:known-rc}
+In $x_t=a x_{t-1}+(1-a)u_t$ ($x_0=0$, $u_t\in\{0,1\}$) with known parameter $0<a\le 1/3$, let $k\ge 0$ be the least integer with $a^k/2\le\varepsilon$. The exact minimum number of autonomous (and clocked) persistent states is~$2^k$ ($k$~bits), whereas zero error requires infinitely many states.
+\end{corollary}
+\begin{proof}
+Retaining the trailing $k$ bits incurs at most $a^k/2\le\varepsilon$. When $k\ge 1$, the $2^{k-1}$ strings of length $k-1$ image $[0,1]$ to intervals separated by at least $a^{k-2}(1-2a)\ge a^{k-1}>2\varepsilon$, and prepending $0^m$ versus $1^m$ splits each leaf interval further by $a^{k-1}(1-a^m)>2\varepsilon$ at common length $m+k-1$ (via Theorem~\ref{thm:history-equiv}(1)).
+\end{proof}

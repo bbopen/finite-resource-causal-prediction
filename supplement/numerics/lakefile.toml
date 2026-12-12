@@ -1,0 +1,24 @@
+name = "numerics"
+version = "0.1.0"
+defaultTargets = ["IEEE754Directed", "PoissonTaylorCert"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[require]]
+name = "floatlib"
+git = "https://github.com/lean-dojo/FloatLib.git"
+rev = "7835e85cafd3cc9af7ebfe194fa36c51f5e7a97c"
+
+[[require]]
+name = "LeanCert"
+git = "https://github.com/alerad/leancert.git"
+rev = "3648da6a619d70fb17db6ae0b2cd478b01e7b20e"
+
+[[lean_lib]]
+name = "IEEE754Directed"
+
+[[lean_lib]]
+name = "PoissonTaylorCert"

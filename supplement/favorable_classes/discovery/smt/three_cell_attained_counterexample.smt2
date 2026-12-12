@@ -1,0 +1,15 @@
+(set-logic QF_LRA)
+(declare-const a Real) (declare-const b Real) (declare-const c Real)
+(declare-const x Real) (declare-const y Real) (declare-const z Real)
+(assert (and (<= (- 1) a 1) (<= (- 1) b 1) (<= (- 1) c 1)))
+(assert (= x (+ (* (/ 3 4) a) (/ y 4))))
+(assert (= y (+ (/ b 2) (/ x 4) (/ z 4))))
+(assert (= z (+ (* (/ 3 4) c) (/ y 4))))
+; Sensor reads a,b. Exact retained influence is 11/14.
+(define-fun m () Real (+ (* (/ 3 14) a) (* (/ 4 7) b)))
+(define-fun decode () Real
+ (ite (< m (- (/ 11 28))) (- (/ 33 56)) (ite (< m 0) (- (/ 11 56))
+ (ite (< m (/ 11 28)) (/ 11 56) (/ 33 56)))))
+(define-fun err () Real (ite (>= y decode) (- y decode) (- decode y)))
+(assert (= err (/ 23 56)))
+(check-sat)

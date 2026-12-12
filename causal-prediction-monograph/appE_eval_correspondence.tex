@@ -1,0 +1,387 @@
+\section{Empirical Evaluation, Solver Protocol, and Claim Correspondence}\label{app:eval-correspondence}\label{app:correspondence}\label{sec:eval}
+
+This appendix presents the complete experimental protocol, PDE and quantitative verification tables, exactness audit, fairness disclosures, bottleneck decomposition, Z3 SMT obligations, and full claim-by-claim correspondence to Lean~4, SMT, Python, and C++/CUDA artifacts.
+
+\subsection{Hardware testbed and cold-process shootout protocol}\label{sec:eval-protocol}
+
+All live PDE timings and head-to-head quantitative benchmarks executed sequentially with zero concurrent CPU or GPU contention on a $20$-core \texttt{aarch64} workstation (\texttt{ARM} Cortex-X925/A725, $120.28\text{ GiB}$ RAM) equipped with an \texttt{NVIDIA RTX Spark N1X} GPU ($6{,}144$-core Blackwell architecture). To ensure fair accounting without persistent daemon warmups, \texttt{qvbs-verify/sota\_bench.py} spawns a fresh isolated process group for every \texttt{(tool, benchmark)} pair under a uniform $180\text{ s}$ cutoff (\texttt{SIGKILL} on expiration) and reports both cumulative \texttt{OK} runtime and mean \texttt{PAR-2} score (penalizing every \texttt{TIMEOUT}, \texttt{UNCONVERGED}, \texttt{UNSUPPORTED}, or \texttt{ERROR} outcome at $2\times 180=360\text{ s}$).
+
+Comparator configurations exercise official sound and default modes~\cite{budde2021,andriushchenko2025}: Storm~2.0.0 sparse default (\texttt{force\_soundness=False}), Storm~2.0.0 sparse sound (\texttt{force\_soundness=True}), Storm~2.0.0 Sylvan decision-diagram symbolic sound ($20$ threads, $11$-case structured/explicit subset), Storm~2.0.0 exact rational (\texttt{force\_exact=True}, $8$-case subset), \texttt{mcsta} v3.1.315 default (\texttt{-S Memory}), and \texttt{mcsta} v3.1.315 Optimistic Value Iteration (\texttt{-{-}alg OptimisticValueIteration -W 1e-6 -S Memory})~\cite{hartmannskaminski2020}. On \texttt{aarch64}, \texttt{mcsta} executes standard nearest-mode binary64 arithmetic because x86 \texttt{-{-}fpu Safe} is unavailable on ARM64 (noted explicitly in Section~\ref{sec:eval-exactness}).
+
+\subsection{Continuous-time \texttt{Heat3D} and heterogeneous conductivity PDEs}\label{sec:eval-heat3d}
+
+To test Theorem~\ref{thm:ode-multistep-continuous} on high-dimensional continuous-time benchmarks from ARCH-COMP~\cite{althoff2024}, we discretize the linear 3D heat equation on $m\times m\times m$ uniform grids ($N=m^3\in[125,10^6]$) over $t\in[0,40]$, with diffusivity $\alpha=0.01$, mesh spacing $\Delta x=1/(m+1)$, interior conductance $a=(m+1)^2/100$, five adiabatic homogeneous Neumann faces, and convective Robin cooling $\mathrm{rob}=(m+1)^2/(100(2m+3))$ along $x=m-1$ (\texttt{build\_heat3d\_csr} in \texttt{heat3d-verify/\allowbreak heat3d\_common.hpp}). Initial temperatures vary over box $[0.9,1.1]$ on $[0,0.4]\times[0,0.2]\times[0,0.1]$ ($z_{\mathrm{hi}}=\lfloor 0.2m\rfloor$ at $m=5$, $\lfloor 0.1m\rfloor$ otherwise; $0$ elsewhere), and $c=e_{x_c}$ queries node $(m/2,m/2,m/2)$ for $\sup_{t\in[0,40],\,x_0\in\Omega_0}(e^{tA}x_0)_{x_c}$. We also construct \texttt{HETERO100} ($m=100$, $N=10^6$), modulating conductances over factors $\{0.5,0.6,\dots,1.5\}\times a$, adding a $0.3\times$ thermal barrier across $x_m\in[45,50]$, $y_m\ge 30$, and imposing $2\,\mathrm{rob}$ Robin cooling at $y=m-1$.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrlrrrrr@{}}
+\toprule
+Case & $N$ & Steps & $K$ & \multicolumn{1}{c}{$[L_{\max}, U_{\max}]$} & Width & \multicolumn{2}{c}{GPU (s)} & \multicolumn{2}{c}{CPU (20 thr, s)} & Mem \\
+\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+ & & & & & & $t_{\mathrm{up}}$ & $t_{\mathrm{tot}}$ & $t_{\mathrm{up}}$ & $t_{\mathrm{tot}}$ & (MB) \\
+\midrule
+\texttt{HEAT01} & $125$ & $20$ & $57$ & $[0.10369885, 0.10369985]$ & $1.00{\times}10^{-6}$ & $0.221$ & $0.226$ & $0.592$ & $0.596$ & $0.0$ \\
+\texttt{HEAT02} & $1{,}000$ & $20$ & $80$ & $[0.02966356, 0.02966456]$ & $1.00{\times}10^{-6}$ & $0.570$ & $0.578$ & $0.576$ & $0.604$ & $0.2$ \\
+\texttt{HEAT03} & $8{,}000$ & $40$ & $102$ & $[0.01716509, 0.01716698]$ & $1.89{\times}10^{-6}$ & $1.167$ & $1.191$ & $1.196$ & $1.251$ & $1.4$ \\
+\texttt{HEAT04} & $125{,}000$ & $40$ & $294$ & $[0.01161179, 0.01161820]$ & $6.41{\times}10^{-6}$ & $3.296$ & $3.636$ & $6.320$ & $8.864$ & $22.6$ \\
+\texttt{HEAT05} & $1{,}000{,}000$ & $80$ & $486$ & $[0.01005442, 0.01008689]$ & $3.25{\times}10^{-5}$ & $28.672$ & $52.931$ & $60.824$ & $117.099$ & $182.0$ \\
+\texttt{HETERO100} & $1{,}000{,}000$ & $80$ & $567$ & $[0.00946368, 0.00948308]$ & $1.94{\times}10^{-5}$ & $33.795$ & $62.622$ & $70.045$ & $135.322$ & $182.0$ \\
+\bottomrule
+\end{tabular}
+\caption{Live same-machine \texttt{Heat3D} continuous-time peak enclosures ($t\in[0,40]$, box initial set, $100\%$ pass rate on GPU and CPU). $t_{\mathrm{up}}$ reports upper enclosure plus branch-and-bound maximization; $t_{\mathrm{tot}}$ adds lower propagation; Mem records CSR and working buffers.}\label{tab:heat3d}
+\end{table}
+
+Table~\ref{tab:heat3d} matches identical directed-rounded intervals across GPU CUDA and $20$-thread OpenMP CPU passes. On million-state \texttt{HEAT05} and \texttt{HETERO100}, box duality maintains widths $3.25\times 10^{-5}$ and $1.94\times 10^{-5}$ in $52.93\text{ s}$ and $62.62\text{ s}$ total using $182.0\text{ MB}$ ($2.21\times$ and $2.16\times$ CPU speedups) while enclosing ARCH-COMP references ($0.10369$, $0.02966$, $0.01716$, $0.01161$, $0.01005$) across every $t\in[0,40]$.
+
+\subsection{Broad QVBS and infinite-state CME bulk campaign}\label{sec:eval-bulk}
+
+Across \texttt{qvbs-verify/\allowbreak bulk\_\allowbreak solve.py} (\texttt{scoreboard.json}; $241$ baseline runs) plus \texttt{exploding\_\allowbreak solve.py} and \texttt{qvbs-verify/\allowbreak symbolic/}, we execute $243$ unmodified model runs across all $51/51$ cached \texttt{ctmc}, \texttt{dtmc}, and \texttt{mdp} families (Table~\ref{tab:qvbs-bulk}). On \texttt{dtmc/bluetooth} ($m_{\mathrm{rec}}=1,2$), pruning via \texttt{restrict-initial} narrows $805{,}306{,}368$ unpruned tuples down to $536{,}870{,}912$ legal initial states; an event-clock quotient and breakpoint scanner~\cite{duflot2006} (\texttt{bluetooth.py}/\texttt{clock.cpp}) checks $524{,}288$ local transitions and solves both reply limits in $1.26\text{ s}$ ($91.6\text{ MiB}$, corroborated by direct microstep replay at all four extremizers in $0.58\text{ s}$): $[2,8229]$ for $m_{\mathrm{rec}}=1$ (matching upstream \texttt{Storm/dd/bisim/exact} $=8229$, while Storm DD runs in $23.19\text{ s}$ and \texttt{mcsta} rejects complex initials in $0.12\text{ s}$) and $[146,16565]$ for $m_{\mathrm{rec}}=2$. Outside the cache, \texttt{ma}/\texttt{pta} models, \texttt{ctmc/cluster/qos4} (unbounded $[t,\infty)$), and larger \texttt{exploding-blocksworld} instances (\texttt{.15}, \texttt{.17}) remain excluded.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Model class / tier & Total runs & \texttt{PASS} & \texttt{FAIL} & \texttt{UNCONVERGED} & \texttt{ERROR} \\
+\midrule
+CTMC (finite \& infinite CME) & $80$ & $80$ & $0$ & $0$ & $0$ \\
+DTMC (explicit, factored, clock) & $45$ & $45$ & $0$ & $0$ & $0$ \\
+MDP (explicit, bounded, policy) & $118$ & $116$ & $0$ & $0$ & $2$ \\
+\midrule
+Campaign total ($51/51$ cached families) & $243$ & $241$ ($99.18\%$) & $0$ & $0$ & $2$ \\
+Adversarial negative controls & $24$ & $24$ rejected & $0$ missed & --- & --- \\
+\bottomrule
+\end{tabular}
+\caption{Outcomes across $243$ strict QVBS/CME checks covering all $51/51$ cached families (\texttt{scoreboard.json} plus \texttt{exploding\_solve.py} and \texttt{qvbs-verify/symbolic/}). Peak sizes: $9{,}174{,}970$ explicit states (\texttt{tireworld.35}), $3.58\times 10^{14}$ symbolic states (\texttt{rabin.10}), and $46{,}167{,}582$ nonzeros (\texttt{mapk\_cascade} $N=7$).}\label{tab:qvbs-bulk}
+\end{table}
+
+Beyond \texttt{bluetooth}, the three hard campaign cases verify cleanly without relaxing malformed-input rejection:
+(i)~\texttt{mdp/boxworld.10-5} ($12$ edges summing to $10000001/10000000$) and \texttt{.20-20} ($240$ edges at $2500001/2500000$, $40$ at $10000001/10000000$) stay strict \texttt{ERROR} rejections on raw JANI inputs; on strictly unit-mass rows, a $120$-state policy achieves $1$ on \texttt{.10-5}, while a $35$-fact delete-relaxed closure eliminates all $20$ goal atoms on \texttt{.20-20} ($P_{\max}=0$), whereas $\pm 10^{-6}$ interval-MDP perturbation ($\delta=666657/10000000$) and exact PPDDL rationals ($1/15,4/5,13/15$) prove $P_{\max}=1$ on both via adaptive interval ranks~\cite{cimatti1998} ($90$/$631$ JANI, $93$/$649$ PPDDL states, $0.11\text{ s}$/$0.03\text{ s}$);
+(ii)~\texttt{mdp/exploding-blocksworld.10} sharpens from $[0.27984939,0.85030560]$ (\texttt{stopped\_verify.py}) to exact $P_{\max}=1458/3125=0.46656$ via BRTDP trials~\cite{mcmahan2005}, delete-relaxed dead-end zeroing~\cite{steinmetz2016}, and Tarjan-SCC solving ($1{,}531$-state witness, $3.97\text{ s}$ offline replay; $511{,}587$ states in $44.61\text{ s}$ pure from-scratch); and
+(iii)~\texttt{ctmc/p53/Steady1} sharpens from $[0,0.99898629]$ to $[0.024266651448, 0.024266695376]$ (exact width $791321305/18014398509481984<4.393\times 10^{-8}$, exterior tail $<2.622\times 10^{-7}$) via exterior Bernstein/Taylor polynomials ($118{,}045$ checks per sign~\cite{gupta2014,kuntz2019}) plus Anderson-accelerated~\cite{walkerni2011} $224^3$ bias tables verified on CPU in $4.36\text{ s}$ ($176\text{ MiB}$). Large peaks include \texttt{tireworld.35} ($9.17\text{M}$ states, $21.08\text{ s}$), \texttt{rabin.10} ($0.014\text{ s}$), \texttt{mapk\_cascade} $N=7$ ($[5.10424426,5.10424445]$ in $57.49\text{ s}$), \texttt{p53/RareEvent1} cap~$165$ ($[0.00560901,0.00560913]$ in $58.68\text{ s}$), \texttt{herman.19/21} ($0.84\text{ s}$/$6.47\text{ s}$), and \texttt{haddad-monmege} $N=300$ ($0.91\text{ s}$), while rejecting all $24/24$ negative controls ($18$ bulk + $6$ symbolic controls).
+
+\subsection{Head-to-head \texorpdfstring{$33$}{33}-case same-hardware shootout}\label{sec:eval-shootout}
+
+Tables~\ref{tab:shootout-summary}--\ref{tab:shootout-full} detail all $33$ cold-process runs from \texttt{same-hardware-results.json} (plotted in Figure~\ref{fig:shootout} of Section~\ref{sec:eval-highlights}).
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Solver configuration & Scope & \texttt{OK} & \texttt{TO} & Other non-\texttt{OK} & Sum \texttt{OK} (s) & Mean PAR-2 (s) & Exact checks \\
+\midrule
+\textbf{Ours (Lean-4 operators)} & $33$ & $\mathbf{33}$ & $\mathbf{0}$ & $\mathbf{0}$ & $463.19$ & $\mathbf{14.04}$ & $\mathbf{24 / 24}$ \\
+Storm~2.0.0 sparse default & $33$ & $25$ & $8$ & $0$ & $340.51$ & $97.59$ & $14 / 20$ \\
+Storm~2.0.0 sparse sound & $33$ & $21$ & $12$ & $0$ & $257.51$ & $138.71$ & $13 / 18$ \\
+\texttt{mcsta} v3.1.315 default & $33$ & $13$ & $8$ & $12$ (\textsc{uns}) & $64.67$ & $220.14$ & $8 / 12$ \\
+\texttt{mcsta} v3.1.315 sound OVI & $33$ & $11$ & $10$ & $12$ (\textsc{uns}) & $63.08$ & $241.91$ & $8 / 10$ \\
+\midrule
+Storm~2.0.0 Sylvan DD sound & $11$ & $5$ & $5$ & $1$ (\textsc{err}) & $28.39$ & $198.94$ & $5 / 5$ \\
+Storm~2.0.0 exact rational & $8$ & $2$ & $6$ & $0$ & $0.18$ & $270.02$ & $2 / 2$ \\
+\bottomrule
+\end{tabular}
+\caption{Aggregate $33$-case cold-process shootout summary ($180\text{ s}$ cutoff, identical hardware). On the $21$ shared completions with \texttt{storm2\_sound}, \texttt{ours} achieves $1.27\times$ median speedup ($1.56\times$ on $\ge 100\text{k}$ states; $2.02\times$ solve-phase median).}\label{tab:shootout-summary}
+\end{table}
+
+\begin{table}[htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.1pt}
+\renewcommand{\arraystretch}{0.88}
+\begin{tabular}{@{}rllrrrrrrl@{}}
+\toprule
+\# & Benchmark & Property & States & \texttt{ours} & \texttt{stm2\_def} & \texttt{stm2\_snd} & \texttt{mcsta\_snd} & DD / Exact (s) \\
+\midrule
+1 & tandem ($c=2047$) & \texttt{first\_queue} & 8{,}386{,}560 & 29.19 & 62.17 & \textsc{to} & \textsc{to} & --- \\
+2 & tandem ($c=1023$) & \texttt{first\_queue} & 2{,}096{,}128 & 5.29 & 9.07 & 17.10 & \textsc{to} & --- \\
+3 & tireworld.35 & \texttt{goal} & 9{,}174{,}970 & 21.67 & 33.02 & 33.94 & 21.49 & DD:\textsc{to} \\
+4 & nand ($40,4$) & \texttt{reliable} & 3{,}999{,}522 & 7.27 & 3.46 & 3.56 & 2.39$^*$ & --- \\
+5 & wlan\_dl.3 ($80$) & \texttt{deadline} & 3{,}041{,}883 & 4.04 & 4.49 & 4.32 & 2.53 & --- \\
+6 & echoring ($50$) & \texttt{MinFailed} & 2{,}237{,}810 & 20.44 & 3.84 & 3.86 & 1.17 & --- \\
+7 & csma.3-4 & \texttt{all\_before\_max} & 1{,}459{,}469 & 2.68 & 2.50 & 2.57 & 1.70 & DD:23.37 \\
+8 & consensus.6 ($K=2$) & \texttt{c1} & 1{,}258{,}240 & 2.30 & 2.92 & 2.91 & 2.43 & DD:0.33 \\
+9 & philosophers.16 ($T=1$) & \texttt{MaxPrReachDeadlockTB} & 1{,}331{,}714 & 13.21 & 12.37 & 24.76 & 12.74 & --- \\
+10 & ij.20 & \texttt{stable} & 1{,}048{,}575 & 15.21 & 5.52 & 5.59 & 17.79 & DD:0.63 \\
+11 & resource-gathering ($B=1300$) & \texttt{expgold} & 958{,}894 & 4.70 & 7.21 & 7.28 & \textsc{uns} & --- \\
+\midrule
+12 & tandem ($c=255$) & \texttt{network} & 130{,}816 & 1.03 & \textsc{to} & \textsc{to} & \textsc{to} & --- \\
+13 & mapk\_cascade ($N=6$) & \texttt{activated\_T} & 1{,}373{,}026 & 22.79 & \textsc{to} & \textsc{to} & \textsc{uns} & --- \\
+14 & mapk\_cascade ($N=7$) & \texttt{activated\_T} & 3{,}979{,}348 & 59.21 & \textsc{to} & \textsc{to} & \textsc{uns} & --- \\
+15 & cluster ($N=128$) & \texttt{qos1} & 296{,}387 & 17.60 & 30.82 & 80.46 & \textsc{to} & --- \\
+16 & cluster ($N=256$) & \texttt{qos1} & 1{,}170{,}275 & 146.48 & 142.17 & \textsc{to} & \textsc{to} & --- \\
+17 & haddad-monmege ($N=100$) & \texttt{exp\_steps} & 201 & 1.39 & 0.08$^*$ & \textsc{to} & \textsc{to} & Ex:0.09 \\
+18 & haddad-monmege ($N=300$) & \texttt{exp\_steps} & 601 & 1.32 & 0.11$^*$ & \textsc{to} & \textsc{to} & Ex:0.09 \\
+\midrule
+19 & cluster ($N=64$) & \texttt{premium\_steady} & 151{,}060 & 3.01 & 1.33 & 6.92$^*$ & \textsc{uns} & Ex:\textsc{to} \\
+20 & fms ($n=5$) & \texttt{productivity} & 152{,}712 & 12.67 & 0.80$^*$ & 38.71$^*$ & \textsc{uns} & Ex:\textsc{to} \\
+21 & kanban ($t=3$) & \texttt{throughput} & 58{,}400 & 0.85 & 0.27$^*$ & 0.76$^*$ & \textsc{uns} & Ex:\textsc{to} \\
+22 & polling.12 ($T=16$) & \texttt{s1} & 73{,}728 & 1.83 & 0.34$^*$ & 6.21$^*$ & \textsc{uns} & Ex:\textsc{to} \\
+23 & tandem ($c=63$) & \texttt{customers} & 8{,}128 & 0.54 & 0.10$^*$ & 0.36$^*$ & \textsc{uns} & Ex:\textsc{to} \\
+\midrule
+24 & herman.15 & \texttt{steps} & 32{,}768 & 6.42 & 17.28 & 17.59 & \textsc{uns} & DD:\textsc{to}; Ex:\textsc{to} \\
+25 & herman.19 & \texttt{steps} & 524{,}288 & 1.19 & \textsc{to} & \textsc{to} & \textsc{uns} & DD:\textsc{to} \\
+26 & herman.21 & \texttt{steps} & 2{,}097{,}152 & 6.85 & \textsc{to} & \textsc{to} & \textsc{uns} & DD:\textsc{to} \\
+27 & rabin.5 & \texttt{live} & 27{,}381{,}358 & 0.10 & 0.28 & 0.28 & 0.50 & DD:0.54 \\
+28 & rabin.10 & \texttt{live} & $3.58\!\times\!10^{14}$ & 0.12 & \textsc{to} & \textsc{to} & \textsc{to} & DD:3.52 \\
+29 & blocksworld.10 & \texttt{goal} & --- & 7.81 & \textsc{to} & \textsc{to} & \textsc{to} & DD:\textsc{to} \\
+30 & exploding-blocksworld.10 & \texttt{goal} & 511{,}587 & 44.61 & \textsc{to} & \textsc{to} & \textsc{to} & DD:\textsc{err} \\
+\midrule
+31 & coupon.5-2 ($B=5$) & \texttt{collect\_all\_bounded} & 20{,}982 & 0.42 & 0.10 & 0.10 & 0.14$^*$ & --- \\
+32 & firewire.false ($200$) & \texttt{deadline} & 79{,}643 & 0.50 & 0.12 & 0.12 & 0.20 & --- \\
+33 & eajs.2 ($100,5$) & \texttt{ProbUtil} & 31{,}886 & 0.47 & 0.12 & 0.12 & \textsc{uns} & --- \\
+\bottomrule
+\end{tabular}
+\caption{Complete $33$-case cold-process timings in seconds (\textsc{to} $>180\text{ s}$; \textsc{uns} unsupported; \textsc{err} BDD table overflow on \texttt{storm2\_dd}). Asterisks ($^*$) mark \texttt{OK} outputs failing exact closed-form or exact Storm-rational stationary row brackets.}\label{tab:shootout-full}
+\end{table}
+
+\subsection{Exactness audit, fairness disclosures, and bottleneck decomposition}\label{sec:eval-exactness}\label{sec:eval-hybrid}
+
+Checked against exact closed-form rationals and independent \texttt{stormpy.\allowbreak Rational} stationary brackets (\texttt{stationary\_oracle.py}, bracket width $<10^{-6}$):
+(1)~\texttt{ours} exhibits $0/24$ exact discrepancies;
+(2)~on \texttt{haddad-monmege} ($N=100,300$), \texttt{storm2\_default} halts early at $3.221\times 10^{17}$ and $4.348\times 10^{16}$ (true values $1.901\times 10^{30}$ and $3.056\times 10^{90}$), while sound modes time out;
+(3)~\texttt{storm2\_sound} returns scalars outside exact stationary row brackets on all $5/5$ LRA CTMCs (\texttt{cluster} $N=64$ by $2.40\times 10^{-7}$, \texttt{fms} $1.11\times 10^{-5}$, \texttt{kanban} $2.86\times 10^{-10}$, \texttt{polling.12} $1.97\times 10^{-8}$, \texttt{tandem} $c=63$ $1.59\times 10^{-5}$; \texttt{storm2\_default} misses $4/5$);
+(4)~without x86 \texttt{-{-}fpu Safe} on ARM64, both \texttt{mcsta} modes slip outside exact answers on \texttt{nand} ($2.82\times 10^{-15}$) and \texttt{coupon.5-2} ($2.12\times 10^{-16}$); and
+(5)~\emph{fairness disclosures}:
+(a)~\texttt{rabin.10} ($0.12\text{ s}$) replays a $5$-region/$97$-node DD witness whereas Storm DD ($3.52\text{ s}$) constructs $3.58\times 10^{14}$ states symbolically;
+(b)~\texttt{blocksworld.10} ($7.81\text{ s}$) replays a supplied $106$-state policy witness;
+(c)~Python imposes $\sim 0.37\text{ s}$ cold startup on sub-$100\text{k}$ models where GPU solves last $4$--$7\text{ ms}$;
+(d)~ARM64 lacks \texttt{mcsta} safe-FPU flags;
+(e)~on \texttt{p53/Steady1}, CPU verification replay ($4.36\text{ s}$) checks compressed $224^3$ bias tables whose GPU proposal runs took $592.60\text{ s}$ and $436.35\text{ s}$ outside the trusted boundary;
+(f)~\texttt{exploding-blocksworld.10} executes pure from-scratch synthesis in $44.61\text{ s}$ ($3.97\text{ s}$ offline witness replay);
+(g)~\texttt{dtmc/bluetooth} uses a structure-specific event-clock quotient; and
+(h)~\texttt{mdp/boxworld} keeps strict raw-JANI \texttt{ERROR} rejection and \texttt{.20-20} unit-row $P_{\max}=0$ proof distinct from its $\pm 10^{-6}$ interval-MDP and PPDDL $[1,1]$ resolutions.
+
+Table~\ref{tab:hybrid-composition} summarizes how pairing fast external candidate proposal (dead-variable pruning, topological DAG/SCC sweeps, floating-point linear solvers) with single-pass directed-rounded GPU residual checks eliminates observed explicit-MDP bottlenecks. Table~\ref{tab:solver} breaks down the $105$ finite Z3 SMT obligations exercised alongside Lean~4.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}%
+>{\raggedright\arraybackslash}p{.24\linewidth}%
+>{\raggedright\arraybackslash}p{.345\linewidth}%
+>{\raggedright\arraybackslash}p{.345\linewidth}@{}}
+\toprule
+Model regime & Observed bottleneck / failure & Hybrid resolution via operator checks \\
+\midrule
+Explicit DAG/SCC (\texttt{nand}, \texttt{ij.20}) & Flat GPU Jacobi ($4.4$--$8.9\text{ s}$) vs.\ topo/GS sweeps & Storm/\texttt{mcsta} float proposal + GPU \texttt{ovi\_upper} check \\
+Unbounded rare (\texttt{echoring}) & Dead vars ($6.2\times$ states) + II ($16.4\text{ s}$) & \texttt{mcsta} reduction ($0.61\text{ s}$) + GPU residual check \\
+Small models ($<100\text{k}$ states) & Python cold startup ($\sim 0.37\text{ s}$ vs.\ $4$--$7\text{ ms}$ solve) & Native C++ QIR or Storm pass + GPU pass \\
+Stiff CTMCs (\texttt{mapk}, \texttt{cluster}) & Storm/\texttt{mcsta} uniformization $>180\text{ s}$ & Dispatch to positive-adjoint / Radau-Bernstein GPU \\
+Steady-state LRA (\texttt{fms}, \texttt{tandem}) & Storm/\texttt{mcsta} $h$ point drift outside brackets & Storm float $h$ ($0.1$--$1.3\text{ s}$) + GPU Eq.~\eqref{eq:stationary-bias} check \\
+Infinite CME (\texttt{p53/Steady1}) & Linear drift $[0,0.999]$; tools \textsc{to} & Exterior poly + GPU Anderson box + $4.36\text{ s}$ CPU shell \\
+Large planning (\texttt{exploding.10}) & Uniform cap $[0.280,0.850]$ & Residual-guided trials + delete-relax dead ends + SCC/action check \\
+\bottomrule
+\end{tabular}
+\caption{Bottlenecks identified across the $33$-case shootout and QVBS suite with hybrid candidate-plus-verification pairs.}\label{tab:hybrid-composition}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lrrp{.48\linewidth}@{}}
+\toprule
+Component & UNSAT & SAT & Principal claim exercised\\
+\midrule
+Known streaming systems & 23 & 3 & Suffix transitions, analog rounding propagation, separating sets\\
+Unknown fixed retention & 19 & 2 & Output envelopes and complete autonomous encoder\\
+Terminal sensing & 14 & 2 & Adaptive acquisition trees, clipping, and separation\\
+Local discovery & 6 & 4 & Residual balance, finite decoder, and metric witnesses\\
+Spatial evolution \& refinement & 8 & 2 & Inductive error transport, gain estimates, and mesh bounds\\
+Quantized factors & 13 & 2 & Stored coefficient bounds, reprojection, and relaxed premises\\
+Closed-cover minimization & 4 & 3 & Finite optimum under two interfaces and symbolic invariant\\
+\midrule
+Total & 87 & 18 & 105 distinct SMT obligations \\
+\bottomrule
+\end{tabular}
+\caption{Exact Z3~4.13.3 SMT verification suite ($87$ UNSAT, $18$ SAT; \texttt{supplement/closed\_cover/} and \texttt{supplement/favorable\_classes/}).}\label{tab:solver}
+\end{table}
+
+\subsection{Complete formal claim correspondence}\label{app:claim-correspondence}
+
+Tables~\ref{tab:corr-part1}--\ref{tab:corr-part7} map all $41$ numbered theorems, propositions, and corollaries (together with Definition~\ref{def:checkpoint-models}), auxiliary operator families, IEEE-754 numerics proofs, signed-operator and GPU-selection extensions, and quantitative tables to exact Lean~4 declarations, line numbers, Z3 SMT checks, Python verifiers, and CUDA/C++ executables.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\setlength{\aboverulesep}{1pt}
+\setlength{\belowrulesep}{1pt}
+\renewcommand{\arraystretch}{0.78}
+\begin{tabular}{@{}%
+>{\raggedright\arraybackslash}p{.13\linewidth}%
+>{\raggedright\arraybackslash}p{.40\linewidth}%
+>{\raggedright\arraybackslash}p{.275\linewidth}%
+>{\raggedright\arraybackslash}p{.11\linewidth}@{}}
+\toprule
+Statement & Formal declaration(s) / function & File / Artifact & Status \\
+\midrule
+Thm.~\ref{thm:history-equiv} & (1)--(2) \texttt{Checkpoint.\allowbreak incompat\_clique\_lower}, \texttt{autonomous\_history\_\allowbreak compression\_iff} (\texttt{KernelCore}/\texttt{GeneralKernel} wrappers); (3) closed-cover SMT & \texttt{CausalCore.lean:\allowbreak 107,\allowbreak 162}; \texttt{KernelCore.lean:\allowbreak 36,\allowbreak 65} (re-exported by \texttt{GeneralKernel.lean}); \texttt{closed\_\allowbreak cover/check.py} & Lean (1)--(2); SMT (3) \\
+Cor.~\ref{thm:saturating-integrator} & Symbolic integrator invariant + $6$ finite SMT checks; analytical lower proof & \texttt{closed\_\allowbreak cover/check.py}; text (\S\ref{sec:labels}) & SMT + proof \\
+Thm.~\ref{thm:chain-gain} & \texttt{Terminal.interval\_alternative}, \texttt{Terminal.chain\_criterion}, \texttt{Terminal.gain\_minimax}, \texttt{Terminal.thermal\_four} & \texttt{Terminal.lean:\allowbreak 13,\allowbreak 72,\allowbreak 119,\allowbreak 197} & direct + proof \\
+Prop.~\ref{prop:periodic-internalize} & \texttt{Checkpoint.simulation}, \texttt{Checkpoint.product\_bound}, \texttt{Checkpoint.share} & \texttt{CausalCore.lean:\allowbreak 30,\allowbreak 43,\allowbreak 59} & direct \\
+Eq.~\eqref{eq:filter-overlap}, Prop.~\ref{prop:window-minimax} & \texttt{FilterDiameter.\allowbreak window\_\allowbreak overlap}, \texttt{window\_\allowbreak minimax}, \texttt{full\_\allowbreak history\_\allowbreak overlap\_\allowbreak diam}, \texttt{full\_\allowbreak history\_\allowbreak overlap\_\allowbreak minimax}, \texttt{sliding\_\allowbreak window\_\allowbreak overlap\_\allowbreak minimax}, \texttt{sliding\_\allowbreak window\_\allowbreak overlap\_\allowbreak minimax\_\allowbreak untimed} & \texttt{FilterDiameter.lean:\allowbreak 14,\allowbreak 45,\allowbreak 221,\allowbreak 252,\allowbreak 402,\allowbreak 489} & direct \\
+Prop.~\ref{prop:dyadic-age} & \texttt{AgeLadder.dyadic\_cover} & \texttt{AgeLadder.lean:\allowbreak 250} & direct \\
+Prop.~\ref{prop:layer-collision} & \texttt{LayerCollision.sparse\_dense}, \texttt{LayerCollision.forced\_band} & \texttt{LayerCollision.lean:\allowbreak 17,\allowbreak 85} & direct \\
+Cor.~\ref{thm:known-rc}, Thms.~\ref{thm:known-similarity}--\ref{thm:known-lti} & Known RC ($2^k$), separated similarities, and two-lump LTI checks ($26$ SMT queries) & \texttt{favorable\_\allowbreak classes/\allowbreak stream/verify.py}; \S\ref{sec:known-branch}, App.~\ref{app:temporal} & SMT + proof \\
+\bottomrule
+\end{tabular}
+\caption{Formal correspondence across labels, covers, piercing, and known dynamics (\S\ref{sec:labels}--\S\ref{sec:positive-filters} and App.~\ref{app:temporal}).}\label{tab:corr-part1}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\setlength{\aboverulesep}{1pt}
+\setlength{\belowrulesep}{1pt}
+\renewcommand{\arraystretch}{0.78}
+\begin{tabular}{@{}%
+>{\raggedright\arraybackslash}p{.13\linewidth}%
+>{\raggedright\arraybackslash}p{.40\linewidth}%
+>{\raggedright\arraybackslash}p{.275\linewidth}%
+>{\raggedright\arraybackslash}p{.11\linewidth}@{}}
+\toprule
+Statement & Formal declaration(s) / function & File / Artifact & Status \\
+\midrule
+Prop.~\ref{thm:rc-floor-window} & \texttt{RC.pair\_bound}, \texttt{RC.peak}, \texttt{RC.minimax}, \texttt{RCFull.sliding\_window\_minimax}, \texttt{RCFull.chronological\_floor}, \texttt{RCFull.sliding\_long\_window} & \texttt{RCMinimax.lean:\allowbreak 40,\allowbreak 69,\allowbreak 122}; \texttt{RCFull.lean:\allowbreak 213,\allowbreak 1555,\allowbreak 1570} & direct \\
+Thm.~\ref{thm:rc-triple} & \texttt{RCFull.clock\_floor\_impossible}, \texttt{RCFull.triple\_separation} & \texttt{RCFull.lean:\allowbreak 343,\allowbreak 1586} & direct \\
+Thm.~\ref{thm:rc-periodic} & \texttt{RCFull.PeriodicMesh.coverage}, \texttt{RCFull.periodic\_frontier} & \texttt{RCFull.lean:\allowbreak 704,\allowbreak 1539} & direct \\
+Thm.~\ref{thm:rc-product} & \texttt{RCProduct.product\_law}, \texttt{RCProduct.optimal\_bits} & \texttt{RCProduct.lean:\allowbreak 463,\allowbreak 529} & direct \\
+Table~\ref{tab:rc-finite} & \texttt{resource\_checks} & \texttt{relaxation\_verify.py:\allowbreak 111} & finite check \\
+\midrule
+Cor.~\ref{thm:pl-baseline} & \texttt{PowerLaw.\allowbreak toKernelFamily}, \texttt{PowerLaw.intrinsic\_error\_floor}, \texttt{PowerLaw.sliding\_window\_iff}, \texttt{PowerLaw.autonomous\_lower}, \texttt{PowerLaw.sliding\_window\_zero\_iff} & \texttt{PowerLawFilter.lean:\allowbreak 315,\allowbreak 373,\allowbreak 820,\allowbreak 914,\allowbreak 2657} & direct \\
+Thm.~\ref{thm:pl-offline} & \texttt{PowerLaw.deficit\_subadditivity}, \texttt{PowerLaw.uniform\_power}, \texttt{PowerLaw.offline\_codebook}, \texttt{PowerLaw.offline\_lower}, \texttt{PowerLaw.optimal\_deficit\_exponent}, \texttt{PowerLaw.offline\_all\_regimes} & \texttt{PowerLawFilter.lean:\allowbreak 259,\allowbreak 380,\allowbreak 464,\allowbreak 856,\allowbreak 2360,\allowbreak 2420} & direct \\
+Thm.~\ref{thm:pl-sep} & \texttt{PowerLaw.physical\_forced\_band\_at}, \texttt{PowerLaw.narrow\_spread\_lower}, \texttt{PowerLaw.offline\_vs\_online\_separation}; \texttt{offline\_online\_separation} & \texttt{PowerLawFilter.lean:\allowbreak 565,\allowbreak 653,\allowbreak 708}; \texttt{powerlaw\_verify.py:\allowbreak 45} & direct \\
+Thm.~\ref{thm:pl-all-regimes} & \texttt{PowerLaw.\allowbreak wide\_spread\_periodic}, \texttt{wide\_spread\_clocked}, \texttt{wide\_spread\_shared}, \texttt{unit\_spread\_clocked}, \texttt{unit\_spread\_multi\_match\_barrier}, \texttt{unit\_spread\_state\_rate}, \texttt{histogram\_upper}, \texttt{last\_row\_payment\_cap}, \texttt{last\_cap\_exponent}, \texttt{narrow\_spread\_capped\_clocked} & \texttt{PowerLawFilter.lean:\allowbreak 1401,\allowbreak 1471,\allowbreak 1585,\allowbreak 1482,\allowbreak 2255,\allowbreak 2469,\allowbreak 2038,\allowbreak 2785,\allowbreak 2954,\allowbreak 3017} & composition \\
+Thm.~\ref{thm:general-filter} & \texttt{GeneralKernel.KernelFamily.\allowbreak intrinsic\_\allowbreak floor}, \texttt{sliding\_\allowbreak window\_\allowbreak exact}, \texttt{autonomous\_\allowbreak pumping\_\allowbreak lower}, \texttt{universal\_\allowbreak forced\_\allowbreak band\_\allowbreak lower}, \texttt{subcritical\_\allowbreak payRatio\_\allowbreak lower}, \texttt{supercritical\_\allowbreak geometric\_\allowbreak upper}; \texttt{powerLawFamily}, \texttt{stretched\_\allowbreak exp\_\allowbreak separation}, \texttt{logPowerSub\_\allowbreak polylog\_\allowbreak lower}, \texttt{logPowerSuper\_\allowbreak log\_\allowbreak upper} & \texttt{KernelCore.lean:\allowbreak 326,\allowbreak 345,\allowbreak 398,\allowbreak 460,\allowbreak 630,\allowbreak 1097}; \texttt{GeneralKernel.lean:\allowbreak 25,\allowbreak 469,\allowbreak 1058,\allowbreak 1402} & direct \\
+\bottomrule
+\end{tabular}
+\caption{Formal correspondence across exponential RC, power-law, and monotone single-crossing filter families (\S\ref{sec:positive-filters}--\S\ref{sec:rc-powerlaw}).}\label{tab:corr-part2}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\setlength{\aboverulesep}{1.1pt}
+\setlength{\belowrulesep}{1.1pt}
+\renewcommand{\arraystretch}{0.82}
+\begin{tabular}{@{}%
+>{\raggedright\arraybackslash}p{.13\linewidth}%
+>{\raggedright\arraybackslash}p{.40\linewidth}%
+>{\raggedright\arraybackslash}p{.275\linewidth}%
+>{\raggedright\arraybackslash}p{.11\linewidth}@{}}
+\toprule
+Statement & Formal declaration(s) / function & File / Artifact & Status \\
+\midrule
+Thm.~\ref{thm:rand-upper} & \texttt{RandomizedCheckpoint.\allowbreak rc\_randomized\_autonomous\_upper}, \texttt{powerlaw\_randomized\_clocked\_upper} & \texttt{RandomizedCheckpoint.lean:\allowbreak 1732,\allowbreak 3709} & direct \\
+Thm.~\ref{thm:rand-lower} & \texttt{RandomizedLower.\allowbreak randomized\_chain\_lower}, \texttt{randomized\_offline\_chain\_lower}, \texttt{rc\_randomized\_clocked\_lower}, \texttt{powerlaw\_randomized\_offline\_lower}, \texttt{las\_vegas\_determinize}, \texttt{morris\_adaptive\_stopping\_collapse} & \texttt{RandomizedLower.lean:\allowbreak 260,\allowbreak 289,\allowbreak 301,\allowbreak 454,\allowbreak 616,\allowbreak 1015} & direct \\
+Thm.~\ref{thm:public-stopping} & \texttt{RandomizedLower.\allowbreak fixed\_word\_amplification} (iteration), \texttt{fingerprint\_bad\_seeds} (root count) & \texttt{RandomizedLower.lean} and \S\ref{sec:rand-sketches} & Paper proof + Lean lemma \\
+Thm.~\ref{thm:ext-geom} & \texttt{BoundedReal.\allowbreak real\_quantized\_window\_safe}; \texttt{ExtremalGeometry.\allowbreak neutral\_face\_randomized\_lower}, \texttt{strict\_vertex\_randomized\_lower}, \texttt{slope\_ratio\_limit\_unification}, \texttt{rc\_real\_randomized\_log\_lower}, \texttt{rc\_real\_tied\_peak\_randomized\_lower}, \texttt{powerlaw\_real\_randomized\_lower} & \texttt{BoundedRealInput.lean:\allowbreak 377}; \texttt{ExtremalGeometry.lean:\allowbreak 225,\allowbreak 297,\allowbreak 319,\allowbreak 455,\allowbreak 475,\allowbreak 676} & Lean + bit count in text \\
+Thm.~\ref{thm:computable-decoders} & \texttt{ComputableDecoders.\allowbreak upperCurve\_lipschitz}, \texttt{rcMachineQ\_safe}, \texttt{rcMachineQ\_exists}, \texttt{dyadic\_table\_compression}, \texttt{plMachineQ\_safe}, \texttt{plMachineQ\_dyadic\_exists} & \texttt{ComputableDecoders.lean:\allowbreak 309,\allowbreak 358,\allowbreak 484,\allowbreak 650,\allowbreak 771,\allowbreak 884} & direct \\
+Table~\ref{tab:benchmark} & \texttt{pl\_benchmark} & \texttt{streaming\_benchmark.py:1318} & finite check \\
+\midrule
+Thm.~\ref{thm:terminal-frontier} & Minimax adaptive terminal recovery + $16$ SMT checks & \texttt{favorable\_\allowbreak classes/\allowbreak frontier/frontier.py}; \S\ref{sec:terminal-frontier} & SMT + proof \\
+Cor.~\ref{prop:sparse-residual} & Sparse positive residual + rational witness ($2^{40}$-site grid, $10$ SMT checks) & \texttt{favorable\_\allowbreak classes/\allowbreak discovery/verify.py}; \S\ref{sec:spatial-sensing} & finite check \\
+Thms.~\ref{thm:spacetime-cone}--\ref{thm:mesh-dichotomy} & Space--time cones, mesh refinement, and H\"older sampling ($10$ SMT + FFT checks) & \texttt{favorable\_\allowbreak classes/\allowbreak local/check.py}; \texttt{mesh\_floor.py}; App.~\ref{app:spatial-spectral} & SMT + proof \\
+Thm.~\ref{thm:bitfsai} & Exact Rayleigh \& Loewner bounds + $364$-chain / $23{,}085$-coeff.\ audit (\texttt{audit\_chains}, \texttt{rayleigh}) & \texttt{homogeneous\_spectrum.py:\allowbreak 11,\allowbreak 45}; \texttt{factor/reprojection.py} & finite check \\
+Table~\ref{tab:solver} & $105$ Z3~4.13.3 SMT checks + $21$ polyhedral terminal designs & \texttt{reproduce.py}; \texttt{frontier/frontier.py}; \texttt{closed\_\allowbreak cover/smt/} & finite check \\
+\bottomrule
+\end{tabular}
+\caption{Formal correspondence across randomization, real inputs, constructive decoders, terminal sensing, spatial cones, and BitFSAI (\S\ref{sec:interfaces}, \S\ref{sec:sensing-adjoint}, App.~\ref{app:decoders}, App.~\ref{app:spatial-spectral}).}\label{tab:corr-part34}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\setlength{\aboverulesep}{1.2pt}
+\setlength{\belowrulesep}{1.2pt}
+\renewcommand{\arraystretch}{0.84}
+\begin{tabular}{@{}%
+>{\raggedright\arraybackslash}p{.13\linewidth}%
+>{\raggedright\arraybackslash}p{.40\linewidth}%
+>{\raggedright\arraybackslash}p{.275\linewidth}%
+>{\raggedright\arraybackslash}p{.11\linewidth}@{}}
+\toprule
+Statement & Formal declaration(s) / function & File / Artifact & Status \\
+\midrule
+Thm.~\ref{thm:comp-adjoint} & \texttt{CompositionalNetwork.\allowbreak positive\_adjoint\_transport}, \texttt{positive\_adjoint\_screened\_mass}, \texttt{uniform\_contractive\_bound}, \texttt{adjoint\_compositional\_contractive}, \texttt{uniform\_screened\_bound}, \texttt{adjoint\_compositional\_screened}, \texttt{active\_support\_slack\_allocation} & \texttt{CompositionalNetwork.lean:\allowbreak 52,\allowbreak 93,\allowbreak 109,\allowbreak 140,\allowbreak 158,\allowbreak 184,\allowbreak 203} & direct \\
+Thm.~\ref{thm:shared-table-breakeven}, Table~\ref{tab:compositional-amort} & \texttt{CompositionalNetwork.\allowbreak shared\_table\_amortization\_breakeven}, \texttt{shared\_periodic\_state\_count}; \texttt{verify\_adjoint\_network}, \texttt{verify\_shared\_table\_amortization} & \texttt{CompositionalNetwork.lean:\allowbreak 247,\allowbreak 257}; \texttt{compositional\_verify.py:\allowbreak 35,\allowbreak 143} & direct \\
+Thm.~\ref{thm:comp-conv} & \texttt{CompositionalNetwork.\allowbreak conv\_comm}, \texttt{convTail\_comm}, \texttt{convTail\_exact}, \texttt{convTail\_sandwich}, \texttt{powerlaw\_cascade\_tail\_invariance}, \texttt{rc\_powerlaw\_cascade\_tail\_dominance} & \texttt{CompositionalNetwork.lean:\allowbreak 278,\allowbreak 295,\allowbreak 328,\allowbreak 378,\allowbreak 429,\allowbreak 465}; \texttt{compositional\_verify.py:\allowbreak 199} & direct \\
+Cor.~\ref{thm:comp-diffusive} & \texttt{CompositionalNetwork.\allowbreak diffusiveFamily}, \texttt{diffusive\_payRatio\_le}, \texttt{diffusive\_clocked\_lower}, \texttt{diffusive\_real\_randomized\_lower} & \texttt{CompositionalNetwork.lean:\allowbreak 659,\allowbreak 695,\allowbreak 757,\allowbreak 906}; \texttt{compositional\_verify.py:\allowbreak 258} & direct \\
+Thm.~\ref{thm:comp-cascade}, Table~\ref{tab:cascade-sep} & \texttt{CompositionalNetwork.\allowbreak rcCascadeFamily}, \texttt{rcCascade\_\allowbreak diam\_\allowbreak exact}, \texttt{rcCascade\_\allowbreak wrapping\_\allowbreak excess}, \texttt{rcCascade\_\allowbreak joint\_\allowbreak clocked\_\allowbreak upper}, \texttt{modular\_\allowbreak vs\_\allowbreak joint\_\allowbreak separation}, \texttt{modular\_\allowbreak vs\_\allowbreak joint\_\allowbreak separation\_\allowbreak witness}, \texttt{binary\_\allowbreak source\_\allowbreak vs\_\allowbreak continuous\_\allowbreak wire\_\allowbreak tied\_\allowbreak peak}, \texttt{binary\_\allowbreak source\_\allowbreak vs\_\allowbreak continuous\_\allowbreak wire\_\allowbreak quarter\_\allowbreak three\_\allowbreak quarter} & \texttt{CompositionalNetwork.lean:\allowbreak 1150,\allowbreak 1241,\allowbreak 1262,\allowbreak 1270,\allowbreak 1593,\allowbreak 1624,\allowbreak 1651,\allowbreak 1676}; \texttt{compositional\_\allowbreak verify.py:\allowbreak 296} & direct \\
+\bottomrule
+\end{tabular}
+\caption{Formal correspondence across positive-adjoint networks, shared accounting, cascades, and diffusion (\S\ref{sec:comp-interfaces}, \S\ref{sec:master-adjoint}--\S\ref{sec:shared-accounting}, App.~\ref{app:conv-cascade}).}\label{tab:corr-part5}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\setlength{\aboverulesep}{1.2pt}
+\setlength{\belowrulesep}{1.2pt}
+\renewcommand{\arraystretch}{0.84}
+\begin{tabular}{@{}%
+>{\raggedright\arraybackslash}p{.13\linewidth}%
+>{\raggedright\arraybackslash}p{.385\linewidth}%
+>{\raggedright\arraybackslash}p{.29\linewidth}%
+>{\raggedright\arraybackslash}p{.11\linewidth}@{}}
+\toprule
+Statement & Formal declaration(s) / function & File / Artifact & Status \\
+\midrule
+Thm.~\ref{thm:ode-multistep-continuous}, Eqs.~\eqref{eq:graph-laplacian}--\eqref{eq:box-obs} & \texttt{PositiveAdjointODE.\allowbreak poissonWeight\_\allowbreak le\_\allowbreak unimodalMax}, \texttt{uniformizedAdjoint\_\allowbreak semigroup}, \texttt{box\_\allowbreak observable\_\allowbreak enclosure}, \texttt{multistep\_\allowbreak upper\_\allowbreak enclosure}, \texttt{multistep\_\allowbreak lower\_\allowbreak enclosure}, \texttt{continuous\_\allowbreak interval\_\allowbreak upper\_\allowbreak enclosure}, \texttt{continuous\_\allowbreak partition\_\allowbreak upper\_\allowbreak enclosure}, \texttt{graphLaplacian\_\allowbreak uniformized\_\allowbreak substochastic}; \texttt{forward\_\allowbreak adjoint\_\allowbreak pairing} & \texttt{PositiveAdjointODE.lean:\allowbreak 346,\allowbreak 476,\allowbreak 587,\allowbreak 684,\allowbreak 732,\allowbreak 774,\allowbreak 865,\allowbreak 910}; \texttt{MonotoneFixpointVerify.lean:\allowbreak 1023} & direct \\
+Prop.~\ref{prop:bellman-fixpoints} & \texttt{MonotoneFixpointVerify.\allowbreak dtmc\_\allowbreak subfixpoint\_\allowbreak lower\_\allowbreak sound}, \texttt{poissonTail\_\allowbreak tsum\_\allowbreak eq\_u}, \texttt{ctmc\_\allowbreak cumulative\_\allowbreak reward\_\allowbreak enclosure}, \texttt{monotone\_iter\_lower\_sound}, \texttt{monotone\_iter\_upper\_sound}, \texttt{monotone\_ovi\_upper\_sound}, \texttt{bellmanMax\_\allowbreak lower\_\allowbreak iter\_\allowbreak sound}, \texttt{bellmanMax\_\allowbreak upper\_\allowbreak iter\_\allowbreak sound}, \texttt{ovi\_\allowbreak upper\_\allowbreak certificate\_max}, \texttt{killedMax\_\allowbreak residual\_\allowbreak repair}, \texttt{simplex\_\allowbreak row\_\allowbreak bounds}, \texttt{regenerative\_\allowbreak enclosure}, \texttt{trajectory\_\allowbreak defect\_\allowbreak identity}, \texttt{beInverse\_\allowbreak bracket}, \texttt{linear\_\allowbreak slab\_\allowbreak defect}, \texttt{bernstein\_\allowbreak slab\_\allowbreak endpoint}, \texttt{embedded\_\allowbreak clock\_\allowbreak comparison}, \texttt{constant\_\allowbreak drift\_\allowbreak majorant}, \texttt{unit\_\allowbreak cost\_\allowbreak residual\_\allowbreak repair}, \texttt{stopped\_\allowbreak potential\_\allowbreak decay} & \texttt{MonotoneFixpointVerify.lean:\allowbreak 132,\allowbreak 263,\allowbreak 293,\allowbreak 436,\allowbreak 450,\allowbreak 464,\allowbreak 479,\allowbreak 507,\allowbreak 535,\allowbreak 584,\allowbreak 605,\allowbreak 625,\allowbreak 817,\allowbreak 958,\allowbreak 976,\allowbreak 1223,\allowbreak 1316,\allowbreak 1351,\allowbreak 1621,\allowbreak 1691} & direct \\
+App.~\ref{app:qual-lra-inf} & \texttt{MonotoneFixpointVerify.\allowbreak infinite\_\allowbreak truncation\_\allowbreak enclosure}, \texttt{policy\_\allowbreak rank\_\allowbreak almost\_\allowbreak sure}, \texttt{closed\_\allowbreak policy\_\allowbreak pmax\_\allowbreak one}, \texttt{symbolic\_\allowbreak partition\_\allowbreak pmax\_\allowbreak one}, \texttt{stationary\_\allowbreak bias\_\allowbreak enclosure}, \texttt{bias\_\allowbreak horizon}, \texttt{changing\_\allowbreak projection\_\allowbreak first\_\allowbreak exit}, \texttt{budget\_\allowbreak saturation}, \texttt{p53\_\allowbreak linear\_\allowbreak drift}, \texttt{complete\_\allowbreak stopped\_\allowbreak rows\_\allowbreak upper}, \texttt{occupation\_\allowbreak drift\_\allowbreak budget}; \texttt{delete\_\allowbreak relaxed\_\allowbreak dead\_\allowbreak end\_\allowbreak closed}, \texttt{delete\_\allowbreak relaxed\_\allowbreak bellman\_\allowbreak zero}, \texttt{interval\_\allowbreak rank\_\allowbreak block\_\allowbreak hit}, \texttt{interval\_\allowbreak rank\_\allowbreak geometric\_\allowbreak miss}, \texttt{interval\_\allowbreak policy\_\allowbreak rank\_\allowbreak almost\_\allowbreak sure}, \texttt{countable\_\allowbreak stationary\_\allowbreak upper}/\texttt{lower}, \texttt{stationary\_\allowbreak exterior\_\allowbreak tail\_\allowbreak bound}, \texttt{p53\_\allowbreak coercive\_\allowbreak W\_\allowbreak drift}, \texttt{killedPolicy\_\allowbreak iter\_\allowbreak le\_\allowbreak bellman}, \texttt{killed\_\allowbreak policy\_\allowbreak subfixpoint\_\allowbreak lower\_\allowbreak sound} & \texttt{MonotoneFixpointVerify.lean:\allowbreak 566,\allowbreak 1422,\allowbreak 1509,\allowbreak 1550,\allowbreak 1567,\allowbreak 1577,\allowbreak 1595,\allowbreak 1616,\allowbreak 1629,\allowbreak 1647,\allowbreak 1680,\allowbreak 1723,\allowbreak 1750,\allowbreak 1866,\allowbreak 1910,\allowbreak 1947,\allowbreak 1966,\allowbreak 1984,\allowbreak 1999,\allowbreak 2066,\allowbreak 2102,\allowbreak 2145} & direct \\
+\S\ref{sec:numerics-bridge}, Table~\ref{tab:heat3d} & \texttt{verify\_\allowbreak hardware\_\allowbreak directed\_\allowbreak rounding}, \texttt{compute\_\allowbreak poisson\_\allowbreak bounds}, \texttt{build\_\allowbreak heat3d\_\allowbreak csr}, \texttt{verify\_\allowbreak continuous\_\allowbreak bnb}; \texttt{run\_\allowbreak gpu\_\allowbreak case}, \texttt{run\_\allowbreak cpu\_\allowbreak case} & \texttt{heat3d\_common.hpp:\allowbreak 83,\allowbreak 230,\allowbreak 388,\allowbreak 584}; \texttt{heat3d\_gpu.cu:\allowbreak 241}; \texttt{heat3d\_cpu.cpp:\allowbreak 7} & empirical \\
+Tables~\ref{tab:qvbs-bulk}--\ref{tab:hybrid-composition} & \texttt{run\_\allowbreak case}, \texttt{run\_\allowbreak negative\_\allowbreak controls}, \texttt{build\_\allowbreak summary}; \texttt{oracle}; \texttt{certify} (\texttt{symbolic}, \texttt{policy}, \texttt{stationary}, \texttt{exploding}); \texttt{worker\_\allowbreak ours}, \texttt{worker\_\allowbreak storm}, \texttt{run\_\allowbreak mcsta}, \texttt{compute\_\allowbreak summary}; \texttt{bluetooth.py}, \texttt{replay\_\allowbreak box.py}, \texttt{replay\_\allowbreak blocks.py}, \texttt{box.py}, \texttt{ppddl.py} & \texttt{bulk\_solve.py:\allowbreak 362,\allowbreak 794,\allowbreak 838}; \texttt{stationary\_\allowbreak oracle.py:\allowbreak 16}; \texttt{exploding\_\allowbreak solve.py:\allowbreak 257}; \texttt{qvbs\_\allowbreak engine.cu}; \texttt{sota\_\allowbreak bench.py:\allowbreak 383,\allowbreak 447,\allowbreak 657,\allowbreak 762}; \texttt{qvbs-verify/\allowbreak symbolic/} & empirical \\
+\bottomrule
+\end{tabular}
+\caption{Formal and empirical correspondence across operator enclosures and evaluation (\S\ref{sec:operators}--\S\ref{sec:evidence-scope}, App.~\ref{app:operators-numerics}--\ref{app:eval-correspondence}).}\label{tab:corr-part6}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\setlength{\aboverulesep}{1.2pt}
+\setlength{\belowrulesep}{1.2pt}
+\renewcommand{\arraystretch}{0.88}
+\begin{tabular}{@{}%
+>{\raggedright\arraybackslash}p{.16\linewidth}%
+>{\raggedright\arraybackslash}p{.40\linewidth}%
+>{\raggedright\arraybackslash}p{.26\linewidth}%
+>{\raggedright\arraybackslash}p{.10\linewidth}@{}}
+\toprule
+Topic (App.~\ref{app:numerics-details}) & Formal declaration(s) & File & Status \\
+\midrule
+53-bit scaling \& mode checks & \texttt{binary64\_\allowbreak ofNat\_\allowbreak exact}, \texttt{binary64\_\allowbreak mu\_\allowbreak scaled\_\allowbreak exact}, \texttt{binary64\_\allowbreak p53\_\allowbreak reaction\_\allowbreak rates\_\allowbreak exact}, \texttt{selfcheck\_\allowbreak half\_\allowbreak ulp\_\allowbreak up}, \texttt{selfcheck\_\allowbreak eps\_\allowbreak up\_\allowbreak gt\_\allowbreak one}, \texttt{selfcheck\_\allowbreak eps\_\allowbreak down\_\allowbreak lt\_\allowbreak one} & \texttt{IEEE754Directed.lean:\allowbreak 145,\allowbreak 178,\allowbreak 184,\allowbreak 216,\allowbreak 333,\allowbreak 354} & direct \\
+1-ULP intervals, folds \& CSR reductions & \texttt{rational\_\allowbreak div\_\allowbreak bracket}, \texttt{initial\_\allowbreak box\_\allowbreak eleven\_\allowbreak tenths\_\allowbreak bracket}, \texttt{interval64\_\allowbreak add\_\allowbreak sound}--\texttt{div\_\allowbreak sound}, \texttt{directed\_\allowbreak list\_\allowbreak fold\_\allowbreak sound}, \texttt{dot\_\allowbreak down\_\allowbreak le\_\allowbreak sum}, \texttt{sum\_\allowbreak le\_\allowbreak dot\_\allowbreak up}, \texttt{treeSum\_\allowbreak down\_\allowbreak le\_\allowbreak sum}, \texttt{sum\_\allowbreak le\_\allowbreak treeSum\_\allowbreak up}, \texttt{directed\_\allowbreak matvec\_\allowbreak brackets\_\allowbreak exact} & \texttt{IEEE754Directed.lean:\allowbreak 445,\allowbreak 530,\allowbreak 544,\allowbreak 636,\allowbreak 753,\allowbreak 768,\allowbreak 825,\allowbreak 837,\allowbreak 849} & direct \\
+Horner, \texttt{p53} rows, \texttt{MulTree} & \texttt{horner\_\allowbreak up\_\allowbreak sound}, \texttt{upward\_\allowbreak generator\_\allowbreak row\_\allowbreak sound}, \texttt{scaled\_\allowbreak mul\_\allowbreak sound}, \texttt{scaled\_\allowbreak pow\_\allowbreak sound}, \texttt{MulTree}, \texttt{mulTree\_\allowbreak scaled\_\allowbreak sound}, \texttt{scaledPowSq}, \texttt{scaled\_\allowbreak pow\_\allowbreak sq\_\allowbreak sound}, \texttt{scaled\_\allowbreak denorm\_\allowbreak min\_\allowbreak guard} & \texttt{IEEE754Directed.lean:\allowbreak 939,\allowbreak 1032,\allowbreak 1098,\allowbreak 1143,\allowbreak 1161,\allowbreak 1186,\allowbreak 1253,\allowbreak 1256,\allowbreak 1264} & direct \\
+Taylor, squaring, Poisson bounds & \texttt{exp\_\allowbreak neg\_\allowbreak even\_\allowbreak odd\_\allowbreak bracket}, \texttt{exp\_\allowbreak neg\_\allowbreak even\_\allowbreak odd\_\allowbreak directed\_\allowbreak bracket}, \texttt{exp\_\allowbreak neg\_\allowbreak truncation\_\allowbreak M13}, \texttt{exp\_\allowbreak neg\_\allowbreak range\_\allowbreak reduction\_\allowbreak sound}, \texttt{exp\_\allowbreak neg\_\allowbreak binary\_\allowbreak squaring\_\allowbreak sound}, \texttt{poisson\_\allowbreak step\_\allowbreak down\_\allowbreak sound}/\texttt{up\_\allowbreak sound}, \texttt{poisson\_\allowbreak tail\_\allowbreak complement\_\allowbreak directed\_\allowbreak sound}, \texttt{poisson\_\allowbreak tail\_\allowbreak ratio\_\allowbreak bound}, \texttt{poisson\_\allowbreak rel\_\allowbreak norm\_\allowbreak enclosure}, \texttt{poisson\_\allowbreak cum\_\allowbreak tail\_\allowbreak ratio\_\allowbreak bound} & \texttt{PoissonTaylorCert.lean:\allowbreak 133,\allowbreak 284,\allowbreak 357,\allowbreak 384,\allowbreak 402,\allowbreak 475,\allowbreak 513,\allowbreak 556,\allowbreak 639,\allowbreak 644,\allowbreak 739} & direct \\
+Pure-kernel \texttt{LeanCert} constants & \texttt{cert\_\allowbreak exp\_\allowbreak neg\_\allowbreak half\_\allowbreak bounds}, \texttt{cert\_\allowbreak exp\_\allowbreak neg\_\allowbreak one\_\allowbreak bounds}, \texttt{cert\_\allowbreak exp\_\allowbreak neg\_\allowbreak unit\_\allowbreak interval}, \texttt{cert\_\allowbreak poisson\_\allowbreak peak\_\allowbreak examples}, \texttt{cert\_\allowbreak p53\_\allowbreak michaelis\_\allowbreak menten\_\allowbreak bound}, \texttt{cert\_\allowbreak p53\_\allowbreak steady1\_\allowbreak width\_\allowbreak and\_\allowbreak tail} & \texttt{PoissonTaylorCert.lean:\allowbreak 756,\allowbreak 761,\allowbreak 766,\allowbreak 771,\allowbreak 787,\allowbreak 793} & direct \\
+\bottomrule
+\end{tabular}
+\caption{Formal correspondence across IEEE-754 \texttt{binary64}, binary-squaring trees, Taylor bounds, and pure-kernel \texttt{LeanCert} theorems (\texttt{supplement/numerics/}).}\label{tab:corr-part6-numerics}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\setlength{\aboverulesep}{1.2pt}
+\setlength{\belowrulesep}{1.2pt}
+\renewcommand{\arraystretch}{0.88}
+\begin{tabular}{@{}%
+>{\raggedright\arraybackslash}p{.16\linewidth}%
+>{\raggedright\arraybackslash}p{.40\linewidth}%
+>{\raggedright\arraybackslash}p{.26\linewidth}%
+>{\raggedright\arraybackslash}p{.10\linewidth}@{}}
+\toprule
+Statement & Formal verification / executable routine & File / Artifact & Status \\
+\midrule
+Thm.~\ref{thm:signed-adjoint}, Eqs.~\eqref{eq:signed-read-fn}--\eqref{eq:signed-q-bracket} & \texttt{signed\_\allowbreak adjoint}, \texttt{radius}, \texttt{multiply} (rational block-power transport \& $8$-block witness) & \texttt{research/\allowbreak verify\_\allowbreak signed\_\allowbreak operators.py:\allowbreak 57} & proof + Python \\
+Prop.~\ref{prop:signed-window}, Eq.~\eqref{eq:signed-window} & \texttt{temporal\_\allowbreak support} (exact binary \& bipolar suffix fibers, $n=6$) & \texttt{research/\allowbreak verify\_\allowbreak signed\_\allowbreak operators.py:\allowbreak 211} & proof + Python \\
+Thm.~\ref{thm:oscillatory-memory}, Eq.~\eqref{eq:resonant-poly} & \texttt{damping\_\allowbreak states}, \texttt{uncertain\_\allowbreak frequency}, \texttt{resonant\_\allowbreak intervals} ($m\in\{2,3,4,6\}$) & \texttt{research/\allowbreak verify\_\allowbreak signed\_\allowbreak operators.py:\allowbreak 249,\allowbreak 309,\allowbreak 360} & proof + Python \\
+Thm.~\ref{thm:exact-argmax-pruning}, Eq.~\eqref{eq:argmax-bounds} & \texttt{int8\_\allowbreak gemv\_\allowbreak bounds\_\allowbreak kernel}, \texttt{quantize\_\allowbreak int8\_\allowbreak symmetric}, \texttt{run\_\allowbreak unit\_\allowbreak tests} & \texttt{research/\allowbreak spark\_\allowbreak int8\_\allowbreak lm\_\allowbreak head\_\allowbreak kernel.py:\allowbreak 159,\allowbreak 808,\allowbreak 875} & proof + CUDA \\
+Prop.~\ref{prop:gpu-top-k-soundness}, Eq.~\eqref{eq:gpu-rounding-radii} & \texttt{bf16\_bmax}, \texttt{int8\_bound\_pruned}, \texttt{prev\_bf16\_f32}, SGLang near-tie fallback & \texttt{bbopen/exact-lm-head}~\cite{bonner2026exactlmhead} (\texttt{csrc/\allowbreak exact\_\allowbreak lm\_\allowbreak head.cu}); SGLang \& TensorFold integrations & proof + CUDA \\
+Table~\ref{tab:int8-lm-head} & \texttt{time\_\allowbreak cuda\_\allowbreak interleaved}, \texttt{audit\_\allowbreak and\_\allowbreak benchmark\_\allowbreak shape} ($192$ N1X queries; GB10 standalone suite) & \texttt{research/\allowbreak spark\_\allowbreak int8\_\allowbreak lm\_\allowbreak head\_\allowbreak results.json}; \texttt{exact-lm-head/benchmarks/} & empirical \\
+\S\ref{sec:representation-boundaries}, Table~\ref{tab:llm-boundaries} & SGLang \texttt{Qwen4} head, TensorFold \texttt{Inkling}/\texttt{Qwen4}, cuBLAS $348\text{k}$-probe tree, \texttt{bf16x} vs.\ smem, \texttt{NWC}/\texttt{VMM} \texttt{FP8} & \texttt{docs/research/\allowbreak qwen4-*.md}; \texttt{research/\allowbreak qwen4\_*/\allowbreak README.md} & empirical \\
+\bottomrule
+\end{tabular}
+\caption{Correspondence across signed sparse adjoints, oscillatory state complexity, exact GPU top-$k$ screening, and lossless weight-coding boundaries (\S\ref{sec:signed-pruning}, $16{,}960$ Python checks, Blackwell CUDA implementations, and Qwen4/Inkling serving audits).}\label{tab:corr-part7}
+\end{table}

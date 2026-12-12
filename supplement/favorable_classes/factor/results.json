@@ -1,0 +1,13 @@
+{
+  "z3": {
+    "diagonal": "unsat",
+    "first_offdiagonal": "unsat",
+    "second_offdiagonal": "unsat",
+    "row_sum": "unsat",
+    "uncontrolled_factor_can_fail": "sat"
+  },
+  "finite_chains_checked": 256,
+  "max_observed_norm": "725/2048",
+  "uniform_bound": "853/2048",
+  "uniform_condition_bound": "2901/1195"
+}

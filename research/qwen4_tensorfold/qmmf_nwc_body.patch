@@ -1,0 +1,73 @@
+--- qmmf_body.cuh
++++ qmmf_nwc_body.cuh
+@@ -3,7 +3,7 @@
+     using T = PromptK32Tile;
+     static_assert(BK == 32 && MODE == BF16 && !CLUSTER && !FUSE && BN == 128, "unsplit BF16 K32");
+ #else
+-    using T = Tile<MODE, BM, BN, WM, WN, STAGES>;
++    using T = NwcTile<STAGES>;
+ #endif
+ #ifdef TF_QMMF_STRIDED
+     static_assert(BN == 64 || BN == 32, "a block reads one 64-column tile of words and scales, or its half");
+@@ -35,6 +35,12 @@
+     }
+ #endif
+ #endif
++    __shared__ uint32_t table[LUTN + 4];
++    load_lut(table, v.lut, tid, T::THREADS);
++    const unsigned address = __cvta_generic_to_shared(table);
++    const uint8_t* ranks = reinterpret_cast<const uint8_t*>(table + LUTN);
++    Window window;
++    const int ntile = n0/16 + wn;
+     auto stage = [&](int s) { return buf + s * T::STAGE; };
+     auto load = [&](int s, int g) {
+         unsigned char* p = stage(s);
+@@ -146,6 +152,8 @@
+         const unsigned char* pw = p + T::X;
+         const uint8_t* ps = p + T::X + T::W;
+         float d[T::MT][T::NT][4];
++        if ((it % 8) == 0) window.setup(v.data, v.bases, v.hdr, ntile*4 + it/8, lane);
++        uint4 cw; // Literal nibble plane, shared by the two K16 instructions of a group.
+         uint4 wq[T::NT];
+         uint32_t sq[T::NT][2];
+ #pragma unroll
+@@ -164,7 +172,7 @@
+             if constexpr (MODE == FP4) {
+                 const uint2 u = reinterpret_cast<const uint2*>(pw)[jj * 32 + lane];
+                 wq[j] = make_uint4(u.x, u.y, 0u, 0u);
+-            } else if constexpr (MODE != BF16) {
++            } else if constexpr (MODE != BF16 && MODE != MXFP8) {
+                 wq[j] = reinterpret_cast<const uint4*>(pw)[jj * 32 + lane];
+             }
+         }
+@@ -174,6 +182,20 @@
+ #else
+         for (int kt = 0; kt < GS / 16; ++kt) {
+ #endif
++            if ((kt & 1) == 0) {
++                const int group32 = it*2 + kt/2;
++                cw = raw_words1<ELEM_FP8>(v.low + ((ntile*64 + group32)*32 + lane)*8);
++            }
++            uint32_t operand[2][2];
++            #pragma unroll
++            for (int pair = 0; pair < 2; ++pair) {
++                const uint32_t word = pair ? ((kt & 1) ? cw.w : cw.y) : ((kt & 1) ? cw.z : cw.x);
++                #pragma unroll
++                for (int j = 0; j < 2; ++j) {
++                    const uint32_t e = window.pair<MAXR_FP8>(address, 32-PEEK, ranks);
++                    operand[j][pair] = two_bf16(word, e, 2*j);
++                }
++            }
+             uint32_t a[T::MT][4];
+ #pragma unroll
+             for (int i = 0; i < T::MT; ++i) {
+@@ -200,6 +222,9 @@
+ #endif
+                     b0 = v.x;
+                     b1 = v.y;
++                } else if constexpr (MODE == MXFP8) {
++                    b0 = operand[j][0];
++                    b1 = operand[j][1];
+                 } else {
+                     const uint32_t word = comp(wq[j], kt);
+                     b0 = fp8pair(word & 0xFFFFu);

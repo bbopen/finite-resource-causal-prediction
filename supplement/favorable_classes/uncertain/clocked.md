@@ -1,0 +1,36 @@
+# A public clock changes the positive-slack rate
+
+## Supplying time to the update and readout
+
+Keep the binary commands, zero initialization and fixed unknown retention 0 < l < h ≤ 1/2. Supply the exact integer time t to both the update and decoder without charging the clock against the checkpoint. Let N_clock be the minimum number of persistent labels under this contract, m = (l+h)/2, and ε₀=(h-l)/2. For fixed l,h as δ decreases to zero,
+
+    N_clock(ε₀+δ) = Θ_{l,h}(log log(1/δ)).
+    B_clock(ε₀+δ) = log₂ log log(1/δ) + O_{l,h}(1).
+
+The inner logarithms can be natural. Any other fixed bases there change the bit expression by at most an additive constant. The public clock can hold arbitrarily large integers. Its storage, and the precision used to evaluate decoder constants, are external resources.
+
+## A same-time lower bound
+
+Consider the history ending in n ones followed by a zero, with leading zero padding. Write p=n+1. On retentions l and h the reported outputs are l−l^p and h−h^p. At tolerance ε₀+δ the decoded prediction must belong to [m−h^p−δ, m−l^p+δ]. Starting with p₁=1, recursively choose p_next = ceil((p log(1/l)+log 4)/log(1/h)). Then h^(p_next) ≤ l^p/4, and the next allowed interval lies strictly to the right of the current one whenever l^p ≥ 4δ. All earlier intervals remain disjoint since their endpoints also increase with p. The recurrence satisfies R p ≤ p_next ≤ R p+C with fixed R=log(1/l)/log(1/h)>1 and C, so p_i grows geometrically. At least a constant times log log(1/δ) exponents meet the separation condition for all sufficiently small δ. Pad all these histories to the same final time. A deterministic decoder given that common clock value needs a distinct label for each interval. At δ=0 one can take any finite number of exponents.
+
+## Sufficient precision for the age of an event
+
+First assume the newest bit is zero. Let j≥1 be the age of the preceding zero, so that the intervening j−1 commands are ones. At retention a the deficit a−x is in [(1−a)a^j, a^j]. This follows by applying the recurrence to the forced suffix and allowing the output just before the preceding zero to range over [0,1]. The complete-history output increases with a on [l,h] because each causal weight (1−a)a^i for i≥1 is increasing there and the newest bit is zero. The allowable midpoint-correction interval at tolerance ε₀ is consequently [l−x_l,h−x_h] for a prediction m−v. If a label specifies only j in an integer interval [p,q], it suffices that
+
+    l^p ≤ (1-h)h^q.
+
+Then v=l^p works for every such history. The reflected answer covers a newest one by complementing outputs and commands, also complementing the padded prior. Fix 1<c<log(1/l)/log(1/h). For all sufficiently large p and q≤cp the inequality follows from (l/h^c)^p ≤ 1−h. For j known to satisfy j≥M, choose v=0. Since 0 ≤ l−x_l ≤ l^M this costs at most δ extra if l^M ≤ δ. The same v works when the current symbol has no prior occurrence, by using the constant opposite past. Ages j within any fixed distance can be handled at error ε₀ from a fixed-length recent suffix. Indeed, if the suffix contains the preceding equal bit at age j, the earlier width identity gives width at most (h−l)+l^k−d_j for k>j. For a finite range of j each d_j is positive, so a common constant k makes l^k ≤ min d_j.
+
+## A finite clocked update
+
+Take a constant A≥1 so 1+1/A<c. For exact time t and an event time s<t, partition the nonnegative integer times into aligned dyadic cells of lengths w=1,2,4,…, with inclusive endpoints. A cell I containing s is admissible when t−max(I)≥Aw. Use the largest admissible ancestor of the singleton {s}, or the singleton itself if none is admissible. Ancestor admissibility implies descendant admissibility. For the same event as t increments, its previous cell stays admissible if previously admissible. Promote it to its largest new admissible ancestor, retaining a singleton if necessary. Thus the update can follow the cell by successive merges without knowing s.
+
+Write [p,q]=[t−max(I),t−min(I)]. For a selected nonsingleton cell, q=p+w−1≤(1+1/A)p. The same bound holds for a singleton. For each w the selected cell's parent of width 2w is ineligible, so p<2Aw+w. At any one t there are at most a constant depending on A of these aligned cells of width w, since their right endpoints lie in an interval of length (2A+1)w. If p≥M, forget the cell permanently for that event and store an old-event symbol. Every retained nonsingleton then has w<M/A. The O(log M) eligible levels and a fixed number of possibilities per level give O(log M) labels. For an explicit code store the level and the integer floor((t−1)/w)−min(I)/w. Alignment makes the latter term an integer, and the parent bound places the difference between zero and 2A+2. From these two small integers and the clock alone the decoder recovers the exact cell. The same labels are reused at different times. Promotion only enlarges a set known to contain the event. Integer arithmetic makes each age enclosure exact despite changes of scale. The update recovers the prior cell using t−1 before computing its new encoding at t. The old-event rule remains valid because the true age increases until the next occurrence.
+
+To see why only one cell is needed, keep a fixed recent bit window and the cell for the older of the two last-symbol timestamps strictly before t, with a special value for an absent event. The newer timestamp is t−1 and its symbol is in the window. At t+1 use the just processed command u_t. If it equals u_(t−1), promote the older cell for the same event. If it differs, the new older event occurred exactly at t−1. At the first input use a virtual zero at time 0 and no earlier one. On readout the preceding occurrence of the current symbol is either exactly at t−1, represented by the stored older cell, or absent. The fixed window handles all j below a constant. Specifically, choose a threshold P for which the age inequality holds whenever p≥P, and a local window covering all j≤ceil(cP) with a sufficiently small unknown-tail term as above. If p<P the local decoder applies, because q≤cp. For all other retained cells use v=l^p. An old or absent cell uses v=0, and complementation handles the other latest bit. The window contributes a fixed multiplicative factor in the label count. Taking the least M with l^M≤δ yields O(log log(1/δ)) clocked labels.
+
+This establishes the stated matching orders. The sharper memory count depends on giving the encoder and decoder the same unbounded time for free. At exactly the floor a finite predictor still fails at a single shared readout time.
+
+## Exact-arithmetic checks of the clocked machine
+
+The companion script clocked.py implements the dyadic label and decoder with rational arithmetic for l=1/4, h=1/3. At slack 4^(−6) it compared 98,298 outputs across all binary words of lengths 1 through 14 and three retentions. At slack 4^(−512) it checked 9,186 additional outputs on long switched runs across two time origins, plus 8,264 updates to age enclosures and 3,651 timestamp–age pairs. Some cell tests used time origins greater than 2^160. An exact finite packing exhibited 20 mutually incompatible code labels at one readout time of 624. These finite experiments exercise promotion, forgetting, initialization and readout. The general count follows from the packing and cell arguments.

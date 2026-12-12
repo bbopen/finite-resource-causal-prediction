@@ -1,0 +1,94 @@
+\section{Positive Filters, Collision Packing, and Universal Memory Laws}\label{sec:positive-filters}
+
+Moving from abstract history equivalence to scalar causal filters reveals a sharp dependency hierarchy: first, filter normalization and nonnegative weights determine exact full-history diameters and sliding-window errors via weight overlap (prior to any single-crossing assumption); second, bounded-width layered transitions collide binary counts into forced readout bands; third, adding single-crossing endpoint monotonicity classifies all monotone filter families by one payment-to-tail ratio.
+
+\subsection{Normalized positive-filter overlap}\label{sec:filter-overlap}
+
+Consider any family of normalized nonnegative impulse responses $\{g_\theta\}_{\theta\in\Theta}$ on $\mathbb{N}$ satisfying $g_\theta(j)\ge 0$ and $\sum_{j\ge 0} g_\theta(j)=1$. With zero padding before startup, a chronological binary word $w=u_1\cdots u_t\in\{0,1\}^*$ produces scalar output $F(w,\theta)=\sum_{j=0}^{t-1} g_\theta(j) u_{t-j}$. Under free binary inputs and arbitrarily long horizons, overlap between pairwise impulse profiles governs both the full-history floor and the sliding-window optimum before invoking any single-crossing order:
+\begin{equation}
+D = \sup_{\theta,\phi\in\Theta}\sum_{j\ge 0}\bigl(g_\theta(j)-g_\phi(j)\bigr)_+\,,\qquad
+2e_m^* = \sup_{\theta,\phi\in\Theta}\Bigl(1 - \sum_{j=0}^{m-1}\min\bigl(g_\theta(j),g_\phi(j)\bigr)\Bigr)\,.
+\label{eq:filter-overlap}
+\end{equation}
+Both identities in~\eqref{eq:filter-overlap} are machine-checked directly in \texttt{FilterDiameter.lean} prior to any single-crossing order (Figure~\ref{fig:filter-overlap}(a)): maximizing $F(w,\theta)-F(w,\phi)$ over $u_{t-j}\in\{0,1\}$ sets $u_{t-j}=1$ whenever $g_\theta(j)>g_\phi(j)$ and $0$ otherwise, establishing $D=\sup_{\theta,\phi}\sum_{j\ge 0}(g_\theta(j)-g_\phi(j))_+$ and full-history minimax error $e\ge D/2$. For a fixed parameter pair $(\theta,\phi)$ and trailing length-$m$ suffix $u=(u_{t-m+1},\dots,u_t)\in\{0,1\}^m$, choosing earlier prefix bits to maximize $\theta$'s tail weight beyond lag~$m$ while setting $\phi$'s tail weight to zero produces difference $\sum_{j<m}(g_\theta(j)-g_\phi(j))u_{t-j} + (1-\sum_{j<m}g_\theta(j))$, whose symmetric maximum over $(\theta,\phi)$ and $u\in\{0,1\}^m$ is $1-\sum_{j<m}\min(g_\theta(j),g_\phi(j))$. Conversely, each suffix fiber has diameter at most $\sup_{\theta,\phi}(1-\sum_{j<m}\min(g_\theta(j),g_\phi(j)))$, so its midpoint meets half that width, and arbitrarily long equal-length paddings approach this bound even against timed sliding-window decoders receiving~$|w|$ (Table~\ref{tab:corr-part1}). When one pair of endpoints gives a global lower envelope across lags, Proposition~\ref{prop:window-minimax} provides an explicit affine decoder realizing this bound exactly.
+
+\begin{proposition}[Sliding-window minimax formula]\label{prop:window-minimax}
+Let $g\colon\Theta\times\{0,\dots,m-1\}\to[0,\infty)$ satisfy $\sum_{j=0}^{m-1}g_j(\theta)\le 1$ for every $\theta\in\Theta$. Suppose two parameter values $\theta_1,\theta_2\in\Theta$ realize the lower envelope $c_j \coloneqq \min(g_j(\theta_1),g_j(\theta_2))\le g_j(\theta)$ for all $\theta\in\Theta$ and $0\le j<m$. Then a length-$m$ sliding window achieves uniform error at most $e$ across all suffixes $u\in\{0,1\}^m$, parameters $\theta\in\Theta$, and unknown tail remainders $r\in[0,\,1-\sum_{j=0}^{m-1}g_j(\theta)]$ if and only if
+\begin{equation}
+e \ge \frac{1}{2}\biggl(1 - \sum_{j=0}^{m-1}\min\bigl(g_j(\theta_1),g_j(\theta_2)\bigr)\biggr)\,.
+\label{eq:win-mm}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Setting $u_j=\mathbf{1}_{g_j(\theta_2)\le g_j(\theta_1)}$ and assigning maximal remainder $1-\sum_{j<m}g_j(\theta_1)$ to $\theta_1$ against zero remainder to $\theta_2$ separates outputs by $1-\sum_{j=0}^{m-1}c_j$, forcing~\eqref{eq:win-mm}. Conversely, the affine decoder $d(u)=\sum_{j=0}^{m-1}c_j u_j+\frac{1}{2}(1-\sum_{j=0}^{m-1}c_j)$ brackets every admissible response within half that spread. Applying equal-length $0^N$ and $1^N$ prefixes as $N\to\infty$ transfers this tail-remainder model onto true finite histories whenever normalization holds.
+\end{proof}
+
+\input{figures/filter_overlap_figure}
+
+\subsection{ROBP layer collision and age-quantizer interfaces}\label{sec:collision-quantizer}
+
+To obstruct sub-polynomial clocked checkpoints (Width-$K$ layered ROBPs, Definition~\ref{def:checkpoint-models}), a single collision mechanism forces one state to confuse a sparse input count with a dense input count over an $n$-bit programmable block (\texttt{LayerCollision.lean}).
+
+\begin{proposition}[ROBP layer collision and forced band]\label{prop:layer-collision}
+Fix $K\ge 1$, $n\ge 0$, and a reachability relation $R_t\subseteq\{1,\dots,K\}\times\mathbb{N}$ along a width-$K$, length-$n$ layered ROBP satisfying $\exists q,\,R_0(q,0)$ and transitions $\forall t<n,q,b\in\{0,1\},\ \exists q',\ \forall c,\ R_t(q,c)\implies R_{t+1}(q',c+b)$.
+\begin{enumerate}
+\item There exist a layer-$n$ state $q$ and counts $a,b\in\mathbb{N}$ satisfying $R_n(q,a)$, $R_n(q,b)$, $a<2K$, and $2b\ge n$.
+\item If $v\colon\{1,\dots,K\}\to\mathbb{R}$ and $F,S,\delta\ge 0$ obey $Fc-\delta\le v(q)\le Sc+2\delta$ whenever $R_n(q,c)$, then some state~$q$ satisfies the forced band
+\begin{equation}
+\frac{Fn}{2} - \delta \le v(q) \le 2SK + 2\delta\,.
+\label{eq:forced-band}
+\end{equation}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Maintain $2K$ witness triples $(q_i,a_i,b_i)$ ($i\in\{0,\dots,2K-1\}$) with $R_t(q_i,a_i)$, $R_t(q_i,b_i)$, $a_i\le i$, and $\sum_{i=0}^{2K-1}b_i\ge Kt$. Routing one minimal-index anchor per occupied state along a $0$-transition leaves at least $2K-K=K$ paired indices taking $1$-transitions, raising $\sum b_i$ by at least~$K$ while preserving $a'_i\le i$. At $t=n$, some triple achieves $2b_i\ge n$ alongside $a_i<2K$; substituting into the upper and lower linear inequalities gives~\eqref{eq:forced-band}.
+\end{proof}
+
+In the dual direction, clocked and periodic upper bounds rely on an \emph{age-quantizer interface}: tracking only when a single rare symbol last occurred (modulo a period~$P$ up to cutoff horizon~$H$) within controlled slack $d(x)\ge 1$. For dyadic periods $P=2^\kappa\in[H,2H]$, \texttt{AgeLadder.\allowbreak dyadic\_cover} provides $4G$ mesh rows in at most $8G+1$ private states via nested halving steps whenever $H\le g_G$ ($g_0=0$, $g_{i+1}=g_i+d(g_i)+1$), recorded with full details in Appendix~\ref{app:temporal} (Proposition~\ref{prop:dyadic-age}). Arbitrary periods $P\ge 1$ (including prime periods) use a six-slot periodic mesh constructed there alongside Theorem~\ref{thm:rc-periodic}.
+
+\subsection{Monotone single-crossing filter families}\label{sec:single-crossing}
+
+We now specialize normalized positive filters to an axiomatic monotone single-crossing class (\texttt{KernelCore.lean}, imported acyclically by concrete filter modules and re-exported verbatim by \texttt{GeneralKernel.lean}) parameterizing $(S_\theta)_{\theta\in[a,b]}$ ($a<b$) by normalized nonincreasing survival tails $S_\theta\colon\mathbb{N}\to\mathbb{R}$ obeying: $S_\theta(0)=1$, $S_\theta(j)\ge S_\theta(j+1)\ge 0$, $\lim_{j\to\infty}S_\theta(j)=0$, single-crossing lag monotonicity at some $k\ge 1$ ($w_a(j)\le w_\theta(j)\le w_b(j)$ for $j<k$ and $w_b(j)\le w_\theta(j)\le w_a(j)$ for $j\ge k$, where $w_\theta(j)=S_\theta(j)-S_\theta(j+1)$), and nonincreasing weights $w_a,w_b$ for $j\ge k$. By telescoping~\eqref{eq:filter-overlap}, every such family has intrinsic diameter $D=S_a(k)-S_b(k)$. Its clocked dynamics are organized by the \emph{payment-to-tail ratio} $R(p)=w_a(p)/S_b(p)$.
+
+\begin{theorem}[Clocked lower and upper bounds and phase classification for single-crossing filters]\label{thm:general-filter}
+Let $(S_\theta)_{\theta\in[a,b]}$ be any monotone single-crossing filter family with crossing lag~$k\ge 1$ and payment-to-tail ratio $R(p)=w_a(p)/S_b(p)$.
+\begin{enumerate}
+\item (Floor, sliding windows, autonomous pumping.) Full-history error satisfies $e\ge D/2$; sliding windows of length $m\ge k$ succeed at slack $\delta$ if and only if $S_b(m)\le 2\delta$; autonomous $K$-state predictors satisfy $S_b(k+K)\le 2\delta$.
+\item (Clocked forced-band lower bound.) Fix $n>0$, horizon $T\ge k+2n$, and $\delta\ge 0$. Whenever $12\delta\le n\,w_b(k+2n-1)$ and $w_a(k+n),S_b(k+n)>0$, every $K$-state clocked predictor meeting error $D/2+\delta$ over all histories obeys
+\begin{equation}
+K \ge \frac{n\,w_b(k+2n-1)}{8\,w_a(k+n)}\,,\qquad\text{which at }k=1\text{ writes as }
+K \ge \frac{n\,w_b(2n)}{8\,S_b(n+1)\,R(n+1)}\,.
+\label{eq:gen-pay-lower}
+\end{equation}
+\item (Single-event clocked upper bound for $k=1$.) Assume $k=1$, $w_b(j)>0$, uniform separation $\kappa\,w_b(j)\le w_a(j)$ ($\kappa>1$) for all $j\ge 1$, and eventual displaced-age payment $S_b(p+1)\le w_a(1+\lfloor r(p+1)\rfloor)$ for some $r>1$, $J_0\in\mathbb{N}$, and all $p\ge J_0$. Then for every $H$ with $S_b(H)\le\delta$, a clocked checkpoint attains error $D/2+\delta$ in $K=O(1+\log(H+1))$ states.
+\item (Stretched-exponential separation and logarithmic unit-spread phases.) As $\delta\downarrow 0$: (i) stretched-exponential tails $S_\theta(j)=\exp(-\theta j^\alpha)$ ($\alpha\in(0,1]$, $1\le a<b$) require $\Omega((\ln(1/\delta))^{1/\alpha})$ autonomous states against $O(\log\log(1/\delta))$ clocked states; (ii) along unit power-law spread $b=a+1$ via $S_\theta(j)=u(j)^{-\theta}$, sub- and super-logarithmic shifts split $R(p)$ cleanly: $u_-(t)=(t+1)(\ln(\mathrm{e}^M+t)/M)^{-\gamma}$ ($M=\max(4,4\gamma)$, $\gamma>0$, $a\ge 4$) makes $R(p)\asymp(\ln p)^{-\gamma}\to 0$ and forces $K\ge\Omega((\ln(1/\delta))^\gamma)$ clocked states, whereas $u_+(t)=(t+1)(\ln(4+t)/\ln 4)^\gamma$ ($\gamma>0$, $a\ge 2$) makes $R(p)\asymp(\ln p)^{+\gamma}\to\infty$ and achieves $K\le O(\ln(1/\delta))$ clocked states.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Part~(1) specializes the overlap minimax theorems of \texttt{FilterDiameter.lean} directly via single-crossing endpoint identities together with pumping along $1^n 0^k$ (\texttt{KernelCore.lean}). Note that~\eqref{eq:gen-pay-lower} takes safety across every history and applies Proposition~\ref{prop:layer-collision} with block output difference $F=w_b(k+2n-1)$ and upper slope $S=w_a(k+n)=R(k+n)S_b(k+n)$; Section~\ref{sec:rc-powerlaw} establishes a stronger terminal-time-only version for power laws. Part~(3) feeds linear growth $d(p)\approx (r-1)(p+1)$ past exact early prefix $J_0$ into Proposition~\ref{prop:dyadic-age} so paying one rare lag covers all older remaining tails. Part~(4) (\texttt{GeneralKernel.lean}) discharges premises~(1)--(3) analytically for $e^{-\theta j^\alpha}$ and logarithmic factors $u_-(t)$ and $u_+(t)$ (full Lean declaration index in Table~\ref{tab:corr-part2}).
+\end{proof}
+
+Notice that the asymptotic ratio $R(p)=w_a(p)/S_b(p)$ organizes all concrete binary-input filter families (Figure~\ref{fig:filter-overlap}(b) and Table~\ref{tab:filter-phases}), yet $R(p)$ by itself neither fixes the block numerator $n w_b(k+2n-1)$ nor guarantees the displaced-age inequality $S_b(p+1)\le w_a(1+\lfloor r(p+1)\rfloor)$, both of which must be verified per family.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}%
+>{\raggedright\arraybackslash}p{.27\linewidth}%
+>{\raggedright\arraybackslash}p{.21\linewidth}%
+>{\raggedright\arraybackslash}p{.24\linewidth}%
+>{\raggedright\arraybackslash}p{.22\linewidth}@{}}
+\toprule
+Filter family & Payment ratio $R(p)$ & Autonomous bits & Clocked bits \\
+\midrule
+Exponential RC ($[\ell,h]$) & exp.\ diverging & $\Theta(\log\ln(1/\delta))$ det.\par $\Theta(\log\log\ln(1/\delta))$ rand. & $\Theta(\log\log\ln(1/\delta))$ \\
+Stretched exp.\ ($e^{-\theta j^\alpha}$) & super-poly.\ diverging & $\Omega(\alpha^{-1}\log\ln(1/\delta))$ & $O(\log\log\ln(1/\delta))$ \\
+Power law wide ($b-a>1$) & $p^{b-a-1}\to\infty$ & $\Theta(\log(1/\delta))$ & $\Theta(\log\log\log(1/\delta))$ \\
+Unit spread ($u_+$, $b=a+1$) & $(\ln p)^{+\gamma}\to\infty$ & $\Omega(\log(1/\delta))$ & $O(\log\ln(1/\delta))$ \\
+Power law unit ($b=a+1$) & $\Theta(1)$ & $\Theta(\log(1/\delta))$ & $\Omega(\log\frac{\ln(1/\delta)}{\ln\ln(1/\delta)})$--$O(\log\ln(1/\delta))$ \\
+Unit spread ($u_-$, $b=a+1$) & $(\ln p)^{-\gamma}\to 0$ & $\Omega(\log(1/\delta))$ & $\Omega(\gamma\log\ln(1/\delta))$ \\
+Power narrow ($0<b-a<1$) & $p^{-(1-(b-a))}\to 0$ & $\Theta(\log(1/\delta))$ & $\Omega((1-(b-a))\log H)$--$O(\log H)$ \\
+\bottomrule
+\end{tabular}
+\caption{Asymptotic memory classification of monotone single-crossing filter families over $\{0,1\}^*$ ($H=\delta^{-1/b}$ for power laws), organized by the payment-to-tail ratio $R(p)=w_a(p)/S_b(p)$.}\label{tab:filter-phases}
+\end{table}

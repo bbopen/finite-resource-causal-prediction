@@ -1,0 +1,4099 @@
+{
+  "meta": {
+    "timeout_s": 180,
+    "completed_cases": 33,
+    "total_cases": 33,
+    "tools": [
+      "ours",
+      "storm2_default",
+      "storm2_sound",
+      "storm2_dd",
+      "storm2_exact",
+      "mcsta_default",
+      "mcsta_sound"
+    ],
+    "stormpy_version": "2.0.0",
+    "mcsta_version": "3.1.315"
+  },
+  "summary": {
+    "per_tool": {
+      "ours": {
+        "attempted": 33,
+        "statuses": {
+          "OK": 33
+        }
+      },
+      "storm2_default": {
+        "attempted": 33,
+        "statuses": {
+          "OK": 25,
+          "TIMEOUT": 8
+        }
+      },
+      "storm2_sound": {
+        "attempted": 33,
+        "statuses": {
+          "TIMEOUT": 12,
+          "OK": 21
+        }
+      },
+      "storm2_dd": {
+        "attempted": 11,
+        "statuses": {
+          "TIMEOUT": 5,
+          "OK": 5,
+          "ERROR": 1
+        }
+      },
+      "storm2_exact": {
+        "attempted": 8,
+        "statuses": {
+          "OK": 2,
+          "TIMEOUT": 6
+        }
+      },
+      "mcsta_default": {
+        "attempted": 33,
+        "statuses": {
+          "TIMEOUT": 8,
+          "OK": 13,
+          "UNSUPPORTED": 12
+        }
+      },
+      "mcsta_sound": {
+        "attempted": 33,
+        "statuses": {
+          "TIMEOUT": 10,
+          "OK": 11,
+          "UNSUPPORTED": 12
+        }
+      }
+    },
+    "head_to_head_vs_ours": {
+      "storm2_default": {
+        "both_ok": 25,
+        "ours_faster_count": 9,
+        "comp_faster_count": 16,
+        "ours_ok_where_comp_non_ok": 8,
+        "median_speedup_all": 0.48,
+        "geomean_speedup_all": 0.53,
+        "large_both_ok": 16,
+        "median_speedup_large_100k": 1.04,
+        "geomean_speedup_large_100k": 0.82
+      },
+      "storm2_sound": {
+        "both_ok": 21,
+        "ours_faster_count": 12,
+        "comp_faster_count": 9,
+        "ours_ok_where_comp_non_ok": 12,
+        "median_speedup_all": 1.27,
+        "geomean_speedup_all": 1.07,
+        "large_both_ok": 14,
+        "median_speedup_large_100k": 1.56,
+        "geomean_speedup_large_100k": 1.34
+      },
+      "storm2_dd": {
+        "both_ok": 5,
+        "ours_faster_count": 3,
+        "comp_faster_count": 2,
+        "ours_ok_where_comp_non_ok": 6,
+        "median_speedup_all": 5.37,
+        "geomean_speedup_all": 1.53,
+        "large_both_ok": 5,
+        "median_speedup_large_100k": 5.37,
+        "geomean_speedup_large_100k": 1.53
+      },
+      "storm2_exact": {
+        "both_ok": 2,
+        "ours_faster_count": 0,
+        "comp_faster_count": 2,
+        "ours_ok_where_comp_non_ok": 6,
+        "median_speedup_all": 0.07,
+        "geomean_speedup_all": 0.07,
+        "large_both_ok": 0,
+        "median_speedup_large_100k": null,
+        "geomean_speedup_large_100k": null
+      },
+      "mcsta_default": {
+        "both_ok": 13,
+        "ours_faster_count": 4,
+        "comp_faster_count": 9,
+        "ours_ok_where_comp_non_ok": 20,
+        "median_speedup_all": 0.7,
+        "geomean_speedup_all": 0.67,
+        "large_both_ok": 9,
+        "median_speedup_large_100k": 0.82,
+        "geomean_speedup_large_100k": 0.7
+      },
+      "mcsta_sound": {
+        "both_ok": 11,
+        "ours_faster_count": 3,
+        "comp_faster_count": 8,
+        "ours_ok_where_comp_non_ok": 22,
+        "median_speedup_all": 0.63,
+        "geomean_speedup_all": 0.63,
+        "large_both_ok": 9,
+        "median_speedup_large_100k": 0.96,
+        "geomean_speedup_large_100k": 0.71
+      }
+    }
+  },
+  "cases": [
+    {
+      "benchmark": {
+        "index": 1,
+        "id": "ctmc/tandem/tandem.jani:first_queue[c=2047,T=1000,t=0.2]",
+        "group": "Large Explicit",
+        "tier": "B_scale",
+        "cat": "ctmc",
+        "fam": "tandem",
+        "jani_file": "tandem.jani",
+        "prop": "first_queue",
+        "prop_type": "prob-reach-time-bounded",
+        "open_params": {
+          "c": 2047,
+          "T": 1000,
+          "t": 0.2
+        },
+        "var_bound": null,
+        "prefix_cap": null,
+        "expected_states": 8386560,
+        "baseline_states": 8386560,
+        "baseline_represented_states": null,
+        "baseline_status": "PASS",
+        "baseline_L": 1.0812463373637354e-22,
+        "baseline_U": 7.817651110140658e-22,
+        "ref_value": 0.0,
+        "ref_kind": "approx_scalar",
+        "exact_point_str": null,
+        "exact_oracle": null
+      },
+      "runs": {
+        "ours": {
+          "tool": "ours",
+          "status": "OK",
+          "wall_s": 29.1891,
+          "peak_rss_mb": 2789.34,
+          "states": 8386560,
+          "build_s": 10.259860000000002,
+          "solve_s": 18.575029,
+          "internal_total_s": 28.834889,
+          "value": null,
+          "lo": 1.0812463373637354e-22,
+          "hi": 7.817651110140658e-22,
+          "exact_str": null,
+          "method": "gpu_ctmc_unif",
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "approx_scalar",
+            "ref_value": 0.0,
+            "abs_diff": 4.449448723752197e-22,
+            "within_tol": true
+          }
+        },
+        "storm2_default": {
+          "tool": "storm2_default",
+          "status": "OK",
+          "wall_s": 62.175,
+          "peak_rss_mb": 3018.5,
+          "states": 8386560,
+          "build_s": 8.097781,
+          "solve_s": 53.979549,
+          "internal_total_s": 62.077902,
+          "value": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "approx_scalar",
+            "ref_value": 0.0,
+            "abs_diff": 0.0,
+            "within_tol": true
+          }
+        },
+        "storm2_sound": {
+          "tool": "storm2_sound",
+          "status": "TIMEOUT",
+          "wall_s": 180.0083,
+          "peak_rss_mb": 3048.41,
+          "error": "timeout > 180s"
+        },
+        "mcsta_default": {
+          "tool": "mcsta_default",
+          "status": "TIMEOUT",
+          "wall_s": 180.0219,
+          "peak_rss_mb": 3579.92,
+          "error": "timeout > 180s"
+        },
+        "mcsta_sound": {
+          "tool": "mcsta_sound",
+          "status": "TIMEOUT",
+          "wall_s": 180.0202,
+          "peak_rss_mb": 3580.14,
+          "error": "timeout > 180s"
+        }
+      }
+    },
+    {
+      "benchmark": {
+        "index": 2,
+        "id": "ctmc/tandem/tandem.jani:first_queue[c=1023,T=1000,t=0.2]",
+        "group": "Large Explicit",
+        "tier": "B_scale",
+        "cat": "ctmc",
+        "fam": "tandem",
+        "jani_file": "tandem.jani",
+        "prop": "first_queue",
+        "prop_type": "prob-reach-time-bounded",
+        "open_params": {
+          "c": 1023,
+          "T": 1000,
+          "t": 0.2
+        },
+        "var_bound": null,
+        "prefix_cap": null,
+        "expected_states": 2096128,
+        "baseline_states": 2096128,
+        "baseline_represented_states": null,
+        "baseline_status": "PASS",
+        "baseline_L": 2.969377497079274e-12,
+        "baseline_U": 2.969377497439478e-12,
+        "ref_value": 2.969153639e-12,
+        "ref_kind": "approx_scalar",
+        "exact_point_str": null,
+        "exact_oracle": null
+      },
+      "runs": {
+        "ours": {
+          "tool": "ours",
+          "status": "OK",
+          "wall_s": 5.2872,
+          "peak_rss_mb": 1078.07,
+          "states": 2096128,
+          "build_s": 2.326797,
+          "solve_s": 2.596263,
+          "internal_total_s": 4.9230599999999995,
+          "value": null,
+          "lo": 2.969377497079274e-12,
+          "hi": 2.969377497439478e-12,
+          "exact_str": null,
+          "method": "gpu_ctmc_unif",
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "approx_scalar",
+            "ref_value": 2.969153639e-12,
+            "abs_diff": 2.2385825937577197e-16,
+            "within_tol": true
+          }
+        },
+        "storm2_default": {
+          "tool": "storm2_default",
+          "status": "OK",
+          "wall_s": 9.0723,
+          "peak_rss_mb": 825.94,
+          "states": 2096128,
+          "build_s": 1.880623,
+          "solve_s": 7.114824,
+          "internal_total_s": 8.996001,
+          "value": 2.9691536388074092e-12,
+          "lo": 2.9691536388074092e-12,
+          "hi": 2.9691536388074092e-12,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "approx_scalar",
+            "ref_value": 2.969153639e-12,
+            "abs_diff": 1.925909110570729e-22,
+            "within_tol": true
+          }
+        },
+        "storm2_sound": {
+          "tool": "storm2_sound",
+          "status": "OK",
+          "wall_s": 17.1,
+          "peak_rss_mb": 825.23,
+          "states": 2096128,
+          "build_s": 1.868513,
+          "solve_s": 15.136891,
+          "internal_total_s": 17.005988,
+          "value": 2.9693774970905414e-12,
+          "lo": 2.9693774970905414e-12,
+          "hi": 2.9693774970905414e-12,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "approx_scalar",
+            "ref_value": 2.969153639e-12,
+            "abs_diff": 2.238580905412619e-16,
+            "within_tol": true
+          }
+        },
+        "mcsta_default": {
+          "tool": "mcsta_default",
+          "status": "TIMEOUT",
+          "wall_s": 180.0172,
+          "peak_rss_mb": 929.97,
+          "error": "timeout > 180s"
+        },
+        "mcsta_sound": {
+          "tool": "mcsta_sound",
+          "status": "TIMEOUT",
+          "wall_s": 180.016,
+          "peak_rss_mb": 928.66,
+          "error": "timeout > 180s"
+        }
+      }
+    },
+    {
+      "benchmark": {
+        "index": 3,
+        "id": "mdp/tireworld/tireworld.35.jani:goal",
+        "group": "Large Explicit",
+        "tier": "B_scale",
+        "cat": "mdp",
+        "fam": "tireworld",
+        "jani_file": "tireworld.35.jani",
+        "prop": "goal",
+        "prop_type": "prob-reach",
+        "open_params": {},
+        "var_bound": null,
+        "prefix_cap": null,
+        "expected_states": 9174970,
+        "baseline_states": 9174970,
+        "baseline_represented_states": null,
+        "baseline_status": "PASS",
+        "baseline_L": 1,
+        "baseline_U": 1,
+        "ref_value": 1,
+        "ref_kind": "exact_scalar",
+        "exact_point_str": "1",
+        "exact_oracle": null
+      },
+      "runs": {
+        "ours": {
+          "tool": "ours",
+          "status": "OK",
+          "wall_s": 21.6696,
+          "peak_rss_mb": 8809.77,
+          "states": 9174970,
+          "build_s": 16.697283000000002,
+          "solve_s": 4.605601,
+          "internal_total_s": 21.302884000000002,
+          "value": null,
+          "lo": 1,
+          "hi": 1,
+          "exact_str": null,
+          "method": "gpu_directed_interval_iter",
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "1",
+            "enclosed": true
+          }
+        },
+        "storm2_default": {
+          "tool": "storm2_default",
+          "status": "OK",
+          "wall_s": 33.019,
+          "peak_rss_mb": 2315.14,
+          "states": 9174970,
+          "build_s": 29.445646,
+          "solve_s": 3.49061,
+          "internal_total_s": 32.93868,
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "1",
+            "rel_err": 0.0,
+            "within_1e-6": true
+          }
+        },
+        "storm2_sound": {
+          "tool": "storm2_sound",
+          "status": "OK",
+          "wall_s": 33.9441,
+          "peak_rss_mb": 2320.09,
+          "states": 9174970,
+          "build_s": 30.115592,
+          "solve_s": 3.742265,
+          "internal_total_s": 33.860338,
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "1",
+            "rel_err": 0.0,
+            "within_1e-6": true
+          }
+        },
+        "storm2_dd": {
+          "tool": "storm2_dd",
+          "status": "TIMEOUT",
+          "wall_s": 180.0117,
+          "peak_rss_mb": 3908.76,
+          "error": "timeout > 180s"
+        },
+        "mcsta_default": {
+          "tool": "mcsta_default",
+          "status": "OK",
+          "wall_s": 21.9801,
+          "peak_rss_mb": 5967.15,
+          "states": 9174970,
+          "build_s": 14.736,
+          "solve_s": 7.066,
+          "internal_total_s": 21.912,
+          "mcsta_memory_mb": 5967.15,
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "warning": "Final error: 8.929010492960642E-07",
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "1",
+            "enclosed": true
+          }
+        },
+        "mcsta_sound": {
+          "tool": "mcsta_sound",
+          "status": "OK",
+          "wall_s": 21.4864,
+          "peak_rss_mb": 6037.06,
+          "states": 9174970,
+          "build_s": 14.704,
+          "solve_s": 6.621,
+          "internal_total_s": 21.426,
+          "mcsta_memory_mb": 6037.06,
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "1",
+            "enclosed": true
+          }
+        }
+      }
+    },
+    {
+      "benchmark": {
+        "index": 4,
+        "id": "dtmc/nand/nand.jani:reliable[N=40,K=4]",
+        "group": "Large Explicit",
+        "tier": "B_scale",
+        "cat": "dtmc",
+        "fam": "nand",
+        "jani_file": "nand.jani",
+        "prop": "reliable",
+        "prop_type": "prob-reach",
+        "open_params": {
+          "N": 40,
+          "K": 4
+        },
+        "var_bound": null,
+        "prefix_cap": null,
+        "expected_states": 3999522,
+        "baseline_states": 3999522,
+        "baseline_represented_states": null,
+        "baseline_status": "PASS",
+        "baseline_L": 0.6186822208151487,
+        "baseline_U": 0.618682220815253,
+        "ref_value": "0.6186822208152001",
+        "ref_kind": "exact_rational",
+        "exact_point_str": "7073410276867630182036256400888394636401281117838496193329308323687125707403234304583554599059642891015434709050290014659339126304802694362252183431807177003633968280617618995071337263400451170114626733996748290675371799715662983419506318701718558795860406494115162261649890650251693555717374614594670943847433539070343259606254316245084716000896473482539769578265846578050874211797180613965882452295534277381831975275853494748435478879461635997848648515103809170427736893067597368369125722353133284605839381110231288435557905276235846112930375580391379431641001473203640322244029437131656432754007785810519373450767717313409320241381606121889757/11433026582770433444150841434946575983665790023011997239866893501124069401225141786043274075451132615716021287640033707692804831240670294973965820412638988355604337906057133982774690808247500425599746811586452854879494120350499663410752853418655568298801018707370085780279622235281919773885153915410742665432027264385939603794342761535883881589330478746513396975860783173588783333310428610837885469575737992226585096003257861714861056977505239452452401210690205384130399418976115047153237702913577842484321014952056001690525414886369612166053431447977273573548482850717467051993025961564853787422180175781250000000000000000000000000000000000000000",
+        "exact_oracle": null
+      },
+      "runs": {
+        "ours": {
+          "tool": "ours",
+          "status": "OK",
+          "wall_s": 7.2675,
+          "peak_rss_mb": 1560.15,
+          "states": 3999522,
+          "build_s": 2.4450790000000002,
+          "solve_s": 4.401247,
+          "internal_total_s": 6.8463259999999995,
+          "value": null,
+          "lo": 0.6186822208151487,
+          "hi": 0.618682220815253,
+          "exact_str": null,
+          "method": "gpu_directed_interval_iter",
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "~0.618682220815",
+            "enclosed": true
+          }
+        },
+        "storm2_default": {
+          "tool": "storm2_default",
+          "status": "OK",
+          "wall_s": 3.4589,
+          "peak_rss_mb": 843.53,
+          "states": 3999522,
+          "build_s": 2.529073,
+          "solve_s": 0.850767,
+          "internal_total_s": 3.380816,
+          "value": 0.618682220815222,
+          "lo": 0.618682220815222,
+          "hi": 0.618682220815222,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "~0.618682220815",
+            "rel_err": 2.1877707595592366e-14,
+            "within_1e-6": true
+          }
+        },
+        "storm2_sound": {
+          "tool": "storm2_sound",
+          "status": "OK",
+          "wall_s": 3.5641,
+          "peak_rss_mb": 874.09,
+          "states": 3999522,
+          "build_s": 2.577682,
+          "solve_s": 0.908814,
+          "internal_total_s": 3.487397,
+          "value": 0.618682220815222,
+          "lo": 0.618682220815222,
+          "hi": 0.618682220815222,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "~0.618682220815",
+            "rel_err": 2.1877707595592366e-14,
+            "within_1e-6": true
+          }
+        },
+        "mcsta_default": {
+          "tool": "mcsta_default",
+          "status": "OK",
+          "wall_s": 2.3776,
+          "peak_rss_mb": 1016.29,
+          "states": 3999522,
+          "build_s": 2.211,
+          "solve_s": 0.035,
+          "internal_total_s": 2.321,
+          "mcsta_memory_mb": 1016.29,
+          "value": 0.6186822208151973,
+          "lo": 0.6186822208151973,
+          "hi": 0.6186822208151973,
+          "warning": "Final error: 0",
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "~0.618682220815",
+            "enclosed": false,
+            "outside_rel_err": 2.8188050949528378e-15
+          }
+        },
+        "mcsta_sound": {
+          "tool": "mcsta_sound",
+          "status": "OK",
+          "wall_s": 2.3934,
+          "peak_rss_mb": 1046.93,
+          "states": 3999522,
+          "build_s": 2.196,
+          "solve_s": 0.049,
+          "internal_total_s": 2.327,
+          "mcsta_memory_mb": 1046.93,
+          "value": 0.6186822208151973,
+          "lo": 0.6186822208151973,
+          "hi": 0.6186822208151973,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "~0.618682220815",
+            "enclosed": false,
+            "outside_rel_err": 2.8188050949528378e-15
+          }
+        }
+      }
+    },
+    {
+      "benchmark": {
+        "index": 5,
+        "id": "mdp/wlan_dl/wlan_dl.3.jani:deadline[deadline=80]",
+        "group": "Large Explicit",
+        "tier": "B_scale",
+        "cat": "mdp",
+        "fam": "wlan_dl",
+        "jani_file": "wlan_dl.3.jani",
+        "prop": "deadline",
+        "prop_type": "prob-reach",
+        "open_params": {
+          "deadline": 80
+        },
+        "var_bound": null,
+        "prefix_cap": null,
+        "expected_states": 3041883,
+        "baseline_states": 3041883,
+        "baseline_represented_states": null,
+        "baseline_status": "PASS",
+        "baseline_L": 0.81640625,
+        "baseline_U": 0.81640625,
+        "ref_value": 0.81640625,
+        "ref_kind": "exact_rational",
+        "exact_point_str": "209/256",
+        "exact_oracle": null
+      },
+      "runs": {
+        "ours": {
+          "tool": "ours",
+          "status": "OK",
+          "wall_s": 4.035,
+          "peak_rss_mb": 1472.93,
+          "states": 3041883,
+          "build_s": 3.260838,
+          "solve_s": 0.396531,
+          "internal_total_s": 3.657368,
+          "value": null,
+          "lo": 0.81640625,
+          "hi": 0.81640625,
+          "exact_str": null,
+          "method": "gpu_directed_interval_iter",
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "209/256",
+            "enclosed": true
+          }
+        },
+        "storm2_default": {
+          "tool": "storm2_default",
+          "status": "OK",
+          "wall_s": 4.4898,
+          "peak_rss_mb": 479.16,
+          "states": 3041883,
+          "build_s": 4.279857,
+          "solve_s": 0.123934,
+          "internal_total_s": 4.406014,
+          "value": 0.81640625,
+          "lo": 0.81640625,
+          "hi": 0.81640625,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "209/256",
+            "rel_err": 0.0,
+            "within_1e-6": true
+          }
+        },
+        "storm2_sound": {
+          "tool": "storm2_sound",
+          "status": "OK",
+          "wall_s": 4.3241,
+          "peak_rss_mb": 455.88,
+          "states": 3041883,
+          "build_s": 4.11864,
+          "solve_s": 0.124738,
+          "internal_total_s": 4.245726,
+          "value": 0.81640625,
+          "lo": 0.81640625,
+          "hi": 0.81640625,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "209/256",
+            "rel_err": 0.0,
+            "within_1e-6": true
+          }
+        },
+        "mcsta_default": {
+          "tool": "mcsta_default",
+          "status": "OK",
+          "wall_s": 2.2118,
+          "peak_rss_mb": 938.03,
+          "states": 3041883,
+          "build_s": 1.882,
+          "solve_s": 0.156,
+          "internal_total_s": 2.151,
+          "mcsta_memory_mb": 938.03,
+          "value": 0.81640625,
+          "lo": 0.81640625,
+          "hi": 0.81640625,
+          "warning": "Final error: 0",
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "209/256",
+            "enclosed": true
+          }
+        },
+        "mcsta_sound": {
+          "tool": "mcsta_sound",
+          "status": "OK",
+          "wall_s": 2.5319,
+          "peak_rss_mb": 960.6,
+          "states": 3041883,
+          "build_s": 2.225,
+          "solve_s": 0.154,
+          "internal_total_s": 2.484,
+          "mcsta_memory_mb": 960.6,
+          "value": 0.81640625,
+          "lo": 0.81640625,
+          "hi": 0.81640625,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "209/256",
+            "enclosed": true
+          }
+        }
+      }
+    },
+    {
+      "benchmark": {
+        "index": 6,
+        "id": "mdp/echoring/echoring.jani:MinFailed[ITERATIONS=50]",
+        "group": "Large Explicit",
+        "tier": "B_scale",
+        "cat": "mdp",
+        "fam": "echoring",
+        "jani_file": "echoring.jani",
+        "prop": "MinFailed",
+        "prop_type": "prob-reach",
+        "open_params": {
+          "ITERATIONS": 50
+        },
+        "var_bound": null,
+        "prefix_cap": null,
+        "expected_states": 2378235,
+        "baseline_states": 2237810,
+        "baseline_represented_states": null,
+        "baseline_status": "PASS",
+        "baseline_L": 2.27312475228017e-06,
+        "baseline_U": 2.6560893522593757e-06,
+        "ref_value": "2.2733673722427778e-06",
+        "ref_kind": "exact_rational",
+        "exact_point_str": "113668368612138896409576448019398138245634715365538367712851550353238438427664308336661277513092615289877320965640463907946209474266115601356413047039821062125692240021107966741227701475293210963656463403474903781929780732953100955673698849837195120449925428276331087437330627516866245711316588179107329/50000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "exact_oracle": null
+      },
+      "runs": {
+        "ours": {
+          "tool": "ours",
+          "status": "OK",
+          "wall_s": 20.4359,
+          "peak_rss_mb": 2121.14,
+          "states": 2237810,
+          "build_s": 3.644793,
+          "solve_s": 16.390373,
+          "internal_total_s": 20.035166,
+          "value": null,
+          "lo": 2.27312475228017e-06,
+          "hi": 2.6560893522593757e-06,
+          "exact_str": null,
+          "method": "gpu_directed_interval_iter",
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "~2.27336737224e-06",
+            "enclosed": true
+          }
+        },
+        "storm2_default": {
+          "tool": "storm2_default",
+          "status": "OK",
+          "wall_s": 3.8355,
+          "peak_rss_mb": 532.62,
+          "states": 2237810,
+          "build_s": 3.272869,
+          "solve_s": 0.468855,
+          "internal_total_s": 3.752757,
+          "value": 2.2733673722427905e-06,
+          "lo": 2.2733673722427905e-06,
+          "hi": 2.2733673722427905e-06,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "~2.27336737224e-06",
+            "rel_err": 1.2571808471039613e-20,
+            "within_1e-6": true
+          }
+        },
+        "storm2_sound": {
+          "tool": "storm2_sound",
+          "status": "OK",
+          "wall_s": 3.8569,
+          "peak_rss_mb": 548.05,
+          "states": 2237810,
+          "build_s": 3.279795,
+          "solve_s": 0.481341,
+          "internal_total_s": 3.772196,
+          "value": 2.2733673722427905e-06,
+          "lo": 2.2733673722427905e-06,
+          "hi": 2.2733673722427905e-06,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "~2.27336737224e-06",
+            "rel_err": 1.2571808471039613e-20,
+            "within_1e-6": true
+          }
+        },
+        "mcsta_default": {
+          "tool": "mcsta_default",
+          "status": "OK",
+          "wall_s": 1.3986,
+          "peak_rss_mb": 239.42,
+          "states": 360698,
+          "build_s": 0.77,
+          "solve_s": 0.211,
+          "internal_total_s": 1.342,
+          "mcsta_memory_mb": 239.42,
+          "value": 2.2733671250716964e-06,
+          "lo": 2.2733671250716964e-06,
+          "hi": 1.0,
+          "warning": "Final error: 4.1325945360152104E-07",
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "~2.27336737224e-06",
+            "enclosed": true
+          }
+        },
+        "mcsta_sound": {
+          "tool": "mcsta_sound",
+          "status": "OK",
+          "wall_s": 1.165,
+          "peak_rss_mb": 240.88,
+          "states": 360698,
+          "build_s": 0.609,
+          "solve_s": 0.182,
+          "internal_total_s": 1.095,
+          "mcsta_memory_mb": 240.88,
+          "value": 3.071127009530846e-06,
+          "lo": 2.2722448530391422e-06,
+          "hi": 3.8700091660225495e-06,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "~2.27336737224e-06",
+            "enclosed": true
+          }
+        }
+      }
+    },
+    {
+      "benchmark": {
+        "index": 7,
+        "id": "mdp/csma/csma.3-4.jani:all_before_max",
+        "group": "Large Explicit",
+        "tier": "B_scale",
+        "cat": "mdp",
+        "fam": "csma",
+        "jani_file": "csma.3-4.jani",
+        "prop": "all_before_max",
+        "prop_type": "prob-reach",
+        "open_params": {},
+        "var_bound": null,
+        "prefix_cap": null,
+        "expected_states": 1460287,
+        "baseline_states": 1459469,
+        "baseline_represented_states": null,
+        "baseline_status": "PASS",
+        "baseline_L": 0.9324469277619563,
+        "baseline_U": 0.9324469288458131,
+        "ref_value": 0.9324469288458124,
+        "ref_kind": "exact_rational",
+        "exact_point_str": "2599282671417859453572130598089066646673439/2787593149816327892691964784081045188247552",
+        "exact_oracle": null
+      },
+      "runs": {
+        "ours": {
+          "tool": "ours",
+          "status": "OK",
+          "wall_s": 2.6845,
+          "peak_rss_mb": 754.63,
+          "states": 1459469,
+          "build_s": 1.844319,
+          "solve_s": 0.424334,
+          "internal_total_s": 2.268653,
+          "value": null,
+          "lo": 0.9324469277619563,
+          "hi": 0.9324469288458131,
+          "exact_str": null,
+          "method": "gpu_directed_interval_iter",
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "~0.932446928846",
+            "enclosed": true
+          }
+        },
+        "storm2_default": {
+          "tool": "storm2_default",
+          "status": "OK",
+          "wall_s": 2.5038,
+          "peak_rss_mb": 304.81,
+          "states": 1460287,
+          "build_s": 2.199492,
+          "solve_s": 0.22449,
+          "internal_total_s": 2.425637,
+          "value": 0.9324469288458123,
+          "lo": 0.9324469288458123,
+          "hi": 0.9324469288458123,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "~0.932446928846",
+            "rel_err": 6.180256309058874e-17,
+            "within_1e-6": true
+          }
+        },
+        "storm2_sound": {
+          "tool": "storm2_sound",
+          "status": "OK",
+          "wall_s": 2.566,
+          "peak_rss_mb": 304.48,
+          "states": 1460287,
+          "build_s": 2.201807,
+          "solve_s": 0.270097,
+          "internal_total_s": 2.473443,
+          "value": 0.9324469288458123,
+          "lo": 0.9324469288458123,
+          "hi": 0.9324469288458123,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "~0.932446928846",
+            "rel_err": 6.180256309058874e-17,
+            "within_1e-6": true
+          }
+        },
+        "storm2_dd": {
+          "tool": "storm2_dd",
+          "status": "OK",
+          "wall_s": 23.3658,
+          "peak_rss_mb": 3337.48,
+          "states": 1460287,
+          "build_s": 0.479871,
+          "solve_s": 22.795305,
+          "internal_total_s": 23.277089,
+          "value": 0.9324464641692024,
+          "lo": 0.9324464641692024,
+          "hi": 0.9324464641692024,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "~0.932446928846",
+            "rel_err": 4.6467660996180256e-07,
+            "within_1e-6": true
+          }
+        },
+        "mcsta_default": {
+          "tool": "mcsta_default",
+          "status": "OK",
+          "wall_s": 1.882,
+          "peak_rss_mb": 476.38,
+          "states": 1459469,
+          "build_s": 1.349,
+          "solve_s": 0.385,
+          "internal_total_s": 1.834,
+          "mcsta_memory_mb": 476.38,
+          "value": 0.9324469288458123,
+          "lo": 0.9324469288458123,
+          "hi": 1.0,
+          "warning": "Final error: 3.001709289030008E-07",
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "~0.932446928846",
+            "enclosed": true
+          }
+        },
+        "mcsta_sound": {
+          "tool": "mcsta_sound",
+          "status": "OK",
+          "wall_s": 1.696,
+          "peak_rss_mb": 487.34,
+          "states": 1459469,
+          "build_s": 1.142,
+          "solve_s": 0.387,
+          "internal_total_s": 1.634,
+          "mcsta_memory_mb": 487.34,
+          "value": 0.9324469288499815,
+          "lo": 0.9324469288458123,
+          "hi": 0.9324469288541506,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "~0.932446928846",
+            "enclosed": true
+          }
+        }
+      }
+    },
+    {
+      "benchmark": {
+        "index": 8,
+        "id": "mdp/consensus/consensus.6.jani:c1[K=2]",
+        "group": "Large Explicit",
+        "tier": "B_scale",
+        "cat": "mdp",
+        "fam": "consensus",
+        "jani_file": "consensus.6.jani",
+        "prop": "c1",
+        "prop_type": "prob-reach",
+        "open_params": {
+          "K": 2
+        },
+        "var_bound": null,
+        "prefix_cap": null,
+        "expected_states": 1258240,
+        "baseline_states": 1258240,
+        "baseline_represented_states": null,
+        "baseline_status": "PASS",
+        "baseline_L": 1,
+        "baseline_U": 1,
+        "ref_value": true,
+        "ref_kind": "bool",
+        "exact_point_str": "1",
+        "exact_oracle": null
+      },
+      "runs": {
+        "ours": {
+          "tool": "ours",
+          "status": "OK",
+          "wall_s": 2.2958,
+          "peak_rss_mb": 1009.95,
+          "states": 1258240,
+          "build_s": 1.755373,
+          "solve_s": 0.157814,
+          "internal_total_s": 1.913187,
+          "value": null,
+          "lo": 1,
+          "hi": 1,
+          "exact_str": null,
+          "method": "gpu_directed_interval_iter",
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "1",
+            "enclosed": true
+          }
+        },
+        "storm2_default": {
+          "tool": "storm2_default",
+          "status": "OK",
+          "wall_s": 2.9227,
+          "peak_rss_mb": 376.43,
+          "states": 1258240,
+          "build_s": 2.513646,
+          "solve_s": 0.324169,
+          "internal_total_s": 2.839389,
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "exact_str": "1",
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "1",
+            "exact_match": true,
+            "rel_err": 0.0,
+            "within_1e-6": true
+          }
+        },
+        "storm2_sound": {
+          "tool": "storm2_sound",
+          "status": "OK",
+          "wall_s": 2.9064,
+          "peak_rss_mb": 374.88,
+          "states": 1258240,
+          "build_s": 2.498518,
+          "solve_s": 0.31801,
+          "internal_total_s": 2.817901,
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "exact_str": "1",
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "1",
+            "exact_match": true,
+            "rel_err": 0.0,
+            "within_1e-6": true
+          }
+        },
+        "storm2_dd": {
+          "tool": "storm2_dd",
+          "status": "OK",
+          "wall_s": 0.3298,
+          "peak_rss_mb": 2895.59,
+          "states": 1258240,
+          "build_s": 0.117406,
+          "solve_s": 0.124222,
+          "internal_total_s": 0.243045,
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "exact_str": "1",
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "1",
+            "exact_match": true,
+            "rel_err": 0.0,
+            "within_1e-6": true
+          }
+        },
+        "mcsta_default": {
+          "tool": "mcsta_default",
+          "status": "OK",
+          "wall_s": 2.2403,
+          "peak_rss_mb": 796.25,
+          "states": 1258240,
+          "build_s": 2.042,
+          "solve_s": 0.058,
+          "internal_total_s": 2.19,
+          "mcsta_memory_mb": 796.25,
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "1",
+            "enclosed": true
+          }
+        },
+        "mcsta_sound": {
+          "tool": "mcsta_sound",
+          "status": "OK",
+          "wall_s": 2.4266,
+          "peak_rss_mb": 795.47,
+          "states": 1258240,
+          "build_s": 2.226,
+          "solve_s": 0.055,
+          "internal_total_s": 2.374,
+          "mcsta_memory_mb": 795.47,
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "1",
+            "enclosed": true
+          }
+        }
+      }
+    },
+    {
+      "benchmark": {
+        "index": 9,
+        "id": "ctmc/philosophers/philosophers.16.jani:MaxPrReachDeadlockTB[TIME_BOUND=1]",
+        "group": "Large Explicit",
+        "tier": "B_scale",
+        "cat": "ctmc",
+        "fam": "philosophers",
+        "jani_file": "philosophers.16.jani",
+        "prop": "MaxPrReachDeadlockTB",
+        "prop_type": "prob-reach-time-bounded",
+        "open_params": {
+          "TIME_BOUND": 1
+        },
+        "var_bound": null,
+        "prefix_cap": null,
+        "expected_states": 1331714,
+        "baseline_states": 1331714,
+        "baseline_represented_states": null,
+        "baseline_status": "PASS",
+        "baseline_L": 6.928238933716393e-05,
+        "baseline_U": 6.928238933716542e-05,
+        "ref_value": {
+          "lower": 6.928228934e-05,
+          "upper": 6.928248934e-05
+        },
+        "ref_kind": "unparsed",
+        "exact_point_str": null,
+        "exact_oracle": null
+      },
+      "runs": {
+        "ours": {
+          "tool": "ours",
+          "status": "OK",
+          "wall_s": 13.206,
+          "peak_rss_mb": 1171.17,
+          "states": 1331714,
+          "build_s": 11.643243,
+          "solve_s": 1.166925,
+          "internal_total_s": 12.810168,
+          "value": null,
+          "lo": 6.928238933716393e-05,
+          "hi": 6.928238933716542e-05,
+          "exact_str": null,
+          "method": "gpu_ctmc_unif",
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "unparsed",
+            "ref_value": {
+              "lower": 6.928228934e-05,
+              "upper": 6.928248934e-05
+            }
+          }
+        },
+        "storm2_default": {
+          "tool": "storm2_default",
+          "status": "OK",
+          "wall_s": 12.3715,
+          "peak_rss_mb": 1197.78,
+          "states": 1331714,
+          "build_s": 6.092482,
+          "solve_s": 6.199116,
+          "internal_total_s": 12.293775,
+          "value": 6.928238933716458e-05,
+          "lo": 6.928238933716458e-05,
+          "hi": 6.928238933716458e-05,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "unparsed",
+            "ref_value": {
+              "lower": 6.928228934e-05,
+              "upper": 6.928248934e-05
+            }
+          }
+        },
+        "storm2_sound": {
+          "tool": "storm2_sound",
+          "status": "OK",
+          "wall_s": 24.7563,
+          "peak_rss_mb": 1199.54,
+          "states": 1331714,
+          "build_s": 6.082244,
+          "solve_s": 18.592425,
+          "internal_total_s": 24.677099,
+          "value": 6.928238933716455e-05,
+          "lo": 6.928238933716455e-05,
+          "hi": 6.928238933716455e-05,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "unparsed",
+            "ref_value": {
+              "lower": 6.928228934e-05,
+              "upper": 6.928248934e-05
+            }
+          }
+        },
+        "mcsta_default": {
+          "tool": "mcsta_default",
+          "status": "OK",
+          "wall_s": 10.8333,
+          "peak_rss_mb": 1474.02,
+          "states": 1331714,
+          "build_s": 3.862,
+          "solve_s": 6.811,
+          "internal_total_s": 10.78,
+          "mcsta_memory_mb": 1474.02,
+          "value": 9.428238933716443e-05,
+          "lo": 6.928238933716443e-05,
+          "hi": 0.00011928238933716441,
+          "accuracy": {
+            "oracle_kind": "unparsed",
+            "ref_value": {
+              "lower": 6.928228934e-05,
+              "upper": 6.928248934e-05
+            }
+          }
+        },
+        "mcsta_sound": {
+          "tool": "mcsta_sound",
+          "status": "OK",
+          "wall_s": 12.7362,
+          "peak_rss_mb": 1473.7,
+          "states": 1331714,
+          "build_s": 5.391,
+          "solve_s": 7.185,
+          "internal_total_s": 12.68,
+          "mcsta_memory_mb": 1473.7,
+          "value": 6.930738933716443e-05,
+          "lo": 6.928238933716443e-05,
+          "hi": 6.933238933716442e-05,
+          "accuracy": {
+            "oracle_kind": "unparsed",
+            "ref_value": {
+              "lower": 6.928228934e-05,
+              "upper": 6.928248934e-05
+            }
+          }
+        }
+      }
+    },
+    {
+      "benchmark": {
+        "index": 10,
+        "id": "mdp/ij/ij.20.jani:stable",
+        "group": "Large Explicit",
+        "tier": "B_scale",
+        "cat": "mdp",
+        "fam": "ij",
+        "jani_file": "ij.20.jani",
+        "prop": "stable",
+        "prop_type": "prob-reach",
+        "open_params": {},
+        "var_bound": null,
+        "prefix_cap": null,
+        "expected_states": 1048575,
+        "baseline_states": 1048575,
+        "baseline_represented_states": null,
+        "baseline_status": "PASS",
+        "baseline_L": 0.9999992319782115,
+        "baseline_U": 1,
+        "ref_value": 1,
+        "ref_kind": "exact_scalar",
+        "exact_point_str": "1",
+        "exact_oracle": null
+      },
+      "runs": {
+        "ours": {
+          "tool": "ours",
+          "status": "OK",
+          "wall_s": 15.2057,
+          "peak_rss_mb": 2463.99,
+          "states": 1048575,
+          "build_s": 5.875671,
+          "solve_s": 8.939332,
+          "internal_total_s": 14.815004,
+          "value": null,
+          "lo": 0.9999992319782115,
+          "hi": 1,
+          "exact_str": null,
+          "method": "gpu_directed_interval_iter",
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "1",
+            "enclosed": true
+          }
+        },
+        "storm2_default": {
+          "tool": "storm2_default",
+          "status": "OK",
+          "wall_s": 5.5247,
+          "peak_rss_mb": 782.02,
+          "states": 1048575,
+          "build_s": 4.711147,
+          "solve_s": 0.729636,
+          "internal_total_s": 5.441505,
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "1",
+            "rel_err": 0.0,
+            "within_1e-6": true
+          }
+        },
+        "storm2_sound": {
+          "tool": "storm2_sound",
+          "status": "OK",
+          "wall_s": 5.5941,
+          "peak_rss_mb": 782.89,
+          "states": 1048575,
+          "build_s": 4.754252,
+          "solve_s": 0.756044,
+          "internal_total_s": 5.511012,
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "1",
+            "rel_err": 0.0,
+            "within_1e-6": true
+          }
+        },
+        "storm2_dd": {
+          "tool": "storm2_dd",
+          "status": "OK",
+          "wall_s": 0.6331,
+          "peak_rss_mb": 2926.98,
+          "states": 1048575,
+          "build_s": 0.506964,
+          "solve_s": 0.034305,
+          "internal_total_s": 0.542076,
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "1",
+            "rel_err": 0.0,
+            "within_1e-6": true
+          }
+        },
+        "mcsta_default": {
+          "tool": "mcsta_default",
+          "status": "OK",
+          "wall_s": 18.1424,
+          "peak_rss_mb": 2221.44,
+          "states": 1048575,
+          "build_s": 6.115,
+          "solve_s": 11.82,
+          "internal_total_s": 18.024,
+          "mcsta_memory_mb": 2221.44,
+          "value": 0.9999682533552339,
+          "lo": 0.9999682533552339,
+          "hi": 1.0,
+          "warning": "Final error: 9.923474626536018E-07",
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "1",
+            "enclosed": true
+          }
+        },
+        "mcsta_sound": {
+          "tool": "mcsta_sound",
+          "status": "OK",
+          "wall_s": 17.7935,
+          "peak_rss_mb": 2226.93,
+          "states": 1048575,
+          "build_s": 6.101,
+          "solve_s": 11.453,
+          "internal_total_s": 17.705,
+          "mcsta_memory_mb": 2226.93,
+          "value": 0.999999559813243,
+          "lo": 0.9999991196264859,
+          "hi": 1.0,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "1",
+            "enclosed": true
+          }
+        }
+      }
+    },
+    {
+      "benchmark": {
+        "index": 11,
+        "id": "mdp/resource-gathering/resource-gathering.jani:expgold[B=1300,GOLD_TO_COLLECT=100,GEM_TO_COLLECT=100]",
+        "group": "Large Explicit",
+        "tier": "B_scale",
+        "cat": "mdp",
+        "fam": "resource-gathering",
+        "jani_file": "resource-gathering.jani",
+        "prop": "expgold",
+        "prop_type": "exp-reward-step-bounded",
+        "open_params": {
+          "B": 1300,
+          "GOLD_TO_COLLECT": 100,
+          "GEM_TO_COLLECT": 100
+        },
+        "var_bound": null,
+        "prefix_cap": null,
+        "expected_states": 958894,
+        "baseline_states": 958894,
+        "baseline_represented_states": null,
+        "baseline_status": "PASS",
+        "baseline_L": 145.28750146750718,
+        "baseline_U": 145.28750146751167,
+        "ref_value": "145.2875014675094",
+        "ref_kind": "exact_rational",
+        "exact_point_str": "7264375073375469449618662501504506678375777124927245092599053231644666673941583976542615859048918385259998596551162129780592651767368178605021823732691181739093434372876661819379530098728785208625449275851305168448843422855426191245955422855359777679433560585821178640509935448362824311419877551701852565468365094137568009239488438953915241479675300431961216164884100235312283881934829831139437172624278957867401478674253410714641886233847003233839053435926819958776138488683426285264386342945460271627777638712613161323/50000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "exact_oracle": null
+      },
+      "runs": {
+        "ours": {
+          "tool": "ours",
+          "status": "OK",
+          "wall_s": 4.6966,
+          "peak_rss_mb": 592.84,
+          "states": 958894,
+          "build_s": 2.351714,
+          "solve_s": 1.996157,
+          "internal_total_s": 4.3478710000000005,
+          "value": null,
+          "lo": 145.28750146750718,
+          "hi": 145.28750146751167,
+          "exact_str": null,
+          "method": "gpu_directed_step_bounded",
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "~145.287501468",
+            "enclosed": true
+          }
+        },
+        "storm2_default": {
+          "tool": "storm2_default",
+          "status": "OK",
+          "wall_s": 7.2056,
+          "peak_rss_mb": 309.08,
+          "states": 958894,
+          "build_s": 2.26278,
+          "solve_s": 4.859284,
+          "internal_total_s": 7.123294,
+          "value": 145.28750146751005,
+          "lo": 145.28750146751005,
+          "hi": 145.28750146751005,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "~145.287501468",
+            "rel_err": 4.549652379408499e-15,
+            "within_1e-6": true
+          }
+        },
+        "storm2_sound": {
+          "tool": "storm2_sound",
+          "status": "OK",
+          "wall_s": 7.2804,
+          "peak_rss_mb": 307.85,
+          "states": 958894,
+          "build_s": 2.272516,
+          "solve_s": 4.924352,
+          "internal_total_s": 7.198118,
+          "value": 145.28750146751005,
+          "lo": 145.28750146751005,
+          "hi": 145.28750146751005,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "~145.287501468",
+            "rel_err": 4.549652379408499e-15,
+            "within_1e-6": true
+          }
+        },
+        "mcsta_default": {
+          "tool": "mcsta_default",
+          "status": "UNSUPPORTED",
+          "wall_s": 0.0849,
+          "peak_rss_mb": 72.84,
+          "error": "resource-gathering.jani: error: No properties to check."
+        },
+        "mcsta_sound": {
+          "tool": "mcsta_sound",
+          "status": "UNSUPPORTED",
+          "wall_s": 0.0888,
+          "peak_rss_mb": 72.62,
+          "error": "resource-gathering.jani: error: No properties to check."
+        }
+      }
+    },
+    {
+      "benchmark": {
+        "index": 12,
+        "id": "ctmc/tandem/tandem.jani:network[c=255,T=1000,t=0.2]",
+        "group": "Stiff / Adversarial",
+        "tier": "A_breadth",
+        "cat": "ctmc",
+        "fam": "tandem",
+        "jani_file": "tandem.jani",
+        "prop": "network",
+        "prop_type": "prob-reach-time-bounded",
+        "open_params": {
+          "c": 255,
+          "T": 1000,
+          "t": 0.2
+        },
+        "var_bound": null,
+        "prefix_cap": null,
+        "expected_states": 130816,
+        "baseline_states": 130816,
+        "baseline_represented_states": null,
+        "baseline_status": "PASS",
+        "baseline_L": 1.4101127189668703e-87,
+        "baseline_U": 1.3526078647836487e-86,
+        "ref_value": 1.195569061e-86,
+        "ref_kind": "approx_scalar",
+        "exact_point_str": null,
+        "exact_oracle": null
+      },
+      "runs": {
+        "ours": {
+          "tool": "ours",
+          "status": "OK",
+          "wall_s": 1.0281,
+          "peak_rss_mb": 323.57,
+          "states": 130816,
+          "build_s": 0.166672,
+          "solve_s": 0.493057,
+          "internal_total_s": 0.659729,
+          "value": null,
+          "lo": 1.4101127189668703e-87,
+          "hi": 1.3526078647836487e-86,
+          "exact_str": null,
+          "method": "gpu_ctmc_clock_lower_affine_upper",
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "approx_scalar",
+            "ref_value": 1.195569061e-86,
+            "abs_diff": 0.0,
+            "within_tol": true
+          }
+        },
+        "storm2_default": {
+          "tool": "storm2_default",
+          "status": "TIMEOUT",
+          "wall_s": 180.0054,
+          "peak_rss_mb": 137.8,
+          "error": "timeout > 180s"
+        },
+        "storm2_sound": {
+          "tool": "storm2_sound",
+          "status": "TIMEOUT",
+          "wall_s": 180.0044,
+          "peak_rss_mb": 138.8,
+          "error": "timeout > 180s"
+        },
+        "mcsta_default": {
+          "tool": "mcsta_default",
+          "status": "TIMEOUT",
+          "wall_s": 180.0131,
+          "peak_rss_mb": 154.94,
+          "error": "timeout > 180s"
+        },
+        "mcsta_sound": {
+          "tool": "mcsta_sound",
+          "status": "TIMEOUT",
+          "wall_s": 180.0143,
+          "peak_rss_mb": 153.19,
+          "error": "timeout > 180s"
+        }
+      }
+    },
+    {
+      "benchmark": {
+        "index": 13,
+        "id": "ctmc/mapk_cascade/mapk_cascade.jani:activated_T[N=6,T=30]",
+        "group": "Stiff / Adversarial",
+        "tier": "B_scale",
+        "cat": "ctmc",
+        "fam": "mapk_cascade",
+        "jani_file": "mapk_cascade.jani",
+        "prop": "activated_T",
+        "prop_type": "exp-reward-time-instant",
+        "open_params": {
+          "N": 6,
+          "T": 30
+        },
+        "var_bound": null,
+        "prefix_cap": null,
+        "expected_states": 1373026,
+        "baseline_states": 1373026,
+        "baseline_represented_states": null,
+        "baseline_status": "PASS",
+        "baseline_L": 4.121133641408295,
+        "baseline_U": 4.12113371059839,
+        "ref_value": 4.121133676,
+        "ref_kind": "approx_scalar",
+        "exact_point_str": null,
+        "exact_oracle": null
+      },
+      "runs": {
+        "ours": {
+          "tool": "ours",
+          "status": "OK",
+          "wall_s": 22.7948,
+          "peak_rss_mb": 1238.53,
+          "states": 1373026,
+          "build_s": 10.371629,
+          "solve_s": 12.071532,
+          "internal_total_s": 22.44316,
+          "value": null,
+          "lo": 4.121133641408295,
+          "hi": 4.12113371059839,
+          "exact_str": null,
+          "method": "gpu_ctmc_radau_defect",
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "approx_scalar",
+            "ref_value": 4.121133676,
+            "abs_diff": 0.0,
+            "within_tol": true
+          }
+        },
+        "storm2_default": {
+          "tool": "storm2_default",
+          "status": "TIMEOUT",
+          "wall_s": 180.0063,
+          "peak_rss_mb": 1034.34,
+          "error": "timeout > 180s"
+        },
+        "storm2_sound": {
+          "tool": "storm2_sound",
+          "status": "TIMEOUT",
+          "wall_s": 180.0057,
+          "peak_rss_mb": 1035.97,
+          "error": "timeout > 180s"
+        },
+        "mcsta_default": {
+          "tool": "mcsta_default",
+          "status": "UNSUPPORTED",
+          "wall_s": 0.0874,
+          "peak_rss_mb": 73.19,
+          "error": "mapk_cascade.jani: error: No properties to check."
+        },
+        "mcsta_sound": {
+          "tool": "mcsta_sound",
+          "status": "UNSUPPORTED",
+          "wall_s": 0.0915,
+          "peak_rss_mb": 73.2,
+          "error": "mapk_cascade.jani: error: No properties to check."
+        }
+      }
+    },
+    {
+      "benchmark": {
+        "index": 14,
+        "id": "ctmc/mapk_cascade/mapk_cascade.jani:activated_T[N=7,T=30]",
+        "group": "Stiff / Adversarial",
+        "tier": "B_scale",
+        "cat": "ctmc",
+        "fam": "mapk_cascade",
+        "jani_file": "mapk_cascade.jani",
+        "prop": "activated_T",
+        "prop_type": "exp-reward-time-instant",
+        "open_params": {
+          "N": 7,
+          "T": 30
+        },
+        "var_bound": null,
+        "prefix_cap": null,
+        "expected_states": 3979348,
+        "baseline_states": 3979348,
+        "baseline_represented_states": null,
+        "baseline_status": "PASS",
+        "baseline_L": 5.104244260519521,
+        "baseline_U": 5.1042444494256065,
+        "ref_value": null,
+        "ref_kind": "none",
+        "exact_point_str": null,
+        "exact_oracle": null
+      },
+      "runs": {
+        "ours": {
+          "tool": "ours",
+          "status": "OK",
+          "wall_s": 59.214,
+          "peak_rss_mb": 3967.66,
+          "states": 3979348,
+          "build_s": 33.318387,
+          "solve_s": 25.495593,
+          "internal_total_s": 58.81398,
+          "value": null,
+          "lo": 5.104244260519521,
+          "hi": 5.1042444494256065,
+          "exact_str": null,
+          "method": "gpu_ctmc_radau_defect",
+          "error": null,
+          "accuracy": {}
+        },
+        "storm2_default": {
+          "tool": "storm2_default",
+          "status": "TIMEOUT",
+          "wall_s": 180.0092,
+          "peak_rss_mb": 2954.59,
+          "error": "timeout > 180s"
+        },
+        "storm2_sound": {
+          "tool": "storm2_sound",
+          "status": "TIMEOUT",
+          "wall_s": 180.0101,
+          "peak_rss_mb": 2953.13,
+          "error": "timeout > 180s"
+        },
+        "mcsta_default": {
+          "tool": "mcsta_default",
+          "status": "UNSUPPORTED",
+          "wall_s": 0.0923,
+          "peak_rss_mb": 74.07,
+          "error": "mapk_cascade.jani: error: No properties to check."
+        },
+        "mcsta_sound": {
+          "tool": "mcsta_sound",
+          "status": "UNSUPPORTED",
+          "wall_s": 0.0868,
+          "peak_rss_mb": 73.07,
+          "error": "mapk_cascade.jani: error: No properties to check."
+        }
+      }
+    },
+    {
+      "benchmark": {
+        "index": 15,
+        "id": "ctmc/cluster/cluster.jani:qos1[N=128,T=2000,t=20]",
+        "group": "Stiff / Adversarial",
+        "tier": "B_scale",
+        "cat": "ctmc",
+        "fam": "cluster",
+        "jani_file": "cluster.jani",
+        "prop": "qos1",
+        "prop_type": "prob-reach-time-bounded",
+        "open_params": {
+          "N": 128,
+          "T": 2000,
+          "t": 20
+        },
+        "var_bound": null,
+        "prefix_cap": null,
+        "expected_states": 597012,
+        "baseline_states": 296387,
+        "baseline_represented_states": null,
+        "baseline_status": "PASS",
+        "baseline_L": 0.0010724025337540187,
+        "baseline_U": 0.001072402533789926,
+        "ref_value": {
+          "lower": 0.001072402434,
+          "upper": 0.001072402634
+        },
+        "ref_kind": "unparsed",
+        "exact_point_str": null,
+        "exact_oracle": null
+      },
+      "runs": {
+        "ours": {
+          "tool": "ours",
+          "status": "OK",
+          "wall_s": 17.5963,
+          "peak_rss_mb": 355.25,
+          "states": 296387,
+          "build_s": 0.33404,
+          "solve_s": 16.905788,
+          "internal_total_s": 17.239829,
+          "value": null,
+          "lo": 0.0010724025337540187,
+          "hi": 0.001072402533789926,
+          "exact_str": null,
+          "method": "gpu_ctmc_unif",
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "unparsed",
+            "ref_value": {
+              "lower": 0.001072402434,
+              "upper": 0.001072402634
+            }
+          }
+        },
+        "storm2_default": {
+          "tool": "storm2_default",
+          "status": "OK",
+          "wall_s": 30.8247,
+          "peak_rss_mb": 245.02,
+          "states": 597012,
+          "build_s": 1.001276,
+          "solve_s": 29.740135,
+          "internal_total_s": 30.742491,
+          "value": 0.0010724025337891117,
+          "lo": 0.0010724025337891117,
+          "hi": 0.0010724025337891117,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "unparsed",
+            "ref_value": {
+              "lower": 0.001072402434,
+              "upper": 0.001072402634
+            }
+          }
+        },
+        "storm2_sound": {
+          "tool": "storm2_sound",
+          "status": "OK",
+          "wall_s": 80.4595,
+          "peak_rss_mb": 243.13,
+          "states": 597012,
+          "build_s": 0.994721,
+          "solve_s": 79.386531,
+          "internal_total_s": 80.38238,
+          "value": 0.0010724025337701725,
+          "lo": 0.0010724025337701725,
+          "hi": 0.0010724025337701725,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "unparsed",
+            "ref_value": {
+              "lower": 0.001072402434,
+              "upper": 0.001072402634
+            }
+          }
+        },
+        "mcsta_default": {
+          "tool": "mcsta_default",
+          "status": "TIMEOUT",
+          "wall_s": 180.0165,
+          "peak_rss_mb": 244.75,
+          "error": "timeout > 180s"
+        },
+        "mcsta_sound": {
+          "tool": "mcsta_sound",
+          "status": "TIMEOUT",
+          "wall_s": 180.0155,
+          "peak_rss_mb": 244.42,
+          "error": "timeout > 180s"
+        }
+      }
+    },
+    {
+      "benchmark": {
+        "index": 16,
+        "id": "ctmc/cluster/cluster.jani:qos1[N=256,T=2000,t=20]",
+        "group": "Stiff / Adversarial",
+        "tier": "B_scale",
+        "cat": "ctmc",
+        "fam": "cluster",
+        "jani_file": "cluster.jani",
+        "prop": "qos1",
+        "prop_type": "prob-reach-time-bounded",
+        "open_params": {
+          "N": 256,
+          "T": 2000,
+          "t": 20
+        },
+        "var_bound": null,
+        "prefix_cap": null,
+        "expected_states": 2373652,
+        "baseline_states": 1170275,
+        "baseline_represented_states": null,
+        "baseline_status": "PASS",
+        "baseline_L": 0.0011521002160683458,
+        "baseline_U": 0.0011521002161081224,
+        "ref_value": null,
+        "ref_kind": "none",
+        "exact_point_str": null,
+        "exact_oracle": null
+      },
+      "runs": {
+        "ours": {
+          "tool": "ours",
+          "status": "OK",
+          "wall_s": 146.4752,
+          "peak_rss_mb": 566.86,
+          "states": 1170275,
+          "build_s": 1.268062,
+          "solve_s": 144.846432,
+          "internal_total_s": 146.114494,
+          "value": null,
+          "lo": 0.0011521002160683458,
+          "hi": 0.0011521002161081224,
+          "exact_str": null,
+          "method": "gpu_ctmc_unif",
+          "error": null,
+          "accuracy": {}
+        },
+        "storm2_default": {
+          "tool": "storm2_default",
+          "status": "OK",
+          "wall_s": 142.1721,
+          "peak_rss_mb": 654.22,
+          "states": 2373652,
+          "build_s": 4.087075,
+          "solve_s": 137.992185,
+          "internal_total_s": 142.080324,
+          "value": 0.0011521002161066546,
+          "lo": 0.0011521002161066546,
+          "hi": 0.0011521002161066546,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {}
+        },
+        "storm2_sound": {
+          "tool": "storm2_sound",
+          "status": "TIMEOUT",
+          "wall_s": 180.009,
+          "peak_rss_mb": 679.34,
+          "error": "timeout > 180s"
+        },
+        "mcsta_default": {
+          "tool": "mcsta_default",
+          "status": "TIMEOUT",
+          "wall_s": 180.0191,
+          "peak_rss_mb": 546.0,
+          "error": "timeout > 180s"
+        },
+        "mcsta_sound": {
+          "tool": "mcsta_sound",
+          "status": "TIMEOUT",
+          "wall_s": 180.0166,
+          "peak_rss_mb": 543.3,
+          "error": "timeout > 180s"
+        }
+      }
+    },
+    {
+      "benchmark": {
+        "index": 17,
+        "id": "dtmc/haddad-monmege/haddad-monmege.jani:exp_steps[N=100,p=0.7]",
+        "group": "Stiff / Adversarial",
+        "tier": "A_breadth",
+        "cat": "dtmc",
+        "fam": "haddad-monmege",
+        "jani_file": "haddad-monmege.jani",
+        "prop": "exp_steps",
+        "prop_type": "exp-steps",
+        "open_params": {
+          "N": 100,
+          "p": 0.7
+        },
+        "var_bound": null,
+        "prefix_cap": null,
+        "expected_states": 201,
+        "baseline_states": 201,
+        "baseline_represented_states": null,
+        "baseline_status": "PASS",
+        "baseline_L": 1901475900342343820770078097408,
+        "baseline_U": 1901475900342344102245054808064,
+        "ref_value": 1901475900342344102245054808062,
+        "ref_kind": "exact_scalar",
+        "exact_point_str": "1901475900342344102245054808062",
+        "exact_oracle": null
+      },
+      "runs": {
+        "ours": {
+          "tool": "ours",
+          "status": "OK",
+          "wall_s": 1.3906,
+          "peak_rss_mb": 278.72,
+          "states": 201,
+          "build_s": 0.035737,
+          "solve_s": 0.970899,
+          "internal_total_s": 1.006636,
+          "value": null,
+          "lo": 1901475900342343820770078097408,
+          "hi": 1901475900342344102245054808064,
+          "exact_str": null,
+          "method": "cpu_regenerative_directed",
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "1901475900342344102245054808062",
+            "enclosed": true
+          }
+        },
+        "storm2_default": {
+          "tool": "storm2_default",
+          "status": "OK",
+          "wall_s": 0.0849,
+          "peak_rss_mb": 99.52,
+          "states": 201,
+          "build_s": 0.006404,
+          "solve_s": 0.002606,
+          "internal_total_s": 0.00945,
+          "value": 3.221247851370179e+17,
+          "lo": 3.221247851370179e+17,
+          "hi": 3.221247851370179e+17,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "1901475900342344102245054808062",
+            "rel_err": 0.9999999999998306,
+            "within_1e-6": false
+          }
+        },
+        "storm2_sound": {
+          "tool": "storm2_sound",
+          "status": "TIMEOUT",
+          "wall_s": 180.005,
+          "peak_rss_mb": 99.55,
+          "error": "timeout > 180s"
+        },
+        "storm2_exact": {
+          "tool": "storm2_exact",
+          "status": "OK",
+          "wall_s": 0.0855,
+          "peak_rss_mb": 99.5,
+          "states": 201,
+          "build_s": 0.007822,
+          "solve_s": 0.001239,
+          "internal_total_s": 0.009507,
+          "value": 1.901475900342344e+30,
+          "lo": 1.901475900342344e+30,
+          "hi": 1.901475900342344e+30,
+          "exact_str": "1901475900342344102245054808062",
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "1901475900342344102245054808062",
+            "exact_match": true,
+            "rel_err": 5.377141766017317e-17,
+            "within_1e-6": true
+          }
+        },
+        "mcsta_default": {
+          "tool": "mcsta_default",
+          "status": "OK",
+          "wall_s": 0.7759,
+          "peak_rss_mb": 96.43,
+          "states": 201,
+          "build_s": 0.016,
+          "solve_s": 0.642,
+          "internal_total_s": 0.726,
+          "mcsta_memory_mb": 87.93,
+          "value": 3000002.9999468974,
+          "lo": null,
+          "hi": null,
+          "warning": "Final error: 9.999993334678936E-07",
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "1901475900342344102245054808062",
+            "rel_err": 1.0,
+            "within_1e-6": false
+          }
+        },
+        "mcsta_sound": {
+          "tool": "mcsta_sound",
+          "status": "TIMEOUT",
+          "wall_s": 180.0101,
+          "peak_rss_mb": 89.27,
+          "error": "timeout > 180s"
+        }
+      }
+    },
+    {
+      "benchmark": {
+        "index": 18,
+        "id": "dtmc/haddad-monmege/haddad-monmege.jani:exp_steps[N=300,p=0.7]",
+        "group": "Stiff / Adversarial",
+        "tier": "B_scale",
+        "cat": "dtmc",
+        "fam": "haddad-monmege",
+        "jani_file": "haddad-monmege.jani",
+        "prop": "exp_steps",
+        "prop_type": "exp-steps",
+        "open_params": {
+          "N": 300,
+          "p": 0.7
+        },
+        "var_bound": null,
+        "prefix_cap": null,
+        "expected_states": 601,
+        "baseline_states": 601,
+        "baseline_represented_states": null,
+        "baseline_status": "PASS",
+        "baseline_L": 3055553964501728677089819949347678868253042400311764324118333073873118670513817528364433408,
+        "baseline_U": 3055553964501729129402668532614067241577202590498904375954210674031571949645005059275096064,
+        "ref_value": 3055553964501729129402668532614067241577202590498904375954210674031571949645005059275096062,
+        "ref_kind": "exact_scalar",
+        "exact_point_str": "3055553964501729129402668532614067241577202590498904375954210674031571949645005059275096062",
+        "exact_oracle": null
+      },
+      "runs": {
+        "ours": {
+          "tool": "ours",
+          "status": "OK",
+          "wall_s": 1.3185,
+          "peak_rss_mb": 279.27,
+          "states": 601,
+          "build_s": 0.034943,
+          "solve_s": 0.916273,
+          "internal_total_s": 0.951216,
+          "value": null,
+          "lo": 3055553964501728677089819949347678868253042400311764324118333073873118670513817528364433408,
+          "hi": 3055553964501729129402668532614067241577202590498904375954210674031571949645005059275096064,
+          "exact_str": null,
+          "method": "cpu_regenerative_directed",
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "~3.0555539645e+90",
+            "enclosed": true
+          }
+        },
+        "storm2_default": {
+          "tool": "storm2_default",
+          "status": "OK",
+          "wall_s": 0.1084,
+          "peak_rss_mb": 98.99,
+          "states": 601,
+          "build_s": 0.007576,
+          "solve_s": 0.007078,
+          "internal_total_s": 0.01515,
+          "value": 4.347508061092873e+16,
+          "lo": 4.347508061092873e+16,
+          "hi": 4.347508061092873e+16,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "~3.0555539645e+90",
+            "rel_err": 1.0,
+            "within_1e-6": false
+          }
+        },
+        "storm2_sound": {
+          "tool": "storm2_sound",
+          "status": "TIMEOUT",
+          "wall_s": 180.0042,
+          "peak_rss_mb": 99.67,
+          "error": "timeout > 180s"
+        },
+        "storm2_exact": {
+          "tool": "storm2_exact",
+          "status": "OK",
+          "wall_s": 0.0935,
+          "peak_rss_mb": 99.56,
+          "states": 601,
+          "build_s": 0.007448,
+          "solve_s": 0.00336,
+          "internal_total_s": 0.011354,
+          "value": 3.055553964501729e+90,
+          "lo": 3.055553964501729e+90,
+          "hi": 3.055553964501729e+90,
+          "exact_str": "3055553964501729129402668532614067241577202590498904375954210674031571949645005059275096062",
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "~3.0555539645e+90",
+            "exact_match": true,
+            "rel_err": 4.234998629903623e-17,
+            "within_1e-6": true
+          }
+        },
+        "mcsta_default": {
+          "tool": "mcsta_default",
+          "status": "OK",
+          "wall_s": 1.9917,
+          "peak_rss_mb": 100.98,
+          "states": 601,
+          "build_s": 0.018,
+          "solve_s": 1.863,
+          "internal_total_s": 1.945,
+          "mcsta_memory_mb": 90.81,
+          "value": 3000002.9999468974,
+          "lo": null,
+          "hi": null,
+          "warning": "Final error: 9.999993334678936E-07",
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "~3.0555539645e+90",
+            "rel_err": 1.0,
+            "within_1e-6": false
+          }
+        },
+        "mcsta_sound": {
+          "tool": "mcsta_sound",
+          "status": "TIMEOUT",
+          "wall_s": 180.0113,
+          "peak_rss_mb": 90.75,
+          "error": "timeout > 180s"
+        }
+      }
+    },
+    {
+      "benchmark": {
+        "index": 19,
+        "id": "ctmc/cluster/cluster.jani:premium_steady[N=64,T=2000,t=20]",
+        "group": "Steady-State / LRA",
+        "tier": "C_extension",
+        "cat": "ctmc",
+        "fam": "cluster",
+        "jani_file": "cluster.jani",
+        "prop": "premium_steady",
+        "prop_type": "steady-state-prob",
+        "open_params": {
+          "N": 64,
+          "T": 2000,
+          "t": 20
+        },
+        "var_bound": null,
+        "prefix_cap": null,
+        "expected_states": 151060,
+        "baseline_states": 151060,
+        "baseline_represented_states": null,
+        "baseline_status": "PASS",
+        "baseline_L": 0.9987027807082915,
+        "baseline_U": 0.998702780708741,
+        "ref_value": null,
+        "ref_kind": "independent_exact_row_bracket",
+        "exact_point_str": null,
+        "exact_oracle": {
+          "family": "cluster",
+          "file": "cluster.jani",
+          "source_sha256": "bf74088281c7a3219b1a73ce68a3da168a91d8163b58b5697d5266876416bf16",
+          "parameters": {
+            "N": 64,
+            "T": 2000,
+            "t": 20
+          },
+          "property": "premium_steady",
+          "states": 151060,
+          "stormpy": "2.0.0",
+          "lower": "2196170619695/2199023255552",
+          "upper": "2745213300221003/2748779069440000",
+          "iterations": 10880,
+          "seconds": 16.978
+        }
+      },
+      "runs": {
+        "ours": {
+          "tool": "ours",
+          "status": "OK",
+          "wall_s": 3.0128,
+          "peak_rss_mb": 319.65,
+          "states": 151060,
+          "build_s": 0.331378,
+          "solve_s": 2.143925,
+          "internal_total_s": 2.475303,
+          "value": null,
+          "lo": 0.9987027807082915,
+          "hi": 0.998702780708741,
+          "exact_str": null,
+          "method": "gpu_relative_iteration_directed_bias",
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "stationary_exact_row_bracket",
+            "oracle_lower_f": 0.9987027714009855,
+            "oracle_upper_f": 0.9987027807150309,
+            "enclosed_in_exact_bracket": true,
+            "overlaps_exact_bracket": true,
+            "outside_distance": 0.0
+          }
+        },
+        "storm2_default": {
+          "tool": "storm2_default",
+          "status": "OK",
+          "wall_s": 1.3251,
+          "peak_rss_mb": 211.51,
+          "states": 151060,
+          "build_s": 0.264105,
+          "solve_s": 0.957633,
+          "internal_total_s": 1.222879,
+          "value": 0.9987027802895037,
+          "lo": 0.9987027802895037,
+          "hi": 0.9987027802895037,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "stationary_exact_row_bracket",
+            "oracle_lower_f": 0.9987027714009855,
+            "oracle_upper_f": 0.9987027807150309,
+            "inside_exact_bracket": true,
+            "outside_distance": 0.0
+          }
+        },
+        "storm2_sound": {
+          "tool": "storm2_sound",
+          "status": "OK",
+          "wall_s": 6.9198,
+          "peak_rss_mb": 169.56,
+          "states": 151060,
+          "build_s": 0.253832,
+          "solve_s": 6.568964,
+          "internal_total_s": 6.824116,
+          "value": 0.9987025314903655,
+          "lo": 0.9987025314903655,
+          "hi": 0.9987025314903655,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "stationary_exact_row_bracket",
+            "oracle_lower_f": 0.9987027714009855,
+            "oracle_upper_f": 0.9987027807150309,
+            "inside_exact_bracket": false,
+            "outside_distance": 2.3991062001171834e-07
+          }
+        },
+        "storm2_exact": {
+          "tool": "storm2_exact",
+          "status": "TIMEOUT",
+          "wall_s": 180.0187,
+          "peak_rss_mb": 3446.55,
+          "error": "timeout > 180s"
+        },
+        "mcsta_default": {
+          "tool": "mcsta_default",
+          "status": "UNSUPPORTED",
+          "wall_s": 0.7891,
+          "peak_rss_mb": 208.32,
+          "error": "cluster.jani:properties[2]: error: Analysis of long-run average reward properties is currently not supported."
+        },
+        "mcsta_sound": {
+          "tool": "mcsta_sound",
+          "status": "UNSUPPORTED",
+          "wall_s": 0.8168,
+          "peak_rss_mb": 205.13,
+          "error": "cluster.jani:properties[2]: error: Analysis of long-run average reward properties is currently not supported."
+        }
+      }
+    },
+    {
+      "benchmark": {
+        "index": 20,
+        "id": "ctmc/fms/fms.jani:productivity[n=5]",
+        "group": "Steady-State / LRA",
+        "tier": "C_extension",
+        "cat": "ctmc",
+        "fam": "fms",
+        "jani_file": "fms.jani",
+        "prop": "productivity",
+        "prop_type": "steady-state-reward",
+        "open_params": {
+          "n": 5
+        },
+        "var_bound": null,
+        "prefix_cap": null,
+        "expected_states": 152712,
+        "baseline_states": 152712,
+        "baseline_represented_states": null,
+        "baseline_status": "PASS",
+        "baseline_L": 74.37348692388116,
+        "baseline_U": 74.37348692390646,
+        "ref_value": null,
+        "ref_kind": "independent_exact_row_bracket",
+        "exact_point_str": null,
+        "exact_oracle": {
+          "family": "fms",
+          "file": "fms.jani",
+          "source_sha256": "54abaef53bc33e24bd9950eb2a220ec903556a38a36b8e01d66c56e77ca360d1",
+          "parameters": {
+            "n": 5
+          },
+          "property": "productivity",
+          "states": 152712,
+          "stormpy": "2.0.0",
+          "lower": "981294164026771/13194139533312",
+          "upper": "19625883283103813/263882790666240",
+          "iterations": 49664,
+          "seconds": 87.605
+        }
+      },
+      "runs": {
+        "ours": {
+          "tool": "ours",
+          "status": "OK",
+          "wall_s": 12.6685,
+          "peak_rss_mb": 341.36,
+          "states": 152712,
+          "build_s": 0.803689,
+          "solve_s": 11.263108,
+          "internal_total_s": 12.066796,
+          "value": null,
+          "lo": 74.37348692388116,
+          "hi": 74.37348692390646,
+          "exact_str": null,
+          "method": "gpu_relative_iteration_directed_bias",
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "stationary_exact_row_bracket",
+            "oracle_lower_f": 74.37348692192025,
+            "oracle_upper_f": 74.37348693165333,
+            "enclosed_in_exact_bracket": true,
+            "overlaps_exact_bracket": true,
+            "outside_distance": 0.0
+          }
+        },
+        "storm2_default": {
+          "tool": "storm2_default",
+          "status": "OK",
+          "wall_s": 0.7978,
+          "peak_rss_mb": 236.16,
+          "states": 152712,
+          "build_s": 0.504888,
+          "solve_s": 0.191328,
+          "internal_total_s": 0.698365,
+          "value": 74.37403228730302,
+          "lo": 74.37403228730302,
+          "hi": 74.37403228730302,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "stationary_exact_row_bracket",
+            "oracle_lower_f": 74.37348692192025,
+            "oracle_upper_f": 74.37348693165333,
+            "inside_exact_bracket": false,
+            "outside_distance": 0.0005453556496860837
+          }
+        },
+        "storm2_sound": {
+          "tool": "storm2_sound",
+          "status": "OK",
+          "wall_s": 38.7144,
+          "peak_rss_mb": 203.7,
+          "states": 152712,
+          "build_s": 0.456793,
+          "solve_s": 38.139749,
+          "internal_total_s": 38.5982,
+          "value": 74.37349798507583,
+          "lo": 74.37349798507583,
+          "hi": 74.37349798507583,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "stationary_exact_row_bracket",
+            "oracle_lower_f": 74.37348692192025,
+            "oracle_upper_f": 74.37348693165333,
+            "inside_exact_bracket": false,
+            "outside_distance": 1.1053422496083623e-05
+          }
+        },
+        "storm2_exact": {
+          "tool": "storm2_exact",
+          "status": "TIMEOUT",
+          "wall_s": 180.0133,
+          "peak_rss_mb": 4624.86,
+          "error": "timeout > 180s"
+        },
+        "mcsta_default": {
+          "tool": "mcsta_default",
+          "status": "UNSUPPORTED",
+          "wall_s": 0.8643,
+          "peak_rss_mb": 243.82,
+          "error": "fms.jani:properties[0]: error: Analysis of long-run average reward properties is currently not supported."
+        },
+        "mcsta_sound": {
+          "tool": "mcsta_sound",
+          "status": "UNSUPPORTED",
+          "wall_s": 0.8424,
+          "peak_rss_mb": 242.1,
+          "error": "fms.jani:properties[0]: error: Analysis of long-run average reward properties is currently not supported."
+        }
+      }
+    },
+    {
+      "benchmark": {
+        "index": 21,
+        "id": "ctmc/kanban/kanban.jani:throughput[t=3]",
+        "group": "Steady-State / LRA",
+        "tier": "C_extension",
+        "cat": "ctmc",
+        "fam": "kanban",
+        "jani_file": "kanban.jani",
+        "prop": "throughput",
+        "prop_type": "steady-state-reward",
+        "open_params": {
+          "t": 3
+        },
+        "var_bound": null,
+        "prefix_cap": null,
+        "expected_states": 58400,
+        "baseline_states": 58400,
+        "baseline_represented_states": null,
+        "baseline_status": "PASS",
+        "baseline_L": 0.2330711659805098,
+        "baseline_U": 0.233071166042236,
+        "ref_value": null,
+        "ref_kind": "independent_exact_row_bracket",
+        "exact_point_str": null,
+        "exact_oracle": {
+          "family": "kanban",
+          "file": "kanban.jani",
+          "source_sha256": "e5ad76e40f307293b673db04636427dcb9d8d87552fc0a40daa1602c662ad8f6",
+          "parameters": {
+            "t": 3
+          },
+          "property": "throughput",
+          "states": 58400,
+          "stormpy": "2.0.0",
+          "lower": "2562644544747/10995116277760",
+          "upper": "10250578402599/43980465111040",
+          "iterations": 1600,
+          "seconds": 2.83
+        }
+      },
+      "runs": {
+        "ours": {
+          "tool": "ours",
+          "status": "OK",
+          "wall_s": 0.8499,
+          "peak_rss_mb": 295.29,
+          "states": 58400,
+          "build_s": 0.182591,
+          "solve_s": 0.30739,
+          "internal_total_s": 0.489982,
+          "value": null,
+          "lo": 0.2330711659805098,
+          "hi": 0.233071166042236,
+          "exact_str": null,
+          "method": "gpu_relative_iteration_directed_bias",
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "stationary_exact_row_bracket",
+            "oracle_lower_f": 0.23307116359746943,
+            "oracle_upper_f": 0.23307116868179492,
+            "enclosed_in_exact_bracket": true,
+            "overlaps_exact_bracket": true,
+            "outside_distance": 0.0
+          }
+        },
+        "storm2_default": {
+          "tool": "storm2_default",
+          "status": "OK",
+          "wall_s": 0.2721,
+          "peak_rss_mb": 141.89,
+          "states": 58400,
+          "build_s": 0.139585,
+          "solve_s": 0.054744,
+          "internal_total_s": 0.195254,
+          "value": 0.23307108874722113,
+          "lo": 0.23307108874722113,
+          "hi": 0.23307108874722113,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "stationary_exact_row_bracket",
+            "oracle_lower_f": 0.23307116359746943,
+            "oracle_upper_f": 0.23307116868179492,
+            "inside_exact_bracket": false,
+            "outside_distance": 7.48502482918021e-08
+          }
+        },
+        "storm2_sound": {
+          "tool": "storm2_sound",
+          "status": "OK",
+          "wall_s": 0.7561,
+          "peak_rss_mb": 129.8,
+          "states": 58400,
+          "build_s": 0.144972,
+          "solve_s": 0.51167,
+          "internal_total_s": 0.657582,
+          "value": 0.23307116896750177,
+          "lo": 0.23307116896750177,
+          "hi": 0.23307116896750177,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "stationary_exact_row_bracket",
+            "oracle_lower_f": 0.23307116359746943,
+            "oracle_upper_f": 0.23307116868179492,
+            "inside_exact_bracket": false,
+            "outside_distance": 2.8570685424425495e-10
+          }
+        },
+        "storm2_exact": {
+          "tool": "storm2_exact",
+          "status": "TIMEOUT",
+          "wall_s": 180.0099,
+          "peak_rss_mb": 1992.13,
+          "error": "timeout > 180s"
+        },
+        "mcsta_default": {
+          "tool": "mcsta_default",
+          "status": "UNSUPPORTED",
+          "wall_s": 0.537,
+          "peak_rss_mb": 156.98,
+          "error": "kanban.jani:properties[0]: error: Analysis of long-run average reward properties is currently not supported."
+        },
+        "mcsta_sound": {
+          "tool": "mcsta_sound",
+          "status": "UNSUPPORTED",
+          "wall_s": 0.5044,
+          "peak_rss_mb": 159.39,
+          "error": "kanban.jani:properties[0]: error: Analysis of long-run average reward properties is currently not supported."
+        }
+      }
+    },
+    {
+      "benchmark": {
+        "index": 22,
+        "id": "ctmc/polling/polling.12.jani:s1[T=16]",
+        "group": "Steady-State / LRA",
+        "tier": "C_extension",
+        "cat": "ctmc",
+        "fam": "polling",
+        "jani_file": "polling.12.jani",
+        "prop": "s1",
+        "prop_type": "steady-state-prob",
+        "open_params": {
+          "T": 16
+        },
+        "var_bound": null,
+        "prefix_cap": null,
+        "expected_states": 73728,
+        "baseline_states": 73728,
+        "baseline_represented_states": null,
+        "baseline_status": "PASS",
+        "baseline_L": 0.1363292410582004,
+        "baseline_U": 0.13632924106785538,
+        "ref_value": null,
+        "ref_kind": "independent_exact_row_bracket",
+        "exact_point_str": null,
+        "exact_oracle": {
+          "family": "polling",
+          "file": "polling.12.jani",
+          "source_sha256": "2310c7a6da39069c18b33b98faf59796ef6ed7e964710555fee8b448ef1d8b95",
+          "parameters": {
+            "T": 16
+          },
+          "property": "s1",
+          "states": 73728,
+          "stormpy": "2.0.0",
+          "lower": "1798747018573/13194139533312",
+          "upper": "74947797813/549755813888",
+          "iterations": 23936,
+          "seconds": 11.723
+        }
+      },
+      "runs": {
+        "ours": {
+          "tool": "ours",
+          "status": "OK",
+          "wall_s": 1.8329,
+          "peak_rss_mb": 300.6,
+          "states": 73728,
+          "build_s": 0.192349,
+          "solve_s": 1.270714,
+          "internal_total_s": 1.463063,
+          "value": null,
+          "lo": 0.1363292410582004,
+          "hi": 0.13632924106785538,
+          "exact_str": null,
+          "method": "gpu_relative_iteration_directed_bias",
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "stationary_exact_row_bracket",
+            "oracle_lower_f": 0.13632924026849955,
+            "oracle_upper_f": 0.13632925004094432,
+            "enclosed_in_exact_bracket": true,
+            "overlaps_exact_bracket": true,
+            "outside_distance": 0.0
+          }
+        },
+        "storm2_default": {
+          "tool": "storm2_default",
+          "status": "OK",
+          "wall_s": 0.3397,
+          "peak_rss_mb": 156.05,
+          "states": 73728,
+          "build_s": 0.177868,
+          "solve_s": 0.081852,
+          "internal_total_s": 0.261716,
+          "value": 0.13632900085297034,
+          "lo": 0.13632900085297034,
+          "hi": 0.13632900085297034,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "stationary_exact_row_bracket",
+            "oracle_lower_f": 0.13632924026849955,
+            "oracle_upper_f": 0.13632925004094432,
+            "inside_exact_bracket": false,
+            "outside_distance": 2.394155291970995e-07
+          }
+        },
+        "storm2_sound": {
+          "tool": "storm2_sound",
+          "status": "OK",
+          "wall_s": 6.2071,
+          "peak_rss_mb": 139.13,
+          "states": 73728,
+          "build_s": 0.173907,
+          "solve_s": 5.945969,
+          "internal_total_s": 6.121701,
+          "value": 0.1363292697520702,
+          "lo": 0.1363292697520702,
+          "hi": 0.1363292697520702,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "stationary_exact_row_bracket",
+            "oracle_lower_f": 0.13632924026849955,
+            "oracle_upper_f": 0.13632925004094432,
+            "inside_exact_bracket": false,
+            "outside_distance": 1.971112588357557e-08
+          }
+        },
+        "storm2_exact": {
+          "tool": "storm2_exact",
+          "status": "TIMEOUT",
+          "wall_s": 180.0107,
+          "peak_rss_mb": 2720.11,
+          "error": "timeout > 180s"
+        },
+        "mcsta_default": {
+          "tool": "mcsta_default",
+          "status": "UNSUPPORTED",
+          "wall_s": 0.9767,
+          "peak_rss_mb": 172.66,
+          "error": "polling.12.jani:properties[0]: error: Analysis of long-run average reward properties is currently not supported."
+        },
+        "mcsta_sound": {
+          "tool": "mcsta_sound",
+          "status": "UNSUPPORTED",
+          "wall_s": 0.8667,
+          "peak_rss_mb": 171.97,
+          "error": "polling.12.jani:properties[0]: error: Analysis of long-run average reward properties is currently not supported."
+        }
+      }
+    },
+    {
+      "benchmark": {
+        "index": 23,
+        "id": "ctmc/tandem/tandem.jani:customers[c=63,T=1000,t=0.2]",
+        "group": "Steady-State / LRA",
+        "tier": "C_extension",
+        "cat": "ctmc",
+        "fam": "tandem",
+        "jani_file": "tandem.jani",
+        "prop": "customers",
+        "prop_type": "steady-state-reward",
+        "open_params": {
+          "c": 63,
+          "T": 1000,
+          "t": 0.2
+        },
+        "var_bound": null,
+        "prefix_cap": null,
+        "expected_states": 8128,
+        "baseline_states": 8128,
+        "baseline_represented_states": null,
+        "baseline_status": "PASS",
+        "baseline_L": 63.822615744541245,
+        "baseline_U": 63.82261574457121,
+        "ref_value": null,
+        "ref_kind": "independent_exact_row_bracket",
+        "exact_point_str": null,
+        "exact_oracle": {
+          "family": "tandem",
+          "file": "tandem.jani",
+          "source_sha256": "846329398118673a0f1c71dd51545e82daf2fbb4ca92da2737643d27afef1809",
+          "parameters": {
+            "c": 63,
+            "T": 1000,
+            "t": 0.2
+          },
+          "property": "customers",
+          "states": 8128,
+          "stormpy": "2.0.0",
+          "lower": "701737081261277/10995116277760",
+          "upper": "70173708136253/1099511627776",
+          "iterations": 23232,
+          "seconds": 0.744
+        }
+      },
+      "runs": {
+        "ours": {
+          "tool": "ours",
+          "status": "OK",
+          "wall_s": 0.5416,
+          "peak_rss_mb": 280.61,
+          "states": 8128,
+          "build_s": 0.044854,
+          "solve_s": 0.129133,
+          "internal_total_s": 0.173987,
+          "value": null,
+          "lo": 63.822615744541245,
+          "hi": 63.82261574457121,
+          "exact_str": null,
+          "method": "gpu_relative_iteration_directed_bias",
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "stationary_exact_row_bracket",
+            "oracle_lower_f": 63.822615744473026,
+            "oracle_upper_f": 63.82261575368193,
+            "enclosed_in_exact_bracket": true,
+            "overlaps_exact_bracket": true,
+            "outside_distance": 0.0
+          }
+        },
+        "storm2_default": {
+          "tool": "storm2_default",
+          "status": "OK",
+          "wall_s": 0.0996,
+          "peak_rss_mb": 99.8,
+          "states": 8128,
+          "build_s": 0.014181,
+          "solve_s": 0.004759,
+          "internal_total_s": 0.019543,
+          "value": 63.82257495357664,
+          "lo": 63.82257495357664,
+          "hi": 63.82257495357664,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "stationary_exact_row_bracket",
+            "oracle_lower_f": 63.822615744473026,
+            "oracle_upper_f": 63.82261575368193,
+            "inside_exact_bracket": false,
+            "outside_distance": 4.079089638336921e-05
+          }
+        },
+        "storm2_sound": {
+          "tool": "storm2_sound",
+          "status": "OK",
+          "wall_s": 0.3562,
+          "peak_rss_mb": 99.71,
+          "states": 8128,
+          "build_s": 0.014161,
+          "solve_s": 0.260833,
+          "internal_total_s": 0.275589,
+          "value": 63.82263167914846,
+          "lo": 63.82263167914846,
+          "hi": 63.82263167914846,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "stationary_exact_row_bracket",
+            "oracle_lower_f": 63.822615744473026,
+            "oracle_upper_f": 63.82261575368193,
+            "inside_exact_bracket": false,
+            "outside_distance": 1.5925466529926928e-05
+          }
+        },
+        "storm2_exact": {
+          "tool": "storm2_exact",
+          "status": "TIMEOUT",
+          "wall_s": 180.0064,
+          "peak_rss_mb": 358.0,
+          "error": "timeout > 180s"
+        },
+        "mcsta_default": {
+          "tool": "mcsta_default",
+          "status": "UNSUPPORTED",
+          "wall_s": 0.19,
+          "peak_rss_mb": 106.56,
+          "error": "tandem.jani:properties[0]: error: Analysis of long-run average reward properties is currently not supported."
+        },
+        "mcsta_sound": {
+          "tool": "mcsta_sound",
+          "status": "UNSUPPORTED",
+          "wall_s": 0.1535,
+          "peak_rss_mb": 103.94,
+          "error": "tandem.jani:properties[0]: error: Analysis of long-run average reward properties is currently not supported."
+        }
+      }
+    },
+    {
+      "benchmark": {
+        "index": 24,
+        "id": "dtmc/herman/herman.15.jani:steps",
+        "group": "Structured / Planning",
+        "tier": "B_scale",
+        "cat": "dtmc",
+        "fam": "herman",
+        "jani_file": "herman.15.jani",
+        "prop": "steps",
+        "prop_type": "exp-reward",
+        "open_params": {},
+        "var_bound": null,
+        "prefix_cap": null,
+        "expected_states": 32768,
+        "baseline_states": 32768,
+        "baseline_represented_states": null,
+        "baseline_status": "PASS",
+        "baseline_L": 33.33333331018173,
+        "baseline_U": 33.33333664361507,
+        "ref_value": 33.333333333333336,
+        "ref_kind": "exact_rational",
+        "exact_point_str": "100/3",
+        "exact_oracle": null
+      },
+      "runs": {
+        "ours": {
+          "tool": "ours",
+          "status": "OK",
+          "wall_s": 6.4182,
+          "peak_rss_mb": 1057.19,
+          "states": 32768,
+          "build_s": 5.527709,
+          "solve_s": 0.531673,
+          "internal_total_s": 6.059383,
+          "value": null,
+          "lo": 33.33333331018173,
+          "hi": 33.33333664361507,
+          "exact_str": null,
+          "method": "gpu_directed_ovi",
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "100/3",
+            "enclosed": true
+          }
+        },
+        "storm2_default": {
+          "tool": "storm2_default",
+          "status": "OK",
+          "wall_s": 17.2802,
+          "peak_rss_mb": 787.28,
+          "states": 32768,
+          "build_s": 16.857277,
+          "solve_s": 0.339934,
+          "internal_total_s": 17.19801,
+          "value": 33.333334157022676,
+          "lo": 33.333334157022676,
+          "hi": 33.333334157022676,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "100/3",
+            "rel_err": 2.471068028e-08,
+            "within_1e-6": true
+          }
+        },
+        "storm2_sound": {
+          "tool": "storm2_sound",
+          "status": "OK",
+          "wall_s": 17.5932,
+          "peak_rss_mb": 783.91,
+          "states": 32768,
+          "build_s": 17.148696,
+          "solve_s": 0.347619,
+          "internal_total_s": 17.497131,
+          "value": 33.33333219279503,
+          "lo": 33.33333219279503,
+          "hi": 33.33333219279503,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "100/3",
+            "rel_err": 3.42161491e-08,
+            "within_1e-6": true
+          }
+        },
+        "storm2_dd": {
+          "tool": "storm2_dd",
+          "status": "TIMEOUT",
+          "wall_s": 180.0126,
+          "peak_rss_mb": 3901.32,
+          "error": "timeout > 180s"
+        },
+        "storm2_exact": {
+          "tool": "storm2_exact",
+          "status": "TIMEOUT",
+          "wall_s": 180.0137,
+          "peak_rss_mb": 4754.9,
+          "error": "timeout > 180s"
+        },
+        "mcsta_default": {
+          "tool": "mcsta_default",
+          "status": "UNSUPPORTED",
+          "wall_s": 0.0915,
+          "peak_rss_mb": 74.89,
+          "error": "herman.15.jani:variables[: error: Complex initial states specifications are not yet supported."
+        },
+        "mcsta_sound": {
+          "tool": "mcsta_sound",
+          "status": "UNSUPPORTED",
+          "wall_s": 0.0888,
+          "peak_rss_mb": 75.55,
+          "error": "herman.15.jani:variables[: error: Complex initial states specifications are not yet supported."
+        }
+      }
+    },
+    {
+      "benchmark": {
+        "index": 25,
+        "id": "dtmc/herman/herman.19.jani:steps",
+        "group": "Structured / Planning",
+        "tier": "C_extension",
+        "cat": "dtmc",
+        "fam": "herman",
+        "jani_file": "herman.19.jani",
+        "prop": "steps",
+        "prop_type": "exp-steps",
+        "open_params": {},
+        "var_bound": null,
+        "prefix_cap": null,
+        "expected_states": 524288,
+        "baseline_states": 524288,
+        "baseline_represented_states": null,
+        "baseline_status": "PASS",
+        "baseline_L": 53.05263157894736,
+        "baseline_U": 53.05263157894737,
+        "ref_value": null,
+        "ref_kind": "none",
+        "exact_point_str": "1008/19",
+        "exact_oracle": null
+      },
+      "runs": {
+        "ours": {
+          "tool": "ours",
+          "status": "OK",
+          "wall_s": 1.1939,
+          "peak_rss_mb": 310.08,
+          "states": 524288,
+          "build_s": 0.001,
+          "solve_s": 0.839499,
+          "internal_total_s": 0.840499,
+          "value": null,
+          "lo": 53.05263157894736,
+          "hi": 53.05263157894737,
+          "exact_str": "1008/19",
+          "method": "fair_ring_factored_stopped_expectation",
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "1008/19",
+            "exact_match": true,
+            "enclosed": true
+          }
+        },
+        "storm2_default": {
+          "tool": "storm2_default",
+          "status": "TIMEOUT",
+          "wall_s": 180.0109,
+          "peak_rss_mb": 2177.77,
+          "error": "timeout > 180s"
+        },
+        "storm2_sound": {
+          "tool": "storm2_sound",
+          "status": "TIMEOUT",
+          "wall_s": 180.0116,
+          "peak_rss_mb": 2179.48,
+          "error": "timeout > 180s"
+        },
+        "storm2_dd": {
+          "tool": "storm2_dd",
+          "status": "TIMEOUT",
+          "wall_s": 180.0141,
+          "peak_rss_mb": 3901.26,
+          "error": "timeout > 180s"
+        },
+        "mcsta_default": {
+          "tool": "mcsta_default",
+          "status": "UNSUPPORTED",
+          "wall_s": 0.1009,
+          "peak_rss_mb": 75.84,
+          "error": "herman.19.jani:variables[: error: Complex initial states specifications are not yet supported."
+        },
+        "mcsta_sound": {
+          "tool": "mcsta_sound",
+          "status": "UNSUPPORTED",
+          "wall_s": 0.109,
+          "peak_rss_mb": 74.08,
+          "error": "herman.19.jani:variables[: error: Complex initial states specifications are not yet supported."
+        }
+      }
+    },
+    {
+      "benchmark": {
+        "index": 26,
+        "id": "dtmc/herman/herman.21.jani:steps",
+        "group": "Structured / Planning",
+        "tier": "C_extension",
+        "cat": "dtmc",
+        "fam": "herman",
+        "jani_file": "herman.21.jani",
+        "prop": "steps",
+        "prop_type": "exp-steps",
+        "open_params": {},
+        "var_bound": null,
+        "prefix_cap": null,
+        "expected_states": 2097152,
+        "baseline_states": 2097152,
+        "baseline_represented_states": null,
+        "baseline_status": "PASS",
+        "baseline_L": 65.33333333333333,
+        "baseline_U": 65.33333333333334,
+        "ref_value": null,
+        "ref_kind": "none",
+        "exact_point_str": "196/3",
+        "exact_oracle": null
+      },
+      "runs": {
+        "ours": {
+          "tool": "ours",
+          "status": "OK",
+          "wall_s": 6.8546,
+          "peak_rss_mb": 406.54,
+          "states": 2097152,
+          "build_s": 0.0017,
+          "solve_s": 6.492148,
+          "internal_total_s": 6.493848,
+          "value": null,
+          "lo": 65.33333333333333,
+          "hi": 65.33333333333334,
+          "exact_str": "1372/21",
+          "method": "fair_ring_factored_stopped_expectation",
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "196/3",
+            "exact_match": true,
+            "enclosed": true
+          }
+        },
+        "storm2_default": {
+          "tool": "storm2_default",
+          "status": "TIMEOUT",
+          "wall_s": 180.0084,
+          "peak_rss_mb": 2353.15,
+          "error": "timeout > 180s"
+        },
+        "storm2_sound": {
+          "tool": "storm2_sound",
+          "status": "TIMEOUT",
+          "wall_s": 180.0085,
+          "peak_rss_mb": 2353.48,
+          "error": "timeout > 180s"
+        },
+        "storm2_dd": {
+          "tool": "storm2_dd",
+          "status": "TIMEOUT",
+          "wall_s": 180.0119,
+          "peak_rss_mb": 3902.79,
+          "error": "timeout > 180s"
+        },
+        "mcsta_default": {
+          "tool": "mcsta_default",
+          "status": "UNSUPPORTED",
+          "wall_s": 0.0876,
+          "peak_rss_mb": 76.12,
+          "error": "herman.21.jani:variables[: error: Complex initial states specifications are not yet supported."
+        },
+        "mcsta_sound": {
+          "tool": "mcsta_sound",
+          "status": "UNSUPPORTED",
+          "wall_s": 0.0901,
+          "peak_rss_mb": 75.27,
+          "error": "herman.21.jani:variables[: error: Complex initial states specifications are not yet supported."
+        }
+      }
+    },
+    {
+      "benchmark": {
+        "index": 27,
+        "id": "mdp/rabin/rabin.5.jani:live",
+        "group": "Structured / Planning",
+        "tier": "A_breadth",
+        "cat": "mdp",
+        "fam": "rabin",
+        "jani_file": "rabin.5.jani",
+        "prop": "live",
+        "prop_type": "prob-reach",
+        "open_params": {},
+        "var_bound": null,
+        "prefix_cap": null,
+        "expected_states": 157464,
+        "baseline_states": null,
+        "baseline_represented_states": 27381358,
+        "baseline_status": "PASS",
+        "baseline_L": 1,
+        "baseline_U": 1,
+        "ref_value": 1,
+        "ref_kind": "exact_scalar",
+        "exact_point_str": "1",
+        "exact_oracle": null
+      },
+      "runs": {
+        "ours": {
+          "tool": "ours",
+          "status": "OK",
+          "wall_s": 0.1013,
+          "peak_rss_mb": 38.36,
+          "states": 27381358,
+          "build_s": 0.04,
+          "solve_s": null,
+          "internal_total_s": 0.04508125800115522,
+          "value": null,
+          "lo": 1,
+          "hi": 1,
+          "exact_str": null,
+          "method": "symbolic_all_support_predecessor",
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "1",
+            "enclosed": true
+          }
+        },
+        "storm2_default": {
+          "tool": "storm2_default",
+          "status": "OK",
+          "wall_s": 0.2755,
+          "peak_rss_mb": 110.91,
+          "states": 157464,
+          "build_s": 0.185371,
+          "solve_s": 0.012278,
+          "internal_total_s": 0.198881,
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "1",
+            "rel_err": 0.0,
+            "within_1e-6": true
+          }
+        },
+        "storm2_sound": {
+          "tool": "storm2_sound",
+          "status": "OK",
+          "wall_s": 0.2835,
+          "peak_rss_mb": 110.09,
+          "states": 157464,
+          "build_s": 0.186257,
+          "solve_s": 0.01301,
+          "internal_total_s": 0.200544,
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "1",
+            "rel_err": 0.0,
+            "within_1e-6": true
+          }
+        },
+        "storm2_dd": {
+          "tool": "storm2_dd",
+          "status": "OK",
+          "wall_s": 0.5443,
+          "peak_rss_mb": 2905.42,
+          "states": 157464,
+          "build_s": 0.433541,
+          "solve_s": 0.022106,
+          "internal_total_s": 0.456918,
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "1",
+            "rel_err": 0.0,
+            "within_1e-6": true
+          }
+        },
+        "mcsta_default": {
+          "tool": "mcsta_default",
+          "status": "OK",
+          "wall_s": 0.4659,
+          "peak_rss_mb": 160.56,
+          "states": 157464,
+          "build_s": 0.323,
+          "solve_s": 0.005,
+          "internal_total_s": 0.415,
+          "mcsta_memory_mb": 160.56,
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "warning": "Final error: 0",
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "1",
+            "enclosed": true
+          }
+        },
+        "mcsta_sound": {
+          "tool": "mcsta_sound",
+          "status": "OK",
+          "wall_s": 0.501,
+          "peak_rss_mb": 161.73,
+          "states": 157464,
+          "build_s": 0.335,
+          "solve_s": 0.006,
+          "internal_total_s": 0.437,
+          "mcsta_memory_mb": 161.73,
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "1",
+            "enclosed": true
+          }
+        }
+      }
+    },
+    {
+      "benchmark": {
+        "index": 28,
+        "id": "mdp/rabin/rabin.10.jani:live",
+        "group": "Structured / Planning",
+        "tier": "B_scale",
+        "cat": "mdp",
+        "fam": "rabin",
+        "jani_file": "rabin.10.jani",
+        "prop": "live",
+        "prop_type": "prob-reach",
+        "open_params": {},
+        "var_bound": null,
+        "prefix_cap": null,
+        "expected_states": 358055586147376,
+        "baseline_states": null,
+        "baseline_represented_states": 358055586147376,
+        "baseline_status": "PASS",
+        "baseline_L": 1,
+        "baseline_U": 1,
+        "ref_value": 1,
+        "ref_kind": "exact_scalar",
+        "exact_point_str": "1",
+        "exact_oracle": null
+      },
+      "runs": {
+        "ours": {
+          "tool": "ours",
+          "status": "OK",
+          "wall_s": 0.1169,
+          "peak_rss_mb": 38.36,
+          "states": 358055586147376,
+          "build_s": 0.0499,
+          "solve_s": null,
+          "internal_total_s": 0.05702618399847997,
+          "value": null,
+          "lo": 1,
+          "hi": 1,
+          "exact_str": null,
+          "method": "symbolic_all_support_predecessor",
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "1",
+            "enclosed": true
+          }
+        },
+        "storm2_default": {
+          "tool": "storm2_default",
+          "status": "TIMEOUT",
+          "wall_s": 180.0991,
+          "peak_rss_mb": 14592.36,
+          "error": "timeout > 180s"
+        },
+        "storm2_sound": {
+          "tool": "storm2_sound",
+          "status": "TIMEOUT",
+          "wall_s": 180.1362,
+          "peak_rss_mb": 17576.11,
+          "error": "timeout > 180s"
+        },
+        "storm2_dd": {
+          "tool": "storm2_dd",
+          "status": "OK",
+          "wall_s": 3.5206,
+          "peak_rss_mb": 3018.35,
+          "states": 40000000000,
+          "build_s": 3.310849,
+          "solve_s": 0.119406,
+          "internal_total_s": 3.433209,
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "1",
+            "rel_err": 0.0,
+            "within_1e-6": true
+          }
+        },
+        "mcsta_default": {
+          "tool": "mcsta_default",
+          "status": "TIMEOUT",
+          "wall_s": 181.3683,
+          "peak_rss_mb": 40070.9,
+          "error": "timeout > 180s"
+        },
+        "mcsta_sound": {
+          "tool": "mcsta_sound",
+          "status": "TIMEOUT",
+          "wall_s": 181.1165,
+          "peak_rss_mb": 39626.58,
+          "error": "timeout > 180s"
+        }
+      }
+    },
+    {
+      "benchmark": {
+        "index": 29,
+        "id": "mdp/blocksworld/blocksworld.10.jani:goal",
+        "group": "Structured / Planning",
+        "tier": "A_breadth",
+        "cat": "mdp",
+        "fam": "blocksworld",
+        "jani_file": "blocksworld.10.jani",
+        "prop": "goal",
+        "prop_type": "prob-reach",
+        "open_params": {},
+        "var_bound": null,
+        "prefix_cap": null,
+        "expected_states": null,
+        "baseline_states": null,
+        "baseline_represented_states": null,
+        "baseline_status": "PASS",
+        "baseline_L": 1,
+        "baseline_U": 1,
+        "ref_value": null,
+        "ref_kind": "none",
+        "exact_point_str": "1",
+        "exact_oracle": null
+      },
+      "runs": {
+        "ours": {
+          "tool": "ours",
+          "status": "OK",
+          "wall_s": 7.8098,
+          "peak_rss_mb": 1009.71,
+          "states": null,
+          "build_s": 0.1789,
+          "solve_s": null,
+          "internal_total_s": 0.22916246900524712,
+          "value": null,
+          "lo": 1,
+          "hi": 1,
+          "exact_str": null,
+          "method": "closed_policy_exact_rank",
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "1",
+            "enclosed": true
+          }
+        },
+        "storm2_default": {
+          "tool": "storm2_default",
+          "status": "TIMEOUT",
+          "wall_s": 180.0084,
+          "peak_rss_mb": 1667.62,
+          "error": "timeout > 180s"
+        },
+        "storm2_sound": {
+          "tool": "storm2_sound",
+          "status": "TIMEOUT",
+          "wall_s": 180.0081,
+          "peak_rss_mb": 1669.75,
+          "error": "timeout > 180s"
+        },
+        "storm2_dd": {
+          "tool": "storm2_dd",
+          "status": "TIMEOUT",
+          "wall_s": 180.0088,
+          "peak_rss_mb": 3991.23,
+          "error": "timeout > 180s"
+        },
+        "mcsta_default": {
+          "tool": "mcsta_default",
+          "status": "TIMEOUT",
+          "wall_s": 180.0178,
+          "peak_rss_mb": 1482.31,
+          "error": "timeout > 180s"
+        },
+        "mcsta_sound": {
+          "tool": "mcsta_sound",
+          "status": "TIMEOUT",
+          "wall_s": 180.0188,
+          "peak_rss_mb": 1520.62,
+          "error": "timeout > 180s"
+        }
+      }
+    },
+    {
+      "benchmark": {
+        "index": 30,
+        "id": "mdp/exploding-blocksworld/exploding-blocksworld.10.jani:goal",
+        "group": "Structured / Planning",
+        "tier": "A_breadth",
+        "cat": "mdp",
+        "fam": "exploding-blocksworld",
+        "jani_file": "exploding-blocksworld.10.jani",
+        "prop": "goal",
+        "prop_type": "prob-reach",
+        "open_params": {},
+        "var_bound": null,
+        "prefix_cap": null,
+        "expected_states": null,
+        "baseline_states": null,
+        "baseline_represented_states": null,
+        "baseline_status": "UNCONVERGED",
+        "baseline_L": 0.2798493925273101,
+        "baseline_U": 0.8503056000000001,
+        "ref_value": null,
+        "ref_kind": "none",
+        "exact_point_str": null,
+        "exact_oracle": null
+      },
+      "runs": {
+        "ours": {
+          "tool": "ours",
+          "status": "OK",
+          "wall_s": 44.6138,
+          "peak_rss_mb": 390.15,
+          "states": 511587,
+          "build_s": 0.0,
+          "solve_s": 33.7058,
+          "internal_total_s": 44.53868814599991,
+          "value": null,
+          "lo": 0.46656,
+          "hi": 0.46656000000000003,
+          "exact_str": "1458/3125",
+          "method": "brtdp_delete_relaxed_exact_policy_and_supersolution",
+          "error": null,
+          "accuracy": {}
+        },
+        "storm2_default": {
+          "tool": "storm2_default",
+          "status": "TIMEOUT",
+          "wall_s": 180.0185,
+          "peak_rss_mb": 8680.86,
+          "error": "timeout > 180s"
+        },
+        "storm2_sound": {
+          "tool": "storm2_sound",
+          "status": "TIMEOUT",
+          "wall_s": 180.0387,
+          "peak_rss_mb": 10863.0,
+          "error": "timeout > 180s"
+        },
+        "storm2_dd": {
+          "tool": "storm2_dd",
+          "status": "ERROR",
+          "wall_s": 154.7901,
+          "peak_rss_mb": 3957.61,
+          "error": "BDD Unique table full, 65512632 of 67108864 buckets filled!"
+        },
+        "mcsta_default": {
+          "tool": "mcsta_default",
+          "status": "TIMEOUT",
+          "wall_s": 180.0381,
+          "peak_rss_mb": 6645.62,
+          "error": "timeout > 180s"
+        },
+        "mcsta_sound": {
+          "tool": "mcsta_sound",
+          "status": "TIMEOUT",
+          "wall_s": 180.0373,
+          "peak_rss_mb": 6774.04,
+          "error": "timeout > 180s"
+        }
+      }
+    },
+    {
+      "benchmark": {
+        "index": 31,
+        "id": "dtmc/coupon/coupon.5-2.jani:collect_all_bounded[B=5]",
+        "group": "Reward / Time-Bounded",
+        "tier": "C_extension",
+        "cat": "dtmc",
+        "fam": "coupon",
+        "jani_file": "coupon.5-2.jani",
+        "prop": "collect_all_bounded",
+        "prop_type": "prob-reach-reward-bounded",
+        "open_params": {
+          "B": 5
+        },
+        "var_bound": null,
+        "prefix_cap": null,
+        "expected_states": 5397,
+        "baseline_states": 20982,
+        "baseline_represented_states": null,
+        "baseline_status": "PASS",
+        "baseline_L": 0.522547199999999,
+        "baseline_U": 0.5225472000000009,
+        "ref_value": 0.5225472,
+        "ref_kind": "exact_rational",
+        "exact_point_str": "40824/78125",
+        "exact_oracle": null
+      },
+      "runs": {
+        "ours": {
+          "tool": "ours",
+          "status": "OK",
+          "wall_s": 0.4179,
+          "peak_rss_mb": 284.34,
+          "states": 20982,
+          "build_s": 0.057669,
+          "solve_s": 0.003675,
+          "internal_total_s": 0.061345,
+          "value": null,
+          "lo": 0.522547199999999,
+          "hi": 0.5225472000000009,
+          "exact_str": null,
+          "method": "gpu_directed_interval_iter",
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "40824/78125",
+            "enclosed": true
+          }
+        },
+        "storm2_default": {
+          "tool": "storm2_default",
+          "status": "OK",
+          "wall_s": 0.1046,
+          "peak_rss_mb": 86.32,
+          "states": 5397,
+          "build_s": 0.011487,
+          "solve_s": 0.013323,
+          "internal_total_s": 0.026876,
+          "value": 0.5225472000000001,
+          "lo": 0.5225472000000001,
+          "hi": 0.5225472000000001,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "40824/78125",
+            "rel_err": 1e-16,
+            "within_1e-6": true
+          }
+        },
+        "storm2_sound": {
+          "tool": "storm2_sound",
+          "status": "OK",
+          "wall_s": 0.0962,
+          "peak_rss_mb": 86.18,
+          "states": 5397,
+          "build_s": 0.009241,
+          "solve_s": 0.003572,
+          "internal_total_s": 0.013557,
+          "value": 0.5225472000000001,
+          "lo": 0.5225472000000001,
+          "hi": 0.5225472000000001,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "40824/78125",
+            "rel_err": 1e-16,
+            "within_1e-6": true
+          }
+        },
+        "mcsta_default": {
+          "tool": "mcsta_default",
+          "status": "OK",
+          "wall_s": 0.1641,
+          "peak_rss_mb": 100.53,
+          "states": 4155,
+          "build_s": 0.022,
+          "solve_s": 0.003,
+          "internal_total_s": 0.1,
+          "mcsta_memory_mb": 86.13,
+          "value": 0.5225472000000002,
+          "lo": 0.5225472000000002,
+          "hi": 1.0,
+          "warning": "Final error: 0",
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "40824/78125",
+            "enclosed": false,
+            "outside_rel_err": 2.1151720375200967e-16
+          }
+        },
+        "mcsta_sound": {
+          "tool": "mcsta_sound",
+          "status": "OK",
+          "wall_s": 0.144,
+          "peak_rss_mb": 100.18,
+          "states": 4155,
+          "build_s": 0.023,
+          "solve_s": 0.003,
+          "internal_total_s": 0.094,
+          "mcsta_memory_mb": 85.93,
+          "value": 0.5225472000000002,
+          "lo": 0.5225472000000002,
+          "hi": 1.0,
+          "warning": "Final error: 0",
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "40824/78125",
+            "enclosed": false,
+            "outside_rel_err": 2.1151720375200967e-16
+          }
+        }
+      }
+    },
+    {
+      "benchmark": {
+        "index": 32,
+        "id": "mdp/firewire/firewire.false.jani:deadline[delay=3,deadline=200]",
+        "group": "Reward / Time-Bounded",
+        "tier": "C_extension",
+        "cat": "mdp",
+        "fam": "firewire",
+        "jani_file": "firewire.false.jani",
+        "prop": "deadline",
+        "prop_type": "prob-reach-reward-bounded",
+        "open_params": {
+          "delay": 3,
+          "deadline": 200
+        },
+        "var_bound": null,
+        "prefix_cap": null,
+        "expected_states": 4093,
+        "baseline_states": 79643,
+        "baseline_represented_states": null,
+        "baseline_status": "PASS",
+        "baseline_L": 0.5,
+        "baseline_U": 0.5,
+        "ref_value": 0.5,
+        "ref_kind": "exact_rational",
+        "exact_point_str": "1/2",
+        "exact_oracle": null
+      },
+      "runs": {
+        "ours": {
+          "tool": "ours",
+          "status": "OK",
+          "wall_s": 0.5002,
+          "peak_rss_mb": 304.1,
+          "states": 79643,
+          "build_s": 0.124334,
+          "solve_s": 0.006856,
+          "internal_total_s": 0.131191,
+          "value": null,
+          "lo": 0.5,
+          "hi": 0.5,
+          "exact_str": null,
+          "method": "gpu_directed_interval_iter",
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "1/2",
+            "enclosed": true
+          }
+        },
+        "storm2_default": {
+          "tool": "storm2_default",
+          "status": "OK",
+          "wall_s": 0.1231,
+          "peak_rss_mb": 87.16,
+          "states": 4093,
+          "build_s": 0.015923,
+          "solve_s": 0.028096,
+          "internal_total_s": 0.047357,
+          "value": 0.5,
+          "lo": 0.5,
+          "hi": 0.5,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "1/2",
+            "rel_err": 0.0,
+            "within_1e-6": true
+          }
+        },
+        "storm2_sound": {
+          "tool": "storm2_sound",
+          "status": "OK",
+          "wall_s": 0.115,
+          "peak_rss_mb": 87.53,
+          "states": 4093,
+          "build_s": 0.014565,
+          "solve_s": 0.023563,
+          "internal_total_s": 0.040289,
+          "value": 0.5,
+          "lo": 0.5,
+          "hi": 0.5,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "1/2",
+            "rel_err": 0.0,
+            "within_1e-6": true
+          }
+        },
+        "mcsta_default": {
+          "tool": "mcsta_default",
+          "status": "OK",
+          "wall_s": 0.2016,
+          "peak_rss_mb": 104.21,
+          "states": 4093,
+          "build_s": 0.031,
+          "solve_s": 0.012,
+          "internal_total_s": 0.138,
+          "mcsta_memory_mb": 90.05,
+          "value": 0.5,
+          "lo": 0.5,
+          "hi": 1.0,
+          "warning": "Final error: 0",
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "1/2",
+            "enclosed": true
+          }
+        },
+        "mcsta_sound": {
+          "tool": "mcsta_sound",
+          "status": "OK",
+          "wall_s": 0.2045,
+          "peak_rss_mb": 105.51,
+          "states": 4093,
+          "build_s": 0.034,
+          "solve_s": 0.013,
+          "internal_total_s": 0.148,
+          "mcsta_memory_mb": 91.01,
+          "value": 0.5,
+          "lo": 0.5,
+          "hi": 1.0,
+          "warning": "Final error: 0",
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "1/2",
+            "enclosed": true
+          }
+        }
+      }
+    },
+    {
+      "benchmark": {
+        "index": 33,
+        "id": "mdp/eajs/eajs.2.jani:ProbUtil[energy_capacity=100,B=5]",
+        "group": "Reward / Time-Bounded",
+        "tier": "C_extension",
+        "cat": "mdp",
+        "fam": "eajs",
+        "jani_file": "eajs.2.jani",
+        "prop": "ProbUtil",
+        "prop_type": "prob-reach-reward-bounded",
+        "open_params": {
+          "energy_capacity": 100,
+          "B": 5
+        },
+        "var_bound": null,
+        "prefix_cap": null,
+        "expected_states": 12828,
+        "baseline_states": 31886,
+        "baseline_represented_states": null,
+        "baseline_status": "PASS",
+        "baseline_L": 0.028044505410760524,
+        "baseline_U": 0.028044505410760593,
+        "ref_value": 0.028044505410760555,
+        "ref_kind": "exact_rational",
+        "exact_point_str": "184/6561",
+        "exact_oracle": null
+      },
+      "runs": {
+        "ours": {
+          "tool": "ours",
+          "status": "OK",
+          "wall_s": 0.4672,
+          "peak_rss_mb": 288.38,
+          "states": 31886,
+          "build_s": 0.091971,
+          "solve_s": 0.004446,
+          "internal_total_s": 0.096417,
+          "value": null,
+          "lo": 0.028044505410760524,
+          "hi": 0.028044505410760593,
+          "exact_str": null,
+          "method": "gpu_directed_interval_iter",
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "184/6561",
+            "enclosed": true
+          }
+        },
+        "storm2_default": {
+          "tool": "storm2_default",
+          "status": "OK",
+          "wall_s": 0.1198,
+          "peak_rss_mb": 87.22,
+          "states": 12828,
+          "build_s": 0.029547,
+          "solve_s": 0.011288,
+          "internal_total_s": 0.042561,
+          "value": 0.02804450541076054,
+          "lo": 0.02804450541076054,
+          "hi": 0.02804450541076054,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "184/6561",
+            "rel_err": 1.4793476604176192e-17,
+            "within_1e-6": true
+          }
+        },
+        "storm2_sound": {
+          "tool": "storm2_sound",
+          "status": "OK",
+          "wall_s": 0.1158,
+          "peak_rss_mb": 86.47,
+          "states": 12828,
+          "build_s": 0.027197,
+          "solve_s": 0.011194,
+          "internal_total_s": 0.039907,
+          "value": 0.02804450541076054,
+          "lo": 0.02804450541076054,
+          "hi": 0.02804450541076054,
+          "exact_str": null,
+          "method": null,
+          "error": null,
+          "accuracy": {
+            "oracle_kind": "exact_rational",
+            "exact_ref": "184/6561",
+            "rel_err": 1.4793476604176192e-17,
+            "within_1e-6": true
+          }
+        },
+        "mcsta_default": {
+          "tool": "mcsta_default",
+          "status": "UNSUPPORTED",
+          "wall_s": 0.0945,
+          "peak_rss_mb": 73.18,
+          "error": "eajs.2.jani: error: No properties to check."
+        },
+        "mcsta_sound": {
+          "tool": "mcsta_sound",
+          "status": "UNSUPPORTED",
+          "wall_s": 0.1178,
+          "peak_rss_mb": 73.1,
+          "error": "eajs.2.jani: error: No properties to check."
+        }
+      }
+    }
+  ]
+}

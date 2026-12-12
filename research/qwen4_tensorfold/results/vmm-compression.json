@@ -1,0 +1,597 @@
+{
+  "device": "NVIDIA RTX Spark N1X (6144-core Blackwell RTX GPU)",
+  "generic_compression_supported": 1,
+  "decompression_algorithm_mask": 0,
+  "weight_bytes": 786677760,
+  "ordinary": {
+    "requested": 0,
+    "granted": 0,
+    "granularity": 2097152,
+    "allocated_bytes": 788529152
+  },
+  "compressible": {
+    "requested": 1,
+    "granted": 1,
+    "granularity": 2097152,
+    "allocated_bytes": 788529152
+  },
+  "checked_outputs": 10746240,
+  "observations": [
+    {
+      "rows": 1,
+      "block": 0,
+      "arm": "ordinary",
+      "ms_per_30_layers": 2.984467124938965
+    },
+    {
+      "rows": 1,
+      "block": 0,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.569996643066406
+    },
+    {
+      "rows": 1,
+      "block": 1,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.037606430053711
+    },
+    {
+      "rows": 1,
+      "block": 1,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.078585624694824
+    },
+    {
+      "rows": 1,
+      "block": 2,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.05468807220459
+    },
+    {
+      "rows": 1,
+      "block": 2,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.0764480590820313
+    },
+    {
+      "rows": 1,
+      "block": 3,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.2364158630371094
+    },
+    {
+      "rows": 1,
+      "block": 3,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.1296064376831056
+    },
+    {
+      "rows": 1,
+      "block": 4,
+      "arm": "ordinary",
+      "ms_per_30_layers": 2.9691583633422853
+    },
+    {
+      "rows": 1,
+      "block": 4,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.0308416366577147
+    },
+    {
+      "rows": 1,
+      "block": 5,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.059116744995117
+    },
+    {
+      "rows": 1,
+      "block": 5,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.1292160034179686
+    },
+    {
+      "rows": 1,
+      "block": 6,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.0362112045288088
+    },
+    {
+      "rows": 1,
+      "block": 6,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.0483455657958984
+    },
+    {
+      "rows": 1,
+      "block": 7,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.036435127258301
+    },
+    {
+      "rows": 1,
+      "block": 7,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.022528076171875
+    },
+    {
+      "rows": 1,
+      "block": 8,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.011039924621582
+    },
+    {
+      "rows": 1,
+      "block": 8,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.040415954589844
+    },
+    {
+      "rows": 1,
+      "block": 9,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.0486272811889648
+    },
+    {
+      "rows": 1,
+      "block": 9,
+      "arm": "ordinary",
+      "ms_per_30_layers": 2.963929557800293
+    },
+    {
+      "rows": 1,
+      "block": 10,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.281644821166992
+    },
+    {
+      "rows": 1,
+      "block": 10,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.139276885986328
+    },
+    {
+      "rows": 1,
+      "block": 11,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.0977535247802734
+    },
+    {
+      "rows": 1,
+      "block": 11,
+      "arm": "ordinary",
+      "ms_per_30_layers": 2.9958335876464846
+    },
+    {
+      "rows": 4,
+      "block": 0,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.0403648376464845
+    },
+    {
+      "rows": 4,
+      "block": 0,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.1990400314331056
+    },
+    {
+      "rows": 4,
+      "block": 1,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.3600894927978517
+    },
+    {
+      "rows": 4,
+      "block": 1,
+      "arm": "ordinary",
+      "ms_per_30_layers": 2.9923072814941407
+    },
+    {
+      "rows": 4,
+      "block": 2,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.2242431640625
+    },
+    {
+      "rows": 4,
+      "block": 2,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.065292739868164
+    },
+    {
+      "rows": 4,
+      "block": 3,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.2081153869628904
+    },
+    {
+      "rows": 4,
+      "block": 3,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.0955327987670898
+    },
+    {
+      "rows": 4,
+      "block": 4,
+      "arm": "ordinary",
+      "ms_per_30_layers": 2.9885631561279298
+    },
+    {
+      "rows": 4,
+      "block": 4,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.3114879608154295
+    },
+    {
+      "rows": 4,
+      "block": 5,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.0676095962524412
+    },
+    {
+      "rows": 4,
+      "block": 5,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.0300416946411133
+    },
+    {
+      "rows": 4,
+      "block": 6,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.0084863662719727
+    },
+    {
+      "rows": 4,
+      "block": 6,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.0982847213745117
+    },
+    {
+      "rows": 4,
+      "block": 7,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.285939025878906
+    },
+    {
+      "rows": 4,
+      "block": 7,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.0237119674682615
+    },
+    {
+      "rows": 4,
+      "block": 8,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.0073663711547853
+    },
+    {
+      "rows": 4,
+      "block": 8,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.12923526763916
+    },
+    {
+      "rows": 4,
+      "block": 9,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.206585693359375
+    },
+    {
+      "rows": 4,
+      "block": 9,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.0958784103393553
+    },
+    {
+      "rows": 4,
+      "block": 10,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.021049690246582
+    },
+    {
+      "rows": 4,
+      "block": 10,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.1223615646362304
+    },
+    {
+      "rows": 4,
+      "block": 11,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.1274944305419923
+    },
+    {
+      "rows": 4,
+      "block": 11,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.2198719024658202
+    },
+    {
+      "rows": 8,
+      "block": 0,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.102374458312988
+    },
+    {
+      "rows": 8,
+      "block": 0,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.1785472869873046
+    },
+    {
+      "rows": 8,
+      "block": 1,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.343532943725586
+    },
+    {
+      "rows": 8,
+      "block": 1,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.0568767547607423
+    },
+    {
+      "rows": 8,
+      "block": 2,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.0826623916625975
+    },
+    {
+      "rows": 8,
+      "block": 2,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.1129087448120116
+    },
+    {
+      "rows": 8,
+      "block": 3,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.125062370300293
+    },
+    {
+      "rows": 8,
+      "block": 3,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.1979648590087892
+    },
+    {
+      "rows": 8,
+      "block": 4,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.070137596130371
+    },
+    {
+      "rows": 8,
+      "block": 4,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.2051776885986327
+    },
+    {
+      "rows": 8,
+      "block": 5,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.1302976608276367
+    },
+    {
+      "rows": 8,
+      "block": 5,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.1731199264526366
+    },
+    {
+      "rows": 8,
+      "block": 6,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.2082752227783202
+    },
+    {
+      "rows": 8,
+      "block": 6,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.284524917602539
+    },
+    {
+      "rows": 8,
+      "block": 7,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.2501697540283203
+    },
+    {
+      "rows": 8,
+      "block": 7,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.010201644897461
+    },
+    {
+      "rows": 8,
+      "block": 8,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.230585479736328
+    },
+    {
+      "rows": 8,
+      "block": 8,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.125951957702637
+    },
+    {
+      "rows": 8,
+      "block": 9,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.170047950744629
+    },
+    {
+      "rows": 8,
+      "block": 9,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.170694351196289
+    },
+    {
+      "rows": 8,
+      "block": 10,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.2538753509521485
+    },
+    {
+      "rows": 8,
+      "block": 10,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.420755386352539
+    },
+    {
+      "rows": 8,
+      "block": 11,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.1105344772338865
+    },
+    {
+      "rows": 8,
+      "block": 11,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.004159927368164
+    },
+    {
+      "rows": 16,
+      "block": 0,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.420025634765625
+    },
+    {
+      "rows": 16,
+      "block": 0,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.2805759429931642
+    },
+    {
+      "rows": 16,
+      "block": 1,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.1503999710083006
+    },
+    {
+      "rows": 16,
+      "block": 1,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.028006362915039
+    },
+    {
+      "rows": 16,
+      "block": 2,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.049888038635254
+    },
+    {
+      "rows": 16,
+      "block": 2,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.3139713287353514
+    },
+    {
+      "rows": 16,
+      "block": 3,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.1490175247192385
+    },
+    {
+      "rows": 16,
+      "block": 3,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.071187210083008
+    },
+    {
+      "rows": 16,
+      "block": 4,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.028006362915039
+    },
+    {
+      "rows": 16,
+      "block": 4,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.3646400451660154
+    },
+    {
+      "rows": 16,
+      "block": 5,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.2227649688720703
+    },
+    {
+      "rows": 16,
+      "block": 5,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.062169647216797
+    },
+    {
+      "rows": 16,
+      "block": 6,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.1460031509399413
+    },
+    {
+      "rows": 16,
+      "block": 6,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.187449645996094
+    },
+    {
+      "rows": 16,
+      "block": 7,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.3583553314208983
+    },
+    {
+      "rows": 16,
+      "block": 7,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.158291244506836
+    },
+    {
+      "rows": 16,
+      "block": 8,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.055411148071289
+    },
+    {
+      "rows": 16,
+      "block": 8,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.1756479263305666
+    },
+    {
+      "rows": 16,
+      "block": 9,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.1889728546142577
+    },
+    {
+      "rows": 16,
+      "block": 9,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.2169216156005858
+    },
+    {
+      "rows": 16,
+      "block": 10,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.1172416687011717
+    },
+    {
+      "rows": 16,
+      "block": 10,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.2250816345214846
+    },
+    {
+      "rows": 16,
+      "block": 11,
+      "arm": "compressible",
+      "ms_per_30_layers": 3.20250244140625
+    },
+    {
+      "rows": 16,
+      "block": 11,
+      "arm": "ordinary",
+      "ms_per_30_layers": 3.3227710723876953
+    }
+  ]
+}

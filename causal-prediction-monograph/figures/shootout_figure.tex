@@ -1,0 +1,139 @@
+\begin{figure}[tbp]
+\centering
+\definecolor{rcnavy}{HTML}{233E55}%
+\definecolor{rcteald}{HTML}{087F80}%
+\definecolor{rcteall}{HTML}{74B7B4}%
+\definecolor{rcorange}{HTML}{AD5919}%
+\definecolor{rctext}{HTML}{263C4B}%
+\definecolor{rcedge}{HTML}{88969E}%
+\begin{tikzpicture}
+\begin{axis}[
+  name=panelA,
+  width=0.50\linewidth,
+  height=5.0cm,
+  xmode=log,
+  xmin=0.07, xmax=225,
+  ymin=0, ymax=34.5,
+  xtick={0.1,1,10,180},
+  xticklabels={0.1,1,10,180},
+  ytick={0,8,16,24,33},
+  ymajorgrids=true,
+  grid style={rcedge!25},
+  axis x line*=bottom,
+  axis y line*=left,
+  axis line style={rcedge},
+  tick label style={font=\scriptsize,color=rctext},
+  xlabel={Cold-process runtime (s)},
+  ylabel={Verified instances (\texttt{OK})},
+  xlabel style={font=\footnotesize,color=rctext},
+  ylabel style={font=\footnotesize,color=rctext},
+  title={(a) Survival curve (33 cases)},
+  title style={font=\small\bfseries,color=rctext,at={(0,1.02)},anchor=south west},
+  legend pos=north west,
+  legend style={draw=none,fill=none,font=\scriptsize,text=rctext,cells={anchor=west},row sep=-1pt},
+  legend image post style={scale=0.8},
+  clip=true,
+]
+\draw[rcedge,dashed] (axis cs:180,0) -- (axis cs:180,33.5);
+\draw[rcedge!65,dotted] (axis cs:0.07,33) -- (axis cs:225,33);
+\addplot[rcteald,very thick] coordinates {
+  (0.1013,0) (0.1013,1) (0.1169,1) (0.1169,2) (0.4179,2) (0.4179,3) (0.4672,3) (0.4672,4) (0.5002,4) (0.5002,5) (0.5416,5) (0.5416,6) (0.8499,6) (0.8499,7) (1.0281,7) (1.0281,8) (1.1939,8) (1.1939,9) (1.3185,9) (1.3185,10) (1.3906,10) (1.3906,11) (1.8329,11) (1.8329,12) (2.2958,12) (2.2958,13) (2.6845,13) (2.6845,14) (3.0128,14) (3.0128,15) (4.0350,15) (4.0350,16) (4.6966,16) (4.6966,17) (5.2872,17) (5.2872,18) (6.4182,18) (6.4182,19) (6.8546,19) (6.8546,20) (7.2675,20) (7.2675,21) (7.8098,21) (7.8098,22) (12.6685,22) (12.6685,23) (13.2060,23) (13.2060,24) (15.2057,24) (15.2057,25) (17.5963,25) (17.5963,26) (20.4359,26) (20.4359,27) (21.6696,27) (21.6696,28) (22.7948,28) (22.7948,29) (29.1891,29) (29.1891,30) (44.6138,30) (44.6138,31) (59.2140,31) (59.2140,32) (146.4752,32) (146.4752,33) (180.0000,33)
+};
+\addlegendentry{Ours (33)}
+\addplot[rcteall,thick,densely dashed] coordinates {
+  (0.0849,0) (0.0849,1) (0.0996,1) (0.0996,2) (0.1046,2) (0.1046,3) (0.1084,3) (0.1084,4) (0.1198,4) (0.1198,5) (0.1231,5) (0.1231,6) (0.2721,6) (0.2721,7) (0.2755,7) (0.2755,8) (0.3397,8) (0.3397,9) (0.7978,9) (0.7978,10) (1.3251,10) (1.3251,11) (2.5038,11) (2.5038,12) (2.9227,12) (2.9227,13) (3.4589,13) (3.4589,14) (3.8355,14) (3.8355,15) (4.4898,15) (4.4898,16) (5.5247,16) (5.5247,17) (7.2056,17) (7.2056,18) (9.0723,18) (9.0723,19) (12.3715,19) (12.3715,20) (17.2802,20) (17.2802,21) (30.8247,21) (30.8247,22) (33.0190,22) (33.0190,23) (62.1750,23) (62.1750,24) (142.1721,24) (142.1721,25) (180.0000,25)
+};
+\addlegendentry{Storm 2 def (25)}
+\addplot[rcnavy,thick] coordinates {
+  (0.0962,0) (0.0962,1) (0.1150,1) (0.1150,2) (0.1158,2) (0.1158,3) (0.2835,3) (0.2835,4) (0.3562,4) (0.3562,5) (0.7561,5) (0.7561,6) (2.5660,6) (2.5660,7) (2.9064,7) (2.9064,8) (3.5641,8) (3.5641,9) (3.8569,9) (3.8569,10) (4.3241,10) (4.3241,11) (5.5941,11) (5.5941,12) (6.2071,12) (6.2071,13) (6.9198,13) (6.9198,14) (7.2804,14) (7.2804,15) (17.1000,15) (17.1000,16) (17.5932,16) (17.5932,17) (24.7563,17) (24.7563,18) (33.9441,18) (33.9441,19) (38.7144,19) (38.7144,20) (80.4595,20) (80.4595,21) (180.0000,21)
+};
+\addlegendentry{Storm 2 snd (21)}
+\addplot[rcorange,thick,densely dotted] coordinates {
+  (0.1641,0) (0.1641,1) (0.2016,1) (0.2016,2) (0.4659,2) (0.4659,3) (0.7759,3) (0.7759,4) (1.3986,4) (1.3986,5) (1.8820,5) (1.8820,6) (1.9917,6) (1.9917,7) (2.2118,7) (2.2118,8) (2.2403,8) (2.2403,9) (2.3776,9) (2.3776,10) (10.8333,10) (10.8333,11) (18.1424,11) (18.1424,12) (21.9801,12) (21.9801,13) (180.0000,13)
+};
+\addlegendentry{\texttt{mcsta} def (13)}
+\addplot[rcorange,thick] coordinates {
+  (0.1440,0) (0.1440,1) (0.2045,1) (0.2045,2) (0.5010,2) (0.5010,3) (1.1650,3) (1.1650,4) (1.6960,4) (1.6960,5) (2.3934,5) (2.3934,6) (2.4266,6) (2.4266,7) (2.5319,7) (2.5319,8) (12.7362,8) (12.7362,9) (17.7935,9) (17.7935,10) (21.4864,10) (21.4864,11) (180.0000,11)
+};
+\addlegendentry{\texttt{mcsta} snd (11)}
+\end{axis}
+
+\begin{axis}[
+  name=panelB,
+  at={(panelA.south east)},
+  xshift=1.35cm,
+  width=0.44\linewidth,
+  height=5.0cm,
+  xmode=log,
+  ymode=log,
+  xmin=0.07, xmax=260,
+  ymin=0.07, ymax=260,
+  xtick={0.1,1,10,180},
+  xticklabels={0.1,1,10,TO},
+  ytick={0.1,1,10,180},
+  yticklabels={0.1,1,10,TO},
+  xmajorgrids=true,
+  ymajorgrids=true,
+  grid style={rcedge!25},
+  axis x line*=bottom,
+  axis y line*=left,
+  axis line style={rcedge},
+  tick label style={font=\scriptsize,color=rctext},
+  xlabel={Ours runtime (s)},
+  ylabel={Storm 2.0 sound runtime (s)},
+  xlabel style={font=\footnotesize,color=rctext},
+  ylabel style={font=\footnotesize,color=rctext},
+  title={(b) Paired runtime (\texttt{storm2\_sound})},
+  title style={font=\small\bfseries,color=rctext,at={(0,1.02)},anchor=south west},
+  legend pos=south east,
+  legend style={draw=none,fill=white,fill opacity=0.85,text opacity=1,font=\scriptsize,text=rctext,cells={anchor=west},row sep=-1pt},
+  legend image post style={scale=0.8},
+  clip=true,
+]
+\draw[rcedge,dashed] (axis cs:0.07,0.07) -- (axis cs:190,190);
+\draw[rcedge!70,dotted] (axis cs:0.07,0.21) -- (axis cs:62,186);
+\node[font=\tiny,color=rctext,anchor=south east] at (axis cs:11,36) {$3\times$};
+\node[font=\tiny,color=rcedge,anchor=north west] at (axis cs:32,30) {$y=x$};
+\addplot[rcteald,only marks,mark=*,mark options={fill=rcteald,scale=0.68}] coordinates {
+  (5.2872,17.1000)
+  (21.6696,33.9441)
+  (7.2675,3.5641)
+  (4.0350,4.3241)
+  (20.4359,3.8569)
+  (2.6845,2.5660)
+  (2.2958,2.9064)
+  (13.2060,24.7563)
+  (15.2057,5.5941)
+  (4.6966,7.2804)
+  (17.5963,80.4595)
+  (3.0128,6.9198)
+  (12.6685,38.7144)
+  (0.8499,0.7561)
+  (1.8329,6.2071)
+  (0.5416,0.3562)
+  (6.4182,17.5932)
+  (0.1013,0.2835)
+  (0.4179,0.0962)
+  (0.5002,0.1150)
+  (0.4672,0.1158)
+};
+\addlegendentry{Both OK (21)}
+\addplot[rcorange,only marks,mark=triangle*,mark options={fill=rcorange,scale=0.78}] coordinates {
+  (29.1891,180.0000)
+  (1.0281,180.0000)
+  (22.7948,180.0000)
+  (59.2140,180.0000)
+  (146.4752,180.0000)
+  (1.3906,180.0000)
+  (1.3185,180.0000)
+  (1.1939,180.0000)
+  (6.8546,180.0000)
+  (0.1169,180.0000)
+  (7.8098,180.0000)
+  (44.6138,180.0000)
+};
+\addlegendentry{Storm TO (12)}
+\end{axis}
+\end{tikzpicture}
+\caption{Head-to-head cold-process shootout across $33$ QComp/QVBS benchmarks ($180\text{ s}$ cutoff, identical hardware). Left: survival curves plotting cumulative \texttt{OK} completions vs.\ total execution time; our solver reaches $33/33$ \texttt{OK} (\texttt{exploding-blocksworld.10} finishes pure from-scratch in $44.61\text{ s}$ with exact $P_{\max}=1458/3125$). Right: paired log--log runtimes against Storm~2.0.0 sound (\texttt{force\_soundness=True}), separating startup-limited models below $1\text{ s}$ from large/stiff and planning models where $12$ timeouts land on the upper boundary.}\label{fig:shootout}
+\end{figure}

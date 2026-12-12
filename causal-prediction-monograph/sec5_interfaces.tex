@@ -1,0 +1,191 @@
+\section{Changing the Information Interface: Randomization, Continuous Inputs, Diffusion, and Cascades}\label{sec:interfaces}
+
+Changing what an observer can use at transitions or readouts---private randomness, bounded real amplitudes $u_t\in[0,1]$, algebraic diffusive couplings, or separating composite wires---fundamentally changes required memory without changing the physical laws inside each component. Placing present-answer packing before geometry and applications exposes a clean hierarchy of exponential and doubly-exponential separations.
+
+\subsection{Oblivious randomization, zero error and public stopping}\label{sec:rand-sketches}
+
+Model a generalized randomized checkpoint machine $A=(\mathrm{init},\mathrm{step},\mathrm{read})$ with persistent state space~$S$ ($|S|=K$), finite readout coin space~$R$, initial law $\mathrm{init}\in\Delta(S)$, phase-indexed Markov kernel $\mathrm{step}\colon\mathcal{C}\times S\times\mathcal{U}\to\Delta(S)$, and readout map $\mathrm{read}\colon\mathcal{C}\times S\times R\to\mathbb{R}$ (drawing an independent coin from a fixed law on~$R$ at readout). Given any fixed oblivious stream $w\in\mathcal{U}^*$ and clock $c\colon\mathbb{N}\to\mathcal{C}$, Markov propagation defines state distribution $\mu_A(w)\in\Delta(S)$; $A$ is \emph{$\eta$-safe} for predicate $\mathcal{P}$ ($\eta\in[0,1]$) if $\Pr_{(s,r)}[\mathcal{P}(w,\mathrm{read}(c(|w|),s,r))\text{ fails}]\le\eta$ pointwise for every~$w$.
+
+\begin{theorem}[Randomized sketches: Morris RC and \texorpdfstring{$\max$-of-$\mathrm{Geom}(1/2)$}{max-of-Geom(1/2)} power law]\label{thm:rand-upper}
+Let $\eta\in(0,1]$ be a target per-stream failure probability on oblivious binary streams $\{0,1\}^*$ (\texttt{Randomized\allowbreak Checkpoint.lean}):
+\begin{enumerate}
+\item (Autonomous RC Morris predictor.) For every $[\ell,h]\subset(0,1)$ with $\ell<h$, there exists $c(\ell,h)\in\mathbb{N}$ such that for every $\delta>0$, an autonomous randomized checkpoint uses at most $K\le c\lceil 1/\eta\rceil L(\delta)$ states ($O_{\ell,h}(\log(1/\eta)+\log\log M(\delta))$ bits) to meet uniform error $D/2+\delta$ with failure probability at most~$\eta$.
+\item (Sub-logarithmic clocked power-law sketch.) For every power-law band $[a,b]$ ($2\le a<b$) and horizon $H\ge 1$ with $(H+1)^{-b}\le\delta$, a clocked randomized checkpoint (using deterministic readouts) meets uniform error $D/2+\delta$ with failure probability at most~$\eta$ using at most
+\begin{equation*}
+K \le 2^{C\,\bigl(\lfloor\log_2\lceil 1/\eta\rceil\rfloor + (\lfloor\log_2(\lfloor\log_2 H\rfloor+4)\rfloor+1)^2\bigr)}
+\end{equation*}
+states ($O_{a,b}(\log(1/\eta)+(\log\log H)^2)$ persistent bits).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For~(1), replace exact older-age counters past a constant prefix buffer with a capped Morris approximate counter~\cite{morris1978} advancing $j\mapsto j+1$ with probability $(1+\alpha)^{-j}$ up to $R=\lceil 1/\alpha\rceil(\lfloor\log_2 H\rfloor+2)$ at $\alpha=\min(1/2,2\eta\varepsilon^2)$, $\varepsilon=1/(4U)$; coupling to an uncapped Morris counter via Chebyshev's inequality encloses ages inside $[\hat{m}/(1+\varepsilon),\hat{m}/(1-\varepsilon)]$, collapsing autonomous $\Theta(M(\delta))$ states exponentially. For~(2), keep exact prefix counts up to cutoff $N_{\mathrm{exact}}$ and store transported maxima of capped $\mathrm{Geom}(1/2)$ draws~\cite{flajoletmartin1985} in $\{1,\dots,\lfloor\log_2 H\rfloor+4\}$ across exponentially coarsening buckets up to $P=2^{\lfloor\log_2 H\rfloor+1}$.
+\end{proof}
+
+The two sketches in Theorem~\ref{thm:rand-upper} use randomized transitions and deterministic readouts. Their guarantees apply at each fixed input word. A stopping rule that observes a sequence of estimates can instead select a time at which an error occurs~\cite{nelsonyu,woodruffzhou2021,beneliezer2022}.
+
+\begin{theorem}[Randomized packing, zero-error determinization and Morris stopping]\label{thm:rand-lower}
+Let $\eta\in[0,1]$. The RC and power-law bounds below use tolerance $D/2+\delta$ as $\delta\downarrow0$ (\texttt{RandomizedLower.lean}).
+\begin{enumerate}
+\item (Present-answer randomized packing.) If $m$ inputs $w_0,\dots,w_{m-1}$ share a decoder clock value and have pairwise disjoint valid-answer sets, every $\eta$-safe generalized randomized machine (\texttt{GenRandMachine}, allowing private readout coins) or randomized offline compressor obeys $K\ge(1-\eta)m$.
+\item (Tightness.) Every $\eta$-safe randomized clocked (or autonomous) RC predictor uses $K\ge\Omega_{\ell,h}((1-\eta)L(\delta))$ states, and every $\eta$-safe randomized offline power-law compressor on $[a,b]$ ($2\le a<b$) uses $K\ge\Omega_{a,b}((1-\eta)\ln\ln(1/\delta))$ labels. (Tightness of $\eta>0$ randomized narrow-spread clocked bounds remains open.)
+\item (Las Vegas collapse.) Every $\eta=0$ zero-error discrete randomized checkpoint (\texttt{RandMachine}) determinizes onto the same $\mathrm{Fin}\,K$ state set while staying valid everywhere, restoring deterministic autonomous RC ($\Omega_{\ell,h}(M(\delta))$) and narrow-spread power-law ($\Omega_{a,b}((\delta^{-1/b})^{1-(b-a)})$) barriers.
+\item (First exit of the uncapped Morris counter.) Start at $k_0=0$. On each unit increment, increase $k$ by one with probability $(1+\alpha)^{-k}$ and otherwise leave it fixed. An observer sees the tick $t$ and the estimate $V_\alpha(k_t)=((1+\alpha)^{k_t}-1)/\alpha$ and controls only when to stop. For $0<\alpha\le 1/2$, $0<\varepsilon<1$ and every $\gamma>0$, some finite $T$ satisfies
+\[
+ \Pr(\tau>T)\le\gamma,\qquad
+ \tau=\inf\{t\ge1:|V_\alpha(k_t)-t|>\varepsilon t\}.
+\]
+Thus stopping at $\min(\tau,T)$ yields a relative-error violation with probability at least $1-\gamma$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For~(1), let $p_{is}$ be the conditional probability that the readout in state $s$ answers $w_i$ correctly. Clock alignment and disjointness give $\sum_i p_{is}\le1$. If $\mu_i$ is the state law on $w_i$, then
+$(1-\eta)m\le\sum_{i,s}\mu_i(s)p_{is}\le\sum_s1=K$.
+The fixed-length packings of Theorems~\ref{thm:rc-triple} and~\ref{thm:pl-offline} give~(2). For~(3), fix a positive-mass initial state and a positive-probability successor for each phase, state and input. Every finite path so obtained has positive probability, hence its deterministic readout is valid under zero error.
+
+For~(4), condition on survival to a sufficiently large tick $t$ and on the current state. The jump probability $p=1/(1+\alpha V_\alpha(k_t))$ is at most $1/(\alpha(1-\varepsilon)t)\le 1/2$. Take $n=\lceil 2\varepsilon t/(1-\varepsilon)\rceil+1$. With no jump for $n$ ticks the estimate stays at most $(1+\varepsilon)t<(1-\varepsilon)(t+n)$. This event has probability $(1-p)^n\ge\exp(-2pn)$, bounded below by a positive constant depending only on $\alpha,\varepsilon$ since $n=O_\varepsilon(t)$. Iterating these epochs gives geometric decay of survival probability.
+\end{proof}
+
+The previous stopping rule observes an internal estimate if the counter is part of a larger predictor. A different argument works directly with public predictions when a common input block can suppress the influence of the past.
+
+\begin{theorem}[Public stopping for uniformly resettable responses]\label{thm:public-stopping}
+Let $\mathcal U$ be finite and $F(w,\theta)\in[0,1]$. Suppose that for every $\xi>0$ there is a nonempty word $z$ such that
+\begin{equation}
+ \sup_{v,x,\theta}|F(vzx,\theta)-F(x,\theta)|\le\xi .
+ \label{eq:uniform-reset}
+\end{equation}
+Fix an autonomous, $P$-periodic or exact-time clock, a tolerance $e\ge0$ and $0\le\eta<1$. Consider a single $K$-state machine of the finite Markov model above, with fresh independent readout coins and a public prediction at each tick. On every fixed finite input, require failure probability at most $\eta$ at every bounded stopping time based on the known input and public predictions. Failure means that the selected prediction lies outside $J_e$ for the observed prefix. Such a machine exists if and only if a deterministic $K$-state machine with the same clock meets tolerance $e$ on all words.
+\end{theorem}
+\begin{proof}
+A deterministic solution suffices. Conversely, suppose there is none. There exist $n<\infty$ and $\xi>0$ such that every deterministic machine of this size fails at tolerance $e+2\xi$ on some word of length at most $n$. Indeed, clip readouts to $[0,1]$ and take the product of the finite discrete initial-state and transition choices and the compact readout intervals, one per clock value and state. Each finite-word constraint is closed, being an intersection over $\theta$ of closed inequalities on finitely many coordinates. If for every $j\ge1$ some machine worked through length $j$ at tolerance $e+1/j$, these nested nonempty compact sets would have a common point, a contradiction. Clipping cannot increase error, so the obstruction holds for unrestricted real readouts too.
+
+Let $S(v)$ be the probability that every public prediction through $v$ is valid. Append a reset $z$ from~\eqref{eq:uniform-reset}. For a periodic clock, insert a fixed padding word \emph{before} $z$ so that the trial begins at phase zero. Among paths surviving through $v$, some state $s$ at the end of the reset carries mass at least $S(v)/K$, counting even paths that fail during the reset. Use $s$ as the deterministic initial state. At each state and input select a most probable successor, and for readout select a most probable coin. For an exact-time clock shift the transition and readout tables by the elapsed time. Each step has the prescribed Markov law conditional on the past, and reading the prediction leaves the state unchanged. These choices define a deterministic machine in the original clock class.
+
+Choose its obstructing word $x$, of length at most $n$. Following the selected path and drawing the selected final coin has conditional probability at least $K^{-n}/|R|$. The endpoint error on some parameter exceeds $e+2\xi$ from startup and hence exceeds $e$ after the reset. This also covers $x$ empty, since the reset ends at a fresh tick. With $u$ denoting the padding, reset and test word together,
+\[
+ S(vu)\le(1-p)S(v),\qquad p=K^{-(n+1)}/|R|>0 .
+\]
+The choice of $u$ uses only the probability law given the fixed prefix $v$. Iterating therefore produces a fixed finite input with survival below $1-\eta$. Stop at the first publicly invalid prediction, or at the final tick if all were valid. This contradicts the assumed guarantee.
+\end{proof}
+
+For binary RC, $z=0^m$ gives a reset error at most $h^m$. For power-law filters it is at most $(m+1)^{-a}$ by summing the omitted tail. Thus all deterministic state bounds for these families carry over under public stopping, even with fixed inputs. The test uses membership in the robust answer set $J_e$ and allows arbitrarily long finite horizons. Observing a single terminal answer, or testing error against one hidden parameter, gives a different requirement.
+
+\paragraph{A single equality test.}
+Public stopping alone does not force deterministic memory bounds. Let the binary response be zero except at length $64$, when it is one if and only if the first and second $32$-bit blocks agree. At $e=0$ a deterministic machine needs at least $2^{32}$ states at time $32$, since appending the first block distinguishes it from every other prefix. No nonempty reset satisfies~\eqref{eq:uniform-reset} for $\xi<1$, as appending a pair of equal blocks after the reset misses the test time.
+
+An autonomous randomized machine draws $a$ uniformly in $\mathbb F_{257}$ at startup. It stores $a$, an accumulator in the same field and the length capped at $65$. Using the length to select each exponent, it adds the first block's terms and subtracts the second's, so at tick $64$ the accumulator is
+\[
+ \sum_{i=0}^{31}(u_{i+1}-u_{i+33})a^i .
+\]
+It reports one precisely at that tick with zero accumulator. Unequal blocks give a nonzero polynomial of degree at most $31$, hence at most $31$ bad seeds. On each fixed stream the probability of \emph{any} error is at most $31/257<1/8$, even with public stopping. The machine uses at most $66\cdot257^2<2^{32}$ states, including its clock.
+
+\subsection{Continuous \texorpdfstring{$[0,1]$}{[0,1]} inputs and extremal-history geometry}\label{sec:continuous-inputs}
+
+For each fixed horizon and pair of parameters, a linear response difference attains its maximum over the input cube at a binary vertex. Thus allowing amplitudes in $[0,1]$ preserves the scalar diameter. Intermediate amplitudes can nevertheless generate more disjoint valid-answer intervals. Consider two nonnegative filters of diameter $D$ with an affine ray $\gamma\colon[0,1]\to[0,1]^L$ along which the responses are $c_i-s_i t$ for $i=0,1$, where $c_1-c_0=D$ and $0<s_0\le s_1$.
+
+\begin{theorem}[Extremal-history geometry and continuous-input barriers]\label{thm:ext-geom}
+At tolerance $e=D/2+\delta$, let $F$ admit a fixed-length extremal ray with slopes $0<s_0\le s_1$, $\delta>0$, and $\eta\in[0,1]$ (\texttt{ExtremalGeometry.lean}, \texttt{BoundedRealInput.lean}).
+\begin{enumerate}
+\item On a neutral face ($s_1=s_0$), every deterministic or $\eta$-safe randomized offline compressor requires $K\ge(1-\eta)s_0/(2\delta)$ states.
+\item On a strict vertex ($s_0<s_1$), every deterministic or $\eta$-safe randomized offline compressor obeys
+\begin{equation}
+K \ge (1-\eta)\frac{\ln\bigl(1+(s_1-s_0)/(2\delta)\bigr)}{\ln(s_1/s_0)}\,,
+\label{eq:strict-vertex-lower}
+\end{equation}
+and as $\rho=s_1/s_0\downarrow 1$,~\eqref{eq:strict-vertex-lower} converges continuously to $(1-\eta)s_0/(2\delta)$.
+\item (RC specialization over $[0,1]^*$.) Fix $0<\ell<h<1$ and a maximizing index $k\ge1$ of $h^k-\ell^k$. Any integers $m\ge k$, $Q\ge1$ with $\ell^m\le\delta$ and $1/Q\le\delta$ give a valid autonomous quantized window using $m\lceil\log_2(Q+1)\rceil$ bits in fixed-width fields. With
+\[
+ m=\max\{k,\lceil\ln(1/\delta)/\ln(1/\ell)\rceil\},\qquad
+ Q=\lceil1/\delta\rceil ,
+\]
+this construction uses $\Theta_{\ell,h}((\log(1/\delta))^2)$ bits as $\delta\downarrow0$. Conversely, every offline or clocked RC compressor over $[0,1]^*$ requires $K\ge (1-\eta)\ln(1+(h-\ell)/(2\delta))/\ln((1-\ell)/(1-h))=\Omega_{\ell,h}((1-\eta)\log(1/\delta))$ states along the strict ray $1^{k-1}(1-t)$, rising to $K\ge(1-\eta)(1-\ell)\ell^k/(2\delta)=\Omega_{\ell,h}((1-\eta)/\delta)$ states along a distinct tied-peak ray whenever $h^k-\ell^k=h^{k+1}-\ell^{k+1}$ (e.g., $[\ell,h]=[1/4,3/4]$, $k=1$).
+\item (Lag-1 single-crossing monotone families over $[0,1]^*$.) Every lag-$1$ monotone single-crossing family with $S_b(1)<S_a(1)<1$ forms a valid $[0,1]^*$ filter pair of diameter $D=S_a(1)-S_b(1)$ along the ray $[1-t]$ with endpoints slopes
+\begin{equation*}
+s_0 = w_a(0) = 1 - S_a(1) < s_1 = w_b(0) = 1 - S_b(1)\,,
+\end{equation*}
+giving for power laws $2\le a<b$ the $\eta$-safe offline lower bound
+\begin{equation*}
+K \ge (1-\eta)\frac{\ln\bigl(1+(2^{-a}-2^{-b})/(2\delta)\bigr)}{\ln\bigl((1-2^{-b})/(1-2^{-a})\bigr)}\,.
+\end{equation*}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Put $\rho=s_1/s_0$. For $t_i<t_j$, the first response at $t_j$ and the second at $t_i$ differ by $D+s_0(t_j-\rho t_i)$. The corresponding valid-answer sets are disjoint whenever $s_0(t_j-\rho t_i)>2\delta$. Let $A$ be the stated lower bound before multiplication by $1-\eta$, and put $n=\lceil A\rceil-1$. If $n=0$, one word suffices. Otherwise choose
+\[
+ t_i=i/n\quad(\rho=1),\qquad
+ t_i=(\rho^i-1)/(\rho^n-1)\quad(\rho>1),\qquad 0\le i\le n .
+\]
+The adjacent gaps $t_{i+1}-\rho t_i$ equal $1/n$ and $(\rho-1)/(\rho^n-1)$ respectively. Since $n<A$, each exceeds $2\delta/s_0$. Theorem~\ref{thm:rand-lower}(1) now gives $K\ge(1-\eta)(n+1)$. The limit follows from $\ln(1+x)\sim x$ at zero with $s_0,\delta$ fixed.
+
+For RC, varying the newest symbol of $1^k$ gives slopes $1-h,1-\ell$. At a tied peak the ray $(1-t)1^k$ has common slope $(1-h)h^k=(1-\ell)\ell^k$. The one-symbol ray $[1-t]$ gives~(4). For the window upper bound, the affine decoder has error at most $(D+\ell^m)/2$. Rounding each stored sample to the nearest multiple of $1/Q$ adds at most $1/(2Q)$ because the nonnegative common weights sum to at most one. The explicit choices bound the sum by $D/2+\delta$ and make each bit-count factor of order $\log(1/\delta)$.
+\end{proof}
+
+\input{figures/extremal_ray_figure}
+
+\subsection{Uncertain diffusivity and two-stage filter composition}\label{sec:comp-interfaces}
+
+Two examples (\texttt{CompositionalNetwork.lean}) illustrate how filter-family theory (Theorem~\ref{thm:general-filter}) and continuous-input geometry (Theorem~\ref{thm:ext-geom}) govern filter composition and boundary data (general convolution sandwiches appear in Appendix~\ref{app:spatial-spectral}, Theorem~\ref{thm:comp-conv}).
+
+First consider a PDE-inspired diffusive lattice tail with uncertain diffusivity $\theta\in[a,b]$ ($0<a<b$, $\alpha>0$, $1\le \alpha a$):
+\begin{equation}
+S_\theta(j) = (1+\theta j)^{-\alpha}\,.
+\label{eq:diffusive-tail}
+\end{equation}
+Mean-value derivative estimates $\alpha\theta(1+\theta(j+1))^{-(\alpha+1)}\le w_\theta(j)\le\alpha\theta(1+\theta j)^{-(\alpha+1)}$ combined with $1\le\alpha a$ prove strict $k=1$ single crossing and discharge every premise of Theorems~\ref{thm:general-filter}(2) and~\ref{thm:ext-geom}(4).
+
+\begin{corollary}[Diffusive lattice payment decay and polynomial barriers]\label{thm:comp-diffusive}
+Under~\eqref{eq:diffusive-tail} ($\alpha>0$, $0<a<b$, $1\le\alpha a$):
+\begin{enumerate}
+\item The payment-to-tail ratio satisfies
+\begin{equation}
+R(p) = \frac{w_a(p)}{S_b(p)} \le \frac{\alpha\max(1,a)(b/a)^\alpha}{p+1} \xrightarrow[p\to\infty]{} 0\,.
+\label{eq:diffusive-rp}
+\end{equation}
+\item Deterministic clocked checkpoints meet error $D/2+\delta$ only with $K_{\mathrm{st}}\ge c\,\delta^{-1/\alpha}$ states for small $\delta>0$ (picking block width $n=\lfloor(c_{\mathrm{lo}}/(12\delta))^{1/\alpha}\rfloor$ in Theorem~\ref{thm:general-filter}(2)), ruling out $\log\log(1/\delta)$ compression.
+\item Every $\eta$-safe randomized offline compressor on continuous streams $[0,1]^*$ obeys
+\begin{equation}
+K_{\mathrm{st}} \ge (1-\eta)\,\frac{\ln\bigl(1+((1+a)^{-\alpha}-(1+b)^{-\alpha})/(2\delta)\bigr)}{\ln\bigl((1-(1+b)^{-\alpha})/(1-(1+a)^{-\alpha})\bigr)}\,.
+\label{eq:diffusive-real}
+\end{equation}
+\end{enumerate}
+$60$-digit checks (\texttt{supplement/compositional\_verify.py}) confirm $\sup_{1\le p\le 500}(p+1)R(p)\in\{0.7066, 1.9940, 4.2257\}$ at $(\alpha,a,b)\in\{(0.5,2,4),(1,1,2),(1.5,1,2)\}$.
+\end{corollary}
+
+Second, consider feeding the real intermediate wire output of a known Stage-1 filter $\mathrm{RC}(a_0)$ into an uncertain Stage-2 filter $\mathrm{RC}(r)$ ($r\in[\ell,h]$) with $0<a_0<\ell<h$ and $2h+a_0\le 1$ (so $\ell+h\le 1$ and $k=1$ peaks $h^j-\ell^j$). Parameterizing $\theta=1-r\in[1-h,1-\ell]$ gives closed-form cascade impulse weights and tails
+\begin{equation}
+w_{\mathrm{cas}}(\theta,j) = (1-a_0)\theta\sum_{m=0}^j (1-\theta)^m a_0^{j-m}\,,\qquad
+S_{\mathrm{cas}}(\theta,j) = \frac{(1-a_0)(1-\theta)^{j+1}-\theta a_0^{j+1}}{(1-\theta)-a_0}\,,
+\label{eq:cascade-closed}
+\end{equation}
+whose $r$-derivative monotonicity makes $S_{\mathrm{cas}}$ an exact $k=1$ monotone single-crossing family.
+
+\begin{theorem}[Two-stage RC cascade diameter, wrapping excess, and interface separations]\label{thm:comp-cascade}
+In parts (1) and (2) fix $0<a_0<\ell<h$ with $2h+a_0\le1$. In parts (2) and (3) let $\eta\in[0,1]$ and take $\delta>0$ sufficiently small.
+\begin{enumerate}
+\item (Wrapping excess.) The joint full-history cascade diameter $D_{\mathrm{cas}}=(1-a_0)(h-\ell)$ is strictly smaller than the modular interval diameter $h-\ell$ incurred when Stage~2 wraps the entire wire range $[0,1]$ independently:
+\begin{equation}
+D_{\mathrm{cas}} + a_0(h-\ell) = h-\ell\,.
+\label{eq:wrapping-excess}
+\end{equation}
+\item (Joint vs.\ full-continuous-wire separation.) At error $D_{\mathrm{cas}}/2+\delta$, joint clocked prediction over the binary source satisfies $K_{\mathrm{joint}}\le C_{\mathrm{clk}}(\ln\ln(1/\delta)+O(1))$ via Theorem~\ref{thm:general-filter}(3), whereas any $\eta$-safe Stage-2 modular compressor required to accept every continuous wire history in $[0,1]^*$ within $(h-\ell)/2+\delta$ needs $\ge(1-\eta)\ln(1+(h-\ell)/(2\delta))/\ln((1-\ell)/(1-h))=\Omega((1-\eta)\log(1/\delta))$ states (e.g., $(1/8,1/4,3/8)$ gives $D_{\mathrm{cas}}=7/64$ and wrapping excess $1/64$).
+\item (Single-band binary-source vs.\ continuous-wire tied-peak comparison.) Independently, across any interval $0<\ell<h<1$ admitting a tied peak $h^k-\ell^k=h^{k+1}-\ell^{k+1}$ (such as $[1/4,3/4]$ at $k=1$), at error $(h^k-\ell^k)/2+\delta$ binary-input clocked prediction uses $O(\log\log(1/\delta))$ states (Theorem~\ref{thm:rc-triple}) while $\eta$-safe offline compression of arbitrary $[0,1]^*$ wire inputs requires $\ge(1-\eta)(1-\ell)\ell^k/(2\delta)=\Omega((1-\eta)/\delta)$ states ($3(1-\eta)/(32\delta)$ at $[1/4,3/4]$; Table~\ref{tab:cascade-sep}).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Slack $\delta$ & Clocked scale $L(\delta)$ & Modular wire lower ($[1/4,3/8]$) & Tied-peak wire lower ($[1/4,3/4]$) \\
+\midrule
+$10^{-3}$ & $3$ & $\ge 21.6$ & $\ge 89.06$ \\
+$10^{-6}$ & $4$ & $\ge 57.5$ & $\ge 89{,}062.5$ \\
+$10^{-9}$ & $5$ & $\ge 93.5$ & $\ge 89{,}062{,}500.0$ \\
+\bottomrule
+\end{tabular}
+\caption{Quantitative comparison from Theorem~\ref{thm:comp-cascade} ($\eta=0.05$, checked in \texttt{supplement/\allowbreak compositional\_\allowbreak verify.py}). End-to-end binary prediction bypasses continuous-wire logarithmic and linear lower barriers; notice Theorem~\ref{thm:comp-cascade}(2) assumes Stage~2 handles unrestricted continuous wires rather than only the binary-driven Stage-1 image.}\label{tab:cascade-sep}
+\end{table}
+
+These compositional laws are bounded cleanly by three structural exclusions: multi-parameter simultaneous uncertainty (e.g., unknown Stage-1 and Stage-2 retentions jointly) breaks scalar single crossing; signed or oscillatory off-diagonal couplings break monotone lower bounds even when $\ell_1$ contraction upper bounds survive; and nonlinear feedback across stages invalidates LTI convolution commutativity (Theorem~\ref{thm:comp-conv} in Appendix~\ref{app:spatial-spectral}).
+
+\paragraph{Design takeaway.}
+The Morris estimate may leave its relative-error band while a predictor using that estimate remains accurate. Theorem~\ref{thm:public-stopping} instead tests the public answer directly. Its repeated trials rely on the reset property and a single machine valid across horizons.

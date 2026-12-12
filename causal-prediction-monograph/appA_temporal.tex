@@ -1,0 +1,48 @@
+\section{Known Dynamics and Temporal Constructions}\label{app:temporal}
+
+This appendix records the dyadic age quantizer underlying periodic and clocked upper bounds, the remaining known-parameter ($D=0$) dimension theorems, the six-slot arbitrary-period RC mesh construction (Theorem~\ref{thm:rc-periodic}), and complete proofs for all three power-law online regimes (Theorem~\ref{thm:pl-all-regimes}).
+
+\subsection{Dyadic age quantizer and known-dynamics laws (\texorpdfstring{$D=0$}{D=0})}\label{app:dyadic-known}
+
+\begin{proposition}[Dyadic age quantizer]\label{prop:dyadic-age}
+Let $d\colon\mathbb{N}\to\mathbb{N}$ be monotone nondecreasing with $d(x)\ge 1$. For any $H\ge 1$ and $G\ge 0$ satisfying $H\le g_G$ ($g_0=0$, $g_{i+1}=g_i+d(g_i)+1$), there exist a power-of-two period $P\in[H,2H]$ and a dyadic periodic table $\{(p_i,w_i)\}_{i=0}^{n-1}$ of $n=4G$ rows requiring at most $8G+1$ states such that each active row label $(i,b)\in\{0,\dots,n-1\}\times\{0,1\}$ bounds birth age $t-s\in[p_i,p_i+d(p_i)]$, and expiration $\bot$ implies $t-s\ge H$ (\texttt{AgeLadder.dyadic\_cover}).
+\end{proposition}
+\begin{proof}
+Take $\kappa=\lfloor\log_2 H\rfloor+1$, $P=2^\kappa$, and step widths $w_i=2^{e(p_i)}$ where $e(x)=\min(\kappa,\lfloor\log_2((d(x)+1)/2)\rfloor)$, giving $2w_i-1\le d(p_i)$ and $4$ rows advancing by at least $d(p_i)+1$. Under modulo-$P$ sealing when $t\equiv p_i\pmod{w_i}$, an inductive rounded event anchor preserves $p_i\le t-s\le p_i+2w_i-1\le p_i+d(p_i)$.
+\end{proof}
+
+\begin{theorem}[Separated similarities]\label{thm:known-similarity}
+Let symbols $i\in\{1,\dots,m\}$ ($m\ge 2$) act by similarities $F_i$ of contraction ratios $0<a_i<1$ on a bounded forward-invariant metric set $S$ of diameter $D_S>0$ with pairwise separation $d(F_i(S),F_j(S))\ge g>0$ ($i\ne j$). Let $s>0$ satisfy Hutchinson's dimension equation $\sum_{i=1}^m a_i^s=1$~\cite{hutchinson}. The optimal persistent memory obeys $B^*(\varepsilon)=s\log_2(1/\varepsilon)+O(1)$ as $\varepsilon\downarrow 0$.
+\end{theorem}
+\begin{proof}
+Truncating recent words at first cumulative contraction $a_w\le\varepsilon/D_S$ forms an $m$-ary prefix tree with at most $O(\varepsilon^{-s})$ nodes weighted by $a_w^s$. Conversely, prefixing leaves with $a_p>2\varepsilon/g$ and padding to common depth creates $\ge(g/(2\varepsilon))^s$ equal-length histories separated by $a_p g>2\varepsilon$ via Theorem~\ref{thm:history-equiv}(1).
+\end{proof}
+
+As a noninteger example, $F_0(x)=x/2$ and $F_1(x)=(x+3)/4$ on $[0,1]$ have pairwise separation $1/4$ and Hutchinson dimension $s=\log_2\bigl((1+\sqrt{5})/2\bigr)\approx 0.69424$, needing $13$ and allowing $15$ bits at $\varepsilon=2^{-20}$.
+
+\begin{theorem}[Stable reachable and observable linear dynamics]\label{thm:known-lti}
+Consider $x_{t+1}=Ax_t+Bu_{t+1}$, $y_t=Cx_t$ ($x_0=0$) with bounded admissible inputs containing a neighborhood of zero. Let $V=\sum_{j=0}^{n-1}\operatorname{im}(A^j B)$ and $K=V\cap\bigcap_{j=0}^{n-1}\ker(CA^j)$ form the Kalman controllable-observable quotient $(\bar A,\bar B,\bar C)$ on $V/K$ of dimension $r=\dim(V/K)$~\cite{kalman}. If $\bar A$ is Schur stable and $r>0$, then $B^*(\varepsilon)=r\log_2(1/\varepsilon)+O(1)$ as $\varepsilon\downarrow 0$; for $r=0$, zero output is exact in one label.
+\end{theorem}
+\begin{proof}
+Setting $G=\sum_{j\ge 0}\|\bar A^j\|_\infty<\infty$ and grid step $2b=2\varepsilon/(G\|\bar C\|_\infty)$ bounds cumulative quantization error by $Gb$ inside a compact invariant box of $O(\varepsilon^{-r})$ states. Conversely, full-rank reachability $R_*$ over $[-b_0,b_0]^r$ followed by zero-input observability stack $O_*$ spans an output parallelepiped of volume $(2b_0)^r|\det(O_*R_*)|$, requiring at least $|\det(O_*R_*)|(b_0/\varepsilon)^r$ equal-length checkpoints.
+\end{proof}
+
+Taking an independent product of one rank-$r$ stable LTI system with $b$ separated similarity systems of dimensions $s_1,\dots,s_b$ yields additive bit count $(r+\sum_{i=1}^b s_i)\log_2(1/\varepsilon)+O(1)$. On the concrete two-lump thermal plant $A=\bigl(\begin{smallmatrix}1/2&1/4\\1/4&1/2\end{smallmatrix}\bigr)$, $B=(1/4,0)^{\mathsf T}$, $C=(1,0)$, $|u|\le 1$, we have $\det(O_*R_*)=-1/256$ and $\|A\|_\infty=3/4$, yielding $2p-8\le B^*(2^{-p})\le 2\lceil\log_2(4\cdot 2^p+1)\rceil$.
+
+\subsection{Six-slot arbitrary-period RC construction and power-law regime proofs}\label{app:rc-pl-constructions}
+
+\paragraph{Completion of Theorem~\ref{thm:rc-periodic} (arbitrary period $P\ge 1$ and interior cutoffs).}
+Because $h>1/2$ introduces interior parameter maxima, fix two interior cutoffs $r=(2\ell+h)/3$ and $s=(\ell+2h)/3$ ($\ell<r<s<h$), pick $U\ge 1$ with $(r/s)^U\le s$, and choose buffer constant $B_0(\ell,h)\ge 0$ such that:
+\begin{enumerate}
+\item[(i)] whenever $a\le b$ in $[\ell,h]$ avoids straddling $(r,s)$, compactness away from endpoints gives $\max_{j\ge 0}(b^j-a^j)\le D-h^{B_0+1}$; and
+\item[(ii)] $r^{B_0+1+p}\le (1-h)s^{B_0+1+p+\lfloor p/U\rfloor+2}$ for all $p\ge 0$.
+\end{enumerate}
+For any positive integer period~$P\ge 1$ (including primes), construct the six-slot nested mesh (\texttt{RCFull.PeriodicMesh.coverage}): start $p_0=0$, set width $w_i$ to the largest power of two at most $\min(P,\lfloor(\lfloor p_i/U\rfloor+2)/2\rfloor)$, and advance $p_{i+1}=p_i+w_i$ until $p_n\ge H=\Theta_{\ell,h}(M(\delta))$ with $r^H\le\delta$. Any active age interval $(t-p_i-w_i,\,t-p_i+w_i)$ of length $2w_i\le 2P$ intersects at most three period-$P$ blocks at mesh points $w_i\mid(a\bmod P)$, so six candidate ranks $\{0,1,2\}\times\{0,1\}$ per row track the age $d$ of the oldest contiguous run matching the boundary bit $b_0$ within $[p_i, p_i+\lfloor p_i/U\rfloor+1]$ (or expired past~$H$). Counting doubling and fixed-step rows bounds $n\le 4U(\lfloor\log_2 H\rfloor+2+2(\lfloor H/P\rfloor+1))$, keeping total state count at $2^{B_0+2}(6n+1)=O_{\ell,h}(\lfloor M(\delta)/P\rfloor+L(\delta))$ states. Storing the $(B_0+1)$-bit buffer, $b_0$, and six-slot age encloses compatible tails beyond lag $B_0+1$ in $[(1-z)z^{p_i+\lfloor p_i/U\rfloor+2},\,z^{p_i+1}]$ (or $[0,z^{H+1}]$ when expired). Non-straddling parameter pairs cancel $h^{B_0+1}$ via~(i) and straddling pairs $a\le r<s\le z$ obey $a^{B_0+1}x\le z^{B_0+1}y+\delta$ via~(ii); outputting $\sup_{z\in[\ell,h]}v_{\max}(z)-(D/2+\delta)$ achieves uniform error $D/2+\delta$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:pl-all-regimes}]
+For~(1) (wide spread, $b>a+1$), picking $1<r<b/(a+1)$ guarantees $S_b(p/2+1)\le g_{1+d}(a)$ for every $d<8(p+2)^r-2$ past an early exact buffer absorbed by $(a/b)2^{b-a}>1$. Feeding this polynomial slack profile into Proposition~\ref{prop:dyadic-age} produces a single-event dyadic age tracker giving $P$-periodic, $O_{a,b}(\log\log(H+2))$ clocked, and (via Proposition~\ref{prop:periodic-internalize}(2)) $(N+1)$-copy shared-clock autonomous checkpoints (\texttt{wide\_spread\_periodic}, \texttt{wide\_spread\_clocked}, \texttt{wide\_spread\_shared}).
+
+For~(2) (unit spread, $b=a+1$), Proposition~\ref{prop:dyadic-age} with linear growth $r=a^{1/(a+1)}>1$ achieves $O_a(\log H)$ clocked states (\texttt{unit\_spread\_clocked}). Conversely, iterating~\eqref{eq:pl-forced} across geometrically spaced block scales $n_i=(B(K+1))^i$ yields $K^*_{\mathrm{clk}}(\delta)\ge c_a\ln(1/\delta)/(1+\ln\ln(1/\delta))$ (\texttt{unit\_spread\_state\_rate}). Separating $0$- versus $1$-padded prefixes past $J\ge 1$ matching ages forces $\frac{1}{4}(R_{a,J}^K+2)^{-(a+1)}\le\delta$ with $R_{a,J}=3(\lceil 4Ja\rceil+1)$ (\texttt{unit\_spread\_multi\_match\_barrier}; forcing at least $7{,}011$, $5{,}029$, and $3{,}878$ labels for $J=1,4,16$ at $[2,3]$, $\delta=2^{-100000}$), whereas for all $j\ge J_0(a)$, $S_{a+1}(j)\le g_j(a)$ holds termwise.
+
+For~(3) (narrow spread, $0<b-a<1$), pick $1<r<(b+1)/(a+1)$ and maintain an exact prefix buffer plus periodic histogram buckets $[p_i,p_i+2w_i)$ of power-of-two widths $w_{N+k}=2^{\min(\kappa,\lceil r^k\rceil)}$ up to period $P\in(H,2H]$, tracking four counters per row for filling and sealed blocks modulo~$P$ (\texttt{histogram\_upper}). Enclosing row weights $F_i\in[g_{j+1}(b),g_{j+1}(a)]$ keeps $E_b(w)-S_b(H+1)\le\text{dot product}\le E_a(w)$ in $2^{O_{a,b}(\log H)}$ states. Because the final live row only self-advances and expires to~$\bot$, capping each of its four counters at $C\le BH^{a+1-b/r}$ replaces direct per-item subtraction by tail payment $S_b(p+1)$ once capacity~$C$ saturates (\texttt{last\_row\_payment\_cap}, \texttt{last\_cap\_exponent}), shrinking $(2w_{\mathrm{last}}+1)^4=\Theta(H^4)$ to $(C+1)^4$ and saving $4(b/r-a)\log_2 H-O(1)$ packed private bits; verified checks at $[2,5/2]$, $H=256$ over $10{,}800$ ticks cut $612$ packed private bits to $604$ safely (whereas aggressive small uniform caps shrink to $368$ bits only by breaking multiplicative enclosure when summed entries exceed $R\cdot\mathrm{cap}$).
+\end{proof}

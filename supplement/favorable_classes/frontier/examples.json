@@ -1,0 +1,137 @@
+{
+  "policy_cases": [
+    {
+      "gains": [
+        "3",
+        "-2",
+        "1"
+      ],
+      "radii": [
+        "1",
+        "1",
+        "1"
+      ],
+      "sensors": [
+        {
+          "site": 0,
+          "price": 1,
+          "noise": "1/2"
+        },
+        {
+          "site": 0,
+          "price": 3,
+          "noise": "0"
+        },
+        {
+          "site": 1,
+          "price": 1,
+          "noise": "1/4"
+        },
+        {
+          "site": 2,
+          "price": 1,
+          "noise": "0"
+        }
+      ],
+      "budget": 3,
+      "labels": 3,
+      "discrepancy": "1/8",
+      "best_recovered": "4",
+      "selected_sensor_indices": [
+        0,
+        2,
+        3
+      ],
+      "minimax_error": "83/24",
+      "distinct_transcripts": 161,
+      "hard_inputs": 4
+    },
+    {
+      "gains": [
+        "2",
+        "-1",
+        "1"
+      ],
+      "radii": [
+        "1",
+        "2",
+        "1"
+      ],
+      "sensors": [
+        {
+          "site": 0,
+          "price": 1,
+          "noise": "3/4"
+        },
+        {
+          "site": 1,
+          "price": 1,
+          "noise": "1/4"
+        },
+        {
+          "site": 2,
+          "price": 1,
+          "noise": "1/2"
+        }
+      ],
+      "budget": 2,
+      "labels": 4,
+      "discrepancy": "0",
+      "best_recovered": "9/4",
+      "selected_sensor_indices": [
+        0,
+        1
+      ],
+      "minimax_error": "53/16",
+      "distinct_transcripts": 61,
+      "hard_inputs": 5
+    }
+  ],
+  "thermal": [
+    {
+      "bits": 6,
+      "minimum_reads": null,
+      "floor": "39/1280"
+    },
+    {
+      "bits": 7,
+      "minimum_reads": null,
+      "floor": "291/12800"
+    },
+    {
+      "bits": 8,
+      "minimum_reads": 24,
+      "floor": "483/25600",
+      "achieved": 0.019856664562571638,
+      "previous": 0.020186490250095515
+    },
+    {
+      "bits": 9,
+      "minimum_reads": 21,
+      "floor": "867/51200",
+      "achieved": 0.019283619737969705,
+      "previous": 0.020066961733959606
+    },
+    {
+      "bits": 10,
+      "minimum_reads": 20,
+      "floor": "327/20480",
+      "achieved": 0.01910323077675213,
+      "previous": 0.02014870874400284
+    },
+    {
+      "bits": 12,
+      "minimum_reads": 19,
+      "floor": "6243/409600",
+      "achieved": 0.019426677005545363,
+      "previous": 0.020821669601143816
+    },
+    {
+      "bits": 16,
+      "minimum_reads": 19,
+      "floor": "98403/6553600",
+      "achieved": 0.019201042087277402,
+      "previous": 0.02059635404931258
+    }
+  ]
+}

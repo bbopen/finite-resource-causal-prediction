@@ -1,0 +1,10 @@
+{
+  "low": 762839040,
+  "ex": 385494336,
+  "hdr": 23838720,
+  "dense": 1525678080,
+  "packed_total": 1172172096,
+  "packed_vs_dense_payload_reduction_pct": 23.170417706990975,
+  "int8_head_screen_bytes": 510545920,
+  "recipe_mxfp8_projection_layout_bytes_calculated": 786677760
+}

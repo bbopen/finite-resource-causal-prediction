@@ -1,0 +1,94 @@
+\begin{figure}[tbp]
+\centering
+\definecolor{rcnavy}{HTML}{233E55}%
+\definecolor{rcteald}{HTML}{087F80}%
+\definecolor{rcteall}{HTML}{74B7B4}%
+\definecolor{rcorange}{HTML}{AD5919}%
+\definecolor{rctext}{HTML}{263C4B}%
+\definecolor{rcedge}{HTML}{88969E}%
+\begin{tikzpicture}
+\begin{axis}[
+  name=panelA,
+  width=0.51\linewidth,
+  height=4.7cm,
+  xmode=log,
+  ymode=log,
+  log basis x={2},
+  log basis y={2},
+  xmin=7.5, xmax=1450,
+  ymin=2.2, ymax=820,
+  xtick={10,40,256,1024},
+  xticklabels={10,40,256,{1,024}},
+  ytick={4,16,64,256},
+  yticklabels={4,16,64,256},
+  ymajorgrids=true,
+  grid style={rcedge!25},
+  axis x line*=bottom,
+  axis y line*=left,
+  axis line style={rcedge},
+  tick label style={font=\scriptsize,color=rctext},
+  xlabel={Slack exponent $p$ in $\delta=2^{-p}$},
+  ylabel={Persistent bits},
+  xlabel style={font=\footnotesize,color=rctext},
+  ylabel style={font=\footnotesize,color=rctext},
+  title={(a) Checkpoint costs},
+  title style={font=\small\bfseries,color=rctext,at={(0,1.02)},anchor=south west},
+  legend pos=north west,
+  legend style={draw=none,fill=none,font=\scriptsize,text=rctext,cells={anchor=west},row sep=-1pt},
+  legend image post style={scale=0.8},
+  clip=true,
+]
+% Vertical spans between lower and upper bit counts
+\draw[rcteall,line width=2.4pt] (axis cs:10,3) -- (axis cs:10,4);
+\draw[rcteall,line width=2.4pt] (axis cs:20,4) -- (axis cs:20,6);
+\draw[rcteall,line width=2.4pt] (axis cs:40,5) -- (axis cs:40,7);
+\draw[rcteall,line width=2.4pt] (axis cs:80,6) -- (axis cs:80,8);
+\draw[rcteall,line width=2.4pt] (axis cs:256,7) -- (axis cs:256,9);
+\draw[rcteall,line width=2.4pt] (axis cs:1024,9) -- (axis cs:1024,11);
+\addplot[rcnavy,thick,mark=*,mark options={fill=rcnavy,scale=0.65}] coordinates {
+  (10,5) (20,10) (40,20) (80,40) (256,128) (1024,512)
+};
+\addlegendentry{Optimal sliding window}
+\addplot[rcteald,only marks,mark=square*,mark options={fill=rcteald,scale=0.72}] coordinates {
+  (10,4) (20,6) (40,7) (80,8) (256,9) (1024,11)
+};
+\addlegendentry{Autonomous upper}
+\addplot[rcorange,only marks,mark=triangle*,mark options={fill=rcorange,rotate=180,scale=0.8}] coordinates {
+  (10,3) (20,4) (40,5) (80,6) (256,7) (1024,9)
+};
+\addlegendentry{Autonomous lower}
+\end{axis}
+
+\begin{axis}[
+  name=panelB,
+  at={(panelA.south east)},
+  xshift=1.45cm,
+  width=0.43\linewidth,
+  height=4.7cm,
+  xmin=0, xmax=28,
+  ymin=-0.5, ymax=14.6,
+  y dir=reverse,
+  xtick={0,8,16,24},
+  ytick={1,3,6,9,13},
+  xmajorgrids=true,
+  grid style={rcedge!25},
+  axis x line*=bottom,
+  axis y line*=left,
+  axis line style={rcedge},
+  tick label style={font=\scriptsize,color=rctext},
+  xlabel={Correction precision $-\log_2(m-y)$},
+  ylabel={Run exponent $n+1$},
+  xlabel style={font=\footnotesize,color=rctext},
+  ylabel style={font=\footnotesize,color=rctext},
+  title={(b) Disjoint readout intervals},
+  title style={font=\small\bfseries,color=rctext,at={(0,1.02)},anchor=south west},
+]
+\draw[rcteald,line width=3.4pt] (axis cs:1.58496,1) -- (axis cs:2.0,1);
+\draw[rcteald,line width=3.4pt] (axis cs:4.75489,3) -- (axis cs:6.0,3);
+\draw[rcteald,line width=3.4pt] (axis cs:9.50978,6) -- (axis cs:12.0,6);
+\draw[rcteald,line width=3.4pt] (axis cs:14.26466,9) -- (axis cs:18.0,9);
+\draw[rcteald,line width=3.4pt] (axis cs:20.60451,13) -- (axis cs:26.0,13);
+\end{axis}
+\end{tikzpicture}
+\caption{Tight memory scaling at $\ell=1/4$, $h=1/3$. Left: connecting the optimal sliding-window values guides the eye; each vertical bar spans a necessary bit count and the cost of an explicit autonomous encoder on logarithmic axes. Right: $m=(\ell+h)/2$ and $y$ is an admissible output within half the intrinsic diameter after $n$ ones and a zero; the acceptable correction $m-y$ lies in $[\ell^{n+1},h^{n+1}]$. The five disjoint intervals show why histories can require distinct persistent labels even at a common time step.}\label{fig:memory}
+\end{figure}

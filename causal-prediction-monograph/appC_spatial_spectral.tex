@@ -1,0 +1,74 @@
+\section{Spatial Light Cones, Mesh Refinement, Convolution Cascades, and BitFSAI}\label{app:spatial-spectral}\label{sec:spatial-cones}\label{sec:spatial-factor}\label{sec:comp-conv}
+
+This appendix provides the spatial light-cone, fixed-domain elliptic mesh, discrete LTI convolution cascade, and sharp heterogeneous BitFSAI theorems supporting Section~\ref{sec:sensing-adjoint} and Section~\ref{sec:interfaces}.
+
+\subsection{Nonlinear space--time cones and the mesh-refinement dichotomy}\label{app:cones-mesh}
+
+On dynamic nonlinear lattices $\Lambda_n=(\mathbb{Z}/n\mathbb{Z})^d$ ($n\ge 3$) evolving via $x_{t+1,i}=f_{t,i}((x_{t,j})_{j\in\mathcal{N}_i})+u_{t,i}$ ($|u_{t,i}|\le 1$, $x_{0,i}=0$), suppose each $f_{t,i}$ vanishes at $0$, is $\ell_\infty$-Lipschitz with constant $\rho<1$, and satisfies uniform positive edge/self-gain $f_{t,i}(z+v e_j)-f_{t,i}(z)\ge av$ ($a>0$, $v\ge 0$, $j\in\mathcal{N}_i$). Note that on directed acyclic upwind grids $\{0,\dots,n-1\}^d$, achieving the lower bound assumes querying an interior or downstream target vertex (such as $(n-1,\dots,n-1)$) whose strictly backward ancestor set reaches $\min(n,1+\log(1/\varepsilon))^d$ sites.
+
+\begin{theorem}[Optimal space--time light cones and upwind steady transport]\label{thm:spacetime-cone}
+For fixed dimension~$d$, $T\ge 1$, and $0<\varepsilon\le 1/2$, computing $x_{T,o}$ at one site~$o$ to error $\varepsilon$ requires deterministic adaptive load read complexity and word operations $\Theta_{d,a,\rho}(H\min(n,H)^d)$ where $H=\min\{T,1+\log(1/\varepsilon)\}$, using $O_d(\min(n,H)^d)$ temporary storage. Likewise, steady time-independent equations $x=f(x)+b$ ($|b_i|\le 1$) and directed acyclic upwind grids $\{0,\dots,n-1\}^d$ at downstream query vertices require $\Theta(\min(n,1+\log(1/\varepsilon))^d)$ distinct input reads.
+\end{theorem}
+\begin{proof}
+Zero-restarting at $T-h$ ($h=\min(T,\lceil\log(M/\varepsilon)/\log(1/\rho)\rceil)$, $M=(1-\rho)^{-1}$) truncates influence to the space--time cone of graph balls $\sum_{j=0}^{h-1}V(j)=\Theta_d(h\min(n,h)^d)$ using two layer buffers. Conversely, perturbing any skipped space--time site inside distance $j<L=\min(T,1+\lfloor\log(1/(2\varepsilon))/\log(1/a)\rfloor)$ by $\pm 1$ around~$0$ propagates monotonically at gain at least $a^j$ along self-stabilizing shortest paths, producing zero-history ambiguity exceeding $4a^j/2>2\varepsilon$.
+\end{proof}
+
+A clipped switching test on a $23\times 23$ lattice at $T=15$ and $\varepsilon=1/64$ executes $231$ cone updates instead of $7{,}935$ full-grid updates ($2.00\times 10^{-5}$ observed difference). However, keeping physical domain volume fixed while refining mesh spacing $1/n\to 0$ drives $\rho\to 1$, reversing locality unless forcing is regular. Consider the $d$-dimensional screened Poisson discretization $A_n x=b$, $A_n=I+\kappa n^2 L_n$ ($\kappa>0$, $N=n^d$), where $w^\top=e_o^\top A_n^{-1}$. Under non-trivial read caps we follow the convention $1\le |S|\le q$ (at least one representative load query).
+
+\begin{theorem}[Mesh-refinement rough vs.\ H\"older-regular dichotomy]\label{thm:mesh-dichotomy}
+Fix dimension~$d$, $\kappa>0$, and tolerance $0<\varepsilon<1$ for unrestricted scalar output $x_o$ as $n\to\infty$:
+\begin{enumerate}
+\item (Independent rough forcing.) Under arbitrary $|b_i|\le 1$, exact error $\varepsilon$ requires $\Theta_{d,\kappa,\varepsilon}(N)=\Theta_{d,\kappa,\varepsilon}(n^d)$ fresh load reads as $n\to\infty$.
+\item (H\"older-regular forcing.) Under $|b_i|\le 1$ and $|b_i-b_j|\le L\,\operatorname{dist}(i,j)^\alpha$ ($0<\alpha\le 1$, $L>0$ in periodic physical units), optimal adaptive read error with $q\ge 1$ queries equals $e_q=\min_{1\le |S|\le q}\sum_i w_i\min\{1,L\,\operatorname{dist}(i,S)^\alpha\}$ (a continuous weighted quadrature extension~\cite{curbera}), and optimal read count scales mesh-independently as $q_\varepsilon=\Theta(\min\{N,(L/\varepsilon)^{d/\alpha}\})$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Representing $A_n^{-1}=\int_0^\infty e^{-t}\exp(-t\kappa n^2 L_n)\,dt$ via ring heat kernels bounds individual late-time Green entries above by $C_\tau/N$ and below by $c_0/N$. For rough forcing, capturing mass $1-\varepsilon$ past cutoff $e^{-\tau}=(1+\varepsilon)/2$ forces $q\ge \frac{1-\varepsilon}{(1+\varepsilon)C_\tau}N$. Under H\"older regularity, unobserved sites at physical distance $\operatorname{dist}(i,S)$ allow completions $\pm\min\{1,L\,\operatorname{dist}(i,S)^\alpha\}$ giving exact minimax error~$e_q$; any $q\le N/8^d$ balls of radius $q^{-1/d}/8$ leave half the volume uncovered ($e_q\ge (c_0/2)\min\{1,Lq^{-\alpha/d}8^{-\alpha}\}$), matched by coordinate-axis representative grid cells. Exact FFT audits ($\kappa=1$, $\varepsilon=1/4$, Figure~\ref{fig:network}(right)) measure linear read scaling: $757$ ($32^2$), $3{,}026$ ($64^2$), and $12{,}102$ ($128^2$).
+\end{proof}
+
+\subsection{Discrete cascade convolution tail sandwiches}\label{app:conv-cascade}
+
+When two LTI causal filters with normalized nonincreasing survival tails $S_u,S_v\colon\mathbb{N}\to\mathbb{R}_{\ge 0}$ ($S_u(0)=S_v(0)=1$) connect in series, the cascade lag weight is Cauchy convolution $\mathrm{conv}(w_u,w_v)(j)=\sum_{i=0}^j w_u(i)w_v(j-i)$ ($w_u(i)=S_u(i)-S_u(i+1)$) with survival tail $\mathrm{convTail}(S_u,S_v,m)=1-\sum_{j=0}^{m-1}\mathrm{conv}(w_u,w_v)(j)$ (\texttt{CompositionalNetwork.lean}).
+
+\begin{theorem}[Cascade tail identity, universal sandwich, and asymptotic invariance]\label{thm:comp-conv}
+Let $S_u,S_v\colon\mathbb{N}\to\mathbb{R}_{\ge 0}$ obey $S_u(0)=S_v(0)=1$, $\mathrm{Antitone}(S_u)$, and $\mathrm{Antitone}(S_v)$.
+\begin{enumerate}
+\item (Commutativity and exact finite identity.) $\mathrm{conv}(u,v)=\mathrm{conv}(v,u)$, $\mathrm{convTail}(S_u,S_v,m)=\mathrm{convTail}(S_v,S_u,m)$, and for every $m\in\mathbb{N}$,
+\begin{equation}
+\mathrm{convTail}(S_u,S_v,m) = S_u(m) + \sum_{i=0}^{m-1} w_u(i)\,S_v(m-i)\,.
+\label{eq:convtail-exact}
+\end{equation}
+\item (Universal cascade tail sandwich.) For every lag $m\in\mathbb{N}$,
+\begin{equation}
+\max\bigl(S_u(m),\,S_v(m)\bigr) \le \mathrm{convTail}(S_u,S_v,m) \le S_u\bigl(\lfloor m/2\rfloor\bigr) + S_v\bigl(m-\lfloor m/2\rfloor\bigr)\,.
+\label{eq:convtail-sandwich}
+\end{equation}
+\item (Power-law invariance and heavy-tail dominance.) For any $z>0$, convolving two power-law tails $S_z(j)=(j+1)^{-z}$ obeys $(m+1)^{-z}\le\mathrm{convTail}(S_z,S_z,m)\le 2^{z+1}(m+1)^{-z}$. Convolving $r^j$ ($r\in[0,1]$) with $S_z$ obeys $(m+1)^{-z}\le\mathrm{convTail}(r^{(\cdot)},S_z,m)\le r^{\lfloor m/2\rfloor}+(m-\lfloor m/2\rfloor+1)^{-z}$ (when $r=1$, the constant unit bound stays valid without implying decay).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Reindexing $i\mapsto j-i$ gives commutativity, and induction on~$m$ with $\sum_{i=0}^{m-1}w_u(i)=1-S_u(m)$ gives~\eqref{eq:convtail-exact}. Nonnegativity yields the lower inequality in~\eqref{eq:convtail-sandwich}. Splitting $\sum_{i=0}^{m-1}$ at $q=\lfloor m/2\rfloor$ bounds $\sum_{i<q}w_u(i)S_v(m-i)\le(1-S_u(q))S_v(m-q)\le S_v(m-q)$ and $S_u(m)+\sum_{q\le i<m}w_u(i)S_v(m-i)\le S_u(q)$, proving~\eqref{eq:convtail-sandwich}. Part~(3) substitutes $\lfloor m/2\rfloor+1\ge(m+1)/2$. Over $\mathbb{Q}$ up to $m=200$, \texttt{compositional\_verify.py} verifies tail ratios $2.0137\le 8$ ($\mathrm{PL}(2)*\mathrm{PL}(2)$) and $1.0034$ ($\mathrm{RC}(1/4)*\mathrm{PL}(2)$) and exact equality against~\eqref{eq:cascade-closed} on $\mathrm{RC}(1/8)*\mathrm{RC}(r)$.
+\end{proof}
+
+\subsection{Heterogeneous spectral bounds for BitFSAI preconditioning}\label{app:spectral}
+
+Given SPD $A$, $Ax=f$, goal observable $y=c^{\mathsf T}x$, primal/dual approximations $v,z$ ($r=f-Av$, $s=c-Az$), and factor $G$ obeying $\|I-H\|_\infty\le d<1$ ($H=GAG^{\mathsf T}$),~\cite{becker} gives
+\begin{equation}
+\kappa_2(H) \le \frac{1+d}{1-d}\,, \qquad
+\bigl|y - c^{\mathsf T}v - z^{\mathsf T}r\bigr| \le \frac{\|Gs\|_2\,\|Gr\|_2}{1-d}\,.
+\label{eq:goal-residual}
+\end{equation}
+On a heterogeneous grounded tridiagonal chain ($A_{ii}=1$, $A_{i,i-1}=A_{i-1,i}=-b_i$ with $3/16\le b_i\le\beta=5/16$, $b_0=0$), four-bit predecessor rounding ($1/16$ grid) guarantees $d\le 853/2048$ and $\kappa_2(H)\le 2901/1195$. Allowing exact row scaling $d_i=(1-b_i^2)^{-1/2}$ with one predecessor code $G_{i,i-1}=d_i b_i$ defines the BitFSAI~\cite{bitfsai} energy projection.
+
+\begin{theorem}[Sharp BitFSAI spectral bound on heterogeneous chains]\label{thm:bitfsai}
+One-predecessor BitFSAI energy projection on any open grounded chain of length $n\ge 1$ with arbitrary couplings $b_i\in[3/16,\beta]$, $\beta=5/16$, yields $\|I-H\|_\infty\le 25/88$ and sharp eigenvalue containment
+\begin{equation}
+\lambda_- := \frac{63}{88} \le \lambda_{\min}(H) \le \lambda_{\max}(H) \le \lambda_+ := \frac{96123}{78848}\,, \qquad
+\sup_{n,(b_i)}\kappa_2(H) = \frac{32041}{18816}\approx 1.702859\,.
+\label{eq:bitfsai}
+\end{equation}
+Generally across $0<b_i\le\beta<1/2$, $\sup_{n,(b_i)}\kappa_2(GAG^{\mathsf T})=(1+\beta^2/2)^2/((1-2\beta)(1+\beta)^2)$. Under relative coefficient storage error $0\le u<1$, eigenvalues stay inside $[\lambda_--\eta_u,\lambda_++\eta_u]$ where $\eta_u=(2u+u^2)(1+2\beta)(1+\beta)^2/(1-\beta^2)$ ($<1.702863$ at $u=2^{-23}$).
+\end{theorem}
+\begin{proof}
+Direct multiplication gives $H_{ii}=1$, $H_{i,i-1}=-d_i d_{i-1}b_i b_{i-1}^2$, and $H_{i,i-2}=-d_i d_{i-2}b_i b_{i-1}$, so $\|I-H\|_\infty\le 2(\beta^3+\beta^2)/(1-\beta^2)=25/88$ and $\lambda_-=63/88$. Setting $G=D_{\mathrm{sc}}(I+L)$ ($A=I-L-L^{\mathsf T}$) establishes Loewner order $(1-\beta^2)G^{\mathsf T}G\preceq 2I-A+L^{\mathsf T}L\preceq (2+\beta^2)I-A$, and SPD congruence with $A^{1/2}$ yields $\lambda_{\max}(H)\le (1+\beta^2/2)^2/(1-\beta^2)=96123/78848$. Asymptotic attainment along homogeneous interior chains ($b_i\equiv\beta$) at Fourier modes $\theta=0$ and $\cos\theta=-t_1/(4t_2)$ proves sharpness of $32041/18816$ as an analytical limit; separately, \texttt{supplement/homogeneous\_spectrum.py} audits $(1-u)^2 m^2\le t^2(1-b_i^2)\le(1+u)^2 m^2$ across $23{,}085$ FP32 entries and $364$ finite rational chains up to $6$ vertices. Finally, truncating $A^{-1}=G^{\mathsf T}\sum_{j=0}^\infty R^j G$ ($R=I-H$) at step~$k$ evaluates $x_o$ from loads within graph distance~$2k$, matching the $\Omega(\log(1/\varepsilon))$ read barrier whenever $b_i\ge 3/16$.
+\end{proof}

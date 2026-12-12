@@ -1,0 +1,31 @@
+# Lean / Lake build outputs
+.lake/
+*.olean
+*.ilean
+*.trace
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Python & local scratch
+__pycache__/
+*.py[cod]
+.venv/
+.scratch/
+models/
+
+# Compiled C++/CUDA binaries and object files
+*.o
+*.so
+heat3d-verify/heat3d_cpu
+heat3d-verify/heat3d_gpu
+qvbs-verify/qvbs_engine
+qvbs-verify/cache/

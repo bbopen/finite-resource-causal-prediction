@@ -1,0 +1,6 @@
+(set-logic QF_NRA)
+(define-fun abs ((x Real)) Real (ite (>= x 0) x (- x)))
+(declare-const gain Real) (declare-const x Real) (declare-const radius Real)
+(assert (<= (abs x) radius))
+(assert (> (abs (* gain x)) (* (abs gain) radius)))
+(check-sat)

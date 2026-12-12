@@ -1,0 +1,81 @@
+[
+  {
+    "family": "cluster",
+    "file": "cluster.jani",
+    "source_sha256": "bf74088281c7a3219b1a73ce68a3da168a91d8163b58b5697d5266876416bf16",
+    "parameters": {
+      "N": 64,
+      "T": 2000,
+      "t": 20
+    },
+    "property": "premium_steady",
+    "states": 151060,
+    "stormpy": "2.0.0",
+    "lower": "2196170619695/2199023255552",
+    "upper": "2745213300221003/2748779069440000",
+    "iterations": 10880,
+    "seconds": 16.978
+  },
+  {
+    "family": "fms",
+    "file": "fms.jani",
+    "source_sha256": "54abaef53bc33e24bd9950eb2a220ec903556a38a36b8e01d66c56e77ca360d1",
+    "parameters": {
+      "n": 5
+    },
+    "property": "productivity",
+    "states": 152712,
+    "stormpy": "2.0.0",
+    "lower": "981294164026771/13194139533312",
+    "upper": "19625883283103813/263882790666240",
+    "iterations": 49664,
+    "seconds": 87.605
+  },
+  {
+    "family": "kanban",
+    "file": "kanban.jani",
+    "source_sha256": "e5ad76e40f307293b673db04636427dcb9d8d87552fc0a40daa1602c662ad8f6",
+    "parameters": {
+      "t": 3
+    },
+    "property": "throughput",
+    "states": 58400,
+    "stormpy": "2.0.0",
+    "lower": "2562644544747/10995116277760",
+    "upper": "10250578402599/43980465111040",
+    "iterations": 1600,
+    "seconds": 2.83
+  },
+  {
+    "family": "polling",
+    "file": "polling.12.jani",
+    "source_sha256": "2310c7a6da39069c18b33b98faf59796ef6ed7e964710555fee8b448ef1d8b95",
+    "parameters": {
+      "T": 16
+    },
+    "property": "s1",
+    "states": 73728,
+    "stormpy": "2.0.0",
+    "lower": "1798747018573/13194139533312",
+    "upper": "74947797813/549755813888",
+    "iterations": 23936,
+    "seconds": 11.723
+  },
+  {
+    "family": "tandem",
+    "file": "tandem.jani",
+    "source_sha256": "846329398118673a0f1c71dd51545e82daf2fbb4ca92da2737643d27afef1809",
+    "parameters": {
+      "c": 63,
+      "T": 1000,
+      "t": 0.2
+    },
+    "property": "customers",
+    "states": 8128,
+    "stormpy": "2.0.0",
+    "lower": "701737081261277/10995116277760",
+    "upper": "70173708136253/1099511627776",
+    "iterations": 23232,
+    "seconds": 0.744
+  }
+]

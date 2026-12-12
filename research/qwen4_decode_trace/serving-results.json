@@ -1,0 +1,110 @@
+{
+  "planned_timed_requests": 54,
+  "recorded_timed_requests": 54,
+  "timed_requests_in_complete_groups": 54,
+  "excluded_incomplete_groups": [],
+  "median_tok_s": {
+    "stock": 26.328378327853315,
+    "dense": 28.395334530756628,
+    "packed": 28.879437713900238
+  },
+  "by_prompt": {
+    "count": {
+      "stock": 26.320026757519486,
+      "dense": 28.450136234464175,
+      "packed": 29.794206197658042
+    },
+    "prose": {
+      "stock": 26.301710195216977,
+      "dense": 28.35586137986214,
+      "packed": 28.845588709779275
+    },
+    "code": {
+      "stock": 26.341029902244156,
+      "dense": 28.399404576160894,
+      "packed": 28.849524529923563
+    }
+  },
+  "matched_stock_packed_pairs": 6,
+  "matched_stock_dense_pairs": 6,
+  "matched_stock_pairs_by_prompt": {
+    "count": {
+      "dense": 6,
+      "packed": 6
+    },
+    "prose": {
+      "dense": 0,
+      "packed": 0
+    },
+    "code": {
+      "dense": 0,
+      "packed": 0
+    }
+  },
+  "total_pairs": 18,
+  "distinct_sequences_per_prompt": {
+    "count": 1,
+    "prose": 17,
+    "code": 12
+  },
+  "distinct_sequences_per_prompt_by_mode": {
+    "count": {
+      "stock": 1,
+      "dense": 1,
+      "packed": 1
+    },
+    "prose": {
+      "stock": 6,
+      "dense": 6,
+      "packed": 6
+    },
+    "code": {
+      "stock": 5,
+      "dense": 5,
+      "packed": 5
+    }
+  },
+  "paired_gains": {
+    "dense": {
+      "median": 0.07813185696693492,
+      "min": 0.029138917545292076,
+      "max": 0.41124228047791456,
+      "positive_pairs": 18
+    },
+    "packed": {
+      "median": 0.09797918290748209,
+      "min": 0.09342622049209304,
+      "max": 0.4729350691104348,
+      "positive_pairs": 18
+    },
+    "packed_vs_dense": {
+      "median": 0.017767006591194234,
+      "min": 0.014278999501639467,
+      "max": 0.25629822147624215,
+      "positive_pairs": 18
+    }
+  },
+  "mismatch_count": 0,
+  "live_projections": 8550,
+  "live_BF16_values": 105609600,
+  "audit_steps": 285,
+  "ttft_median_ms": {
+    "stock": 73.64469699678011,
+    "dense": 71.85928200487979,
+    "packed": 72.12400800199248
+  },
+  "tok_s_range": {
+    "stock": [
+      26.21497157288323,
+      34.829603442773276
+    ],
+    "dense": [
+      28.29566031655707,
+      37.408299813780104
+    ],
+    "packed": [
+      28.710812485251523,
+      38.62939478630093
+    ]
+  }
+}

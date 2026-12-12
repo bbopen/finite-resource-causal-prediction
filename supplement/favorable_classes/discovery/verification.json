@@ -1,0 +1,10 @@
+{
+  "checked_operator_rows": 265,
+  "residual_support": 169,
+  "input_reads": 22,
+  "true_worst_error_at_most": "699576062962135669/73786976294838206464",
+  "best_worst_error_with_one_fewer_at_least": "1476066263433021413/147573952589676412928",
+  "tail_mass": "21980789032683/576460752303423488",
+  "rejected_corrupt_visits": true,
+  "rejected_corrupt_load_sites": true
+}

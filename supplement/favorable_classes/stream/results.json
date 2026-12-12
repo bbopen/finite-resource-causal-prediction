@@ -1,0 +1,434 @@
+{
+  "z3_version": "4.13.3.0",
+  "analog": {
+    "epsilon": "1/256",
+    "signed_determinant": "-1/256",
+    "mixed_input_output_map": "[[1/8, 1/4], [5/64, 1/8]]",
+    "reachable_rank": 2,
+    "observable_rank": 2,
+    "test_ticks": 384,
+    "worst_observed_error": 0.0027343539228857094,
+    "bound": 0.00390625,
+    "lower_bits": 8,
+    "upper_bits": 21
+  },
+  "binary_rc_all_eps": [
+    {
+      "retention": "1/3",
+      "epsilon": "1/2",
+      "exact_bits": 0,
+      "exact_labels": 1,
+      "lower_common_time": 0
+    },
+    {
+      "retention": "1/3",
+      "epsilon": "2/3",
+      "exact_bits": 0,
+      "exact_labels": 1,
+      "lower_common_time": 0
+    },
+    {
+      "retention": "1/3",
+      "epsilon": "127/6912",
+      "exact_bits": 4,
+      "exact_labels": 16,
+      "lower_common_time": 8
+    },
+    {
+      "retention": "1/3",
+      "epsilon": "1/54",
+      "exact_bits": 3,
+      "exact_labels": 8,
+      "lower_common_time": 3
+    },
+    {
+      "retention": "1/3",
+      "epsilon": "43/2304",
+      "exact_bits": 3,
+      "exact_labels": 8,
+      "lower_common_time": 3
+    },
+    {
+      "retention": "1/3",
+      "epsilon": "1/100",
+      "exact_bits": 4,
+      "exact_labels": 16,
+      "lower_common_time": 4
+    },
+    {
+      "retention": "1/4",
+      "epsilon": "1/2",
+      "exact_bits": 0,
+      "exact_labels": 1,
+      "lower_common_time": 0
+    },
+    {
+      "retention": "1/4",
+      "epsilon": "2/3",
+      "exact_bits": 0,
+      "exact_labels": 1,
+      "lower_common_time": 0
+    },
+    {
+      "retention": "1/4",
+      "epsilon": "127/16384",
+      "exact_bits": 4,
+      "exact_labels": 16,
+      "lower_common_time": 7
+    },
+    {
+      "retention": "1/4",
+      "epsilon": "1/128",
+      "exact_bits": 3,
+      "exact_labels": 8,
+      "lower_common_time": 3
+    },
+    {
+      "retention": "1/4",
+      "epsilon": "129/16384",
+      "exact_bits": 3,
+      "exact_labels": 8,
+      "lower_common_time": 3
+    },
+    {
+      "retention": "1/4",
+      "epsilon": "1/100",
+      "exact_bits": 3,
+      "exact_labels": 8,
+      "lower_common_time": 3
+    },
+    {
+      "retention": "2/9",
+      "epsilon": "1/2",
+      "exact_bits": 0,
+      "exact_labels": 1,
+      "lower_common_time": 0
+    },
+    {
+      "retention": "2/9",
+      "epsilon": "2/3",
+      "exact_bits": 0,
+      "exact_labels": 1,
+      "lower_common_time": 0
+    },
+    {
+      "retention": "2/9",
+      "epsilon": "127/23328",
+      "exact_bits": 4,
+      "exact_labels": 16,
+      "lower_common_time": 7
+    },
+    {
+      "retention": "2/9",
+      "epsilon": "4/729",
+      "exact_bits": 3,
+      "exact_labels": 8,
+      "lower_common_time": 3
+    },
+    {
+      "retention": "2/9",
+      "epsilon": "43/7776",
+      "exact_bits": 3,
+      "exact_labels": 8,
+      "lower_common_time": 3
+    },
+    {
+      "retention": "2/9",
+      "epsilon": "1/100",
+      "exact_bits": 3,
+      "exact_labels": 8,
+      "lower_common_time": 3
+    },
+    {
+      "retention": "1/5",
+      "epsilon": "1/2",
+      "exact_bits": 0,
+      "exact_labels": 1,
+      "lower_common_time": 0
+    },
+    {
+      "retention": "1/5",
+      "epsilon": "2/3",
+      "exact_bits": 0,
+      "exact_labels": 1,
+      "lower_common_time": 0
+    },
+    {
+      "retention": "1/5",
+      "epsilon": "127/32000",
+      "exact_bits": 4,
+      "exact_labels": 16,
+      "lower_common_time": 7
+    },
+    {
+      "retention": "1/5",
+      "epsilon": "1/250",
+      "exact_bits": 3,
+      "exact_labels": 8,
+      "lower_common_time": 3
+    },
+    {
+      "retention": "1/5",
+      "epsilon": "129/32000",
+      "exact_bits": 3,
+      "exact_labels": 8,
+      "lower_common_time": 3
+    },
+    {
+      "retention": "1/5",
+      "epsilon": "1/100",
+      "exact_bits": 3,
+      "exact_labels": 8,
+      "lower_common_time": 3
+    }
+  ],
+  "exact_binary_rc": [
+    {
+      "accuracy_bits": 1,
+      "exact_persistent_bits": 0,
+      "codes": 1,
+      "certified_error": "1/2",
+      "lower_witness_common_time": 0
+    },
+    {
+      "accuracy_bits": 2,
+      "exact_persistent_bits": 1,
+      "codes": 2,
+      "certified_error": "1/8",
+      "lower_witness_common_time": 1
+    },
+    {
+      "accuracy_bits": 3,
+      "exact_persistent_bits": 1,
+      "codes": 2,
+      "certified_error": "1/8",
+      "lower_witness_common_time": 1
+    },
+    {
+      "accuracy_bits": 6,
+      "exact_persistent_bits": 3,
+      "codes": 8,
+      "certified_error": "1/128",
+      "lower_witness_common_time": 3
+    },
+    {
+      "accuracy_bits": 10,
+      "exact_persistent_bits": 5,
+      "codes": 32,
+      "certified_error": "1/2048",
+      "lower_witness_common_time": 5
+    },
+    {
+      "accuracy_bits": 16,
+      "exact_persistent_bits": 8,
+      "codes": 256,
+      "certified_error": "1/131072",
+      "lower_witness_common_time": 8
+    },
+    {
+      "accuracy_bits": 20,
+      "exact_persistent_bits": 10,
+      "codes": 1024,
+      "certified_error": "1/2097152",
+      "lower_witness_common_time": 10
+    }
+  ],
+  "digital": [
+    {
+      "p": 6,
+      "upper_codes": 25,
+      "lower_witnesses": 5,
+      "upper_bits": 5,
+      "lower_bits": 3,
+      "lower_common_time": 3,
+      "min_witness_separation": "5/32"
+    },
+    {
+      "p": 8,
+      "upper_codes": 67,
+      "lower_witnesses": 13,
+      "upper_bits": 7,
+      "lower_bits": 4,
+      "lower_common_time": 5,
+      "min_witness_separation": "5/128"
+    },
+    {
+      "p": 9,
+      "upper_codes": 109,
+      "lower_witnesses": 21,
+      "upper_bits": 7,
+      "lower_bits": 5,
+      "lower_common_time": 6,
+      "min_witness_separation": "5/256"
+    },
+    {
+      "p": 10,
+      "upper_codes": 177,
+      "lower_witnesses": 34,
+      "upper_bits": 8,
+      "lower_bits": 6,
+      "lower_common_time": 7,
+      "min_witness_separation": "5/512"
+    },
+    {
+      "p": 12,
+      "upper_codes": 465,
+      "lower_witnesses": 89,
+      "upper_bits": 9,
+      "lower_bits": 7,
+      "lower_common_time": 9,
+      "min_witness_separation": "5/2048"
+    },
+    {
+      "p": 16,
+      "upper_codes": 3193,
+      "lower_witnesses": 610,
+      "upper_bits": 12,
+      "lower_bits": 10,
+      "lower_common_time": 13,
+      "min_witness_separation": "5/32768"
+    },
+    {
+      "p": 20,
+      "upper_codes": 21891,
+      "lower_witnesses": 4181,
+      "upper_bits": 15,
+      "lower_bits": 13,
+      "lower_common_time": 17,
+      "min_witness_separation": "5/524288"
+    }
+  ],
+  "digital_exponent": 0.6942419136306174,
+  "z3": [
+    {
+      "obligation": "shared_output_incompatibility",
+      "result": "unsat",
+      "disjuncts": 1
+    },
+    {
+      "obligation": "ifs_suffix_error",
+      "result": "unsat",
+      "disjuncts": 1
+    },
+    {
+      "obligation": "ifs_suffix_separation",
+      "result": "unsat",
+      "disjuncts": 1
+    },
+    {
+      "obligation": "ifs_fibonacci_mass_split",
+      "result": "unsat",
+      "disjuncts": 1
+    },
+    {
+      "obligation": "ifs_separation_one_step",
+      "result": "unsat",
+      "disjuncts": 1
+    },
+    {
+      "obligation": "ifs_overlap_negative_control",
+      "result": "sat",
+      "disjuncts": 1
+    },
+    {
+      "obligation": "lti_quantized_tracking_symbolic_epsilon",
+      "result": "unsat",
+      "disjuncts": 2
+    },
+    {
+      "obligation": "lti_rc_positive_invariance",
+      "result": "unsat",
+      "disjuncts": 2
+    },
+    {
+      "obligation": "lti_block_geometric_sum",
+      "result": "unsat",
+      "disjuncts": 1
+    },
+    {
+      "obligation": "lti_unobservable_counterexample",
+      "result": "sat",
+      "disjuncts": 1
+    },
+    {
+      "obligation": "binary_rc_all_a_closed_interval",
+      "result": "unsat",
+      "disjuncts": 2
+    },
+    {
+      "obligation": "binary_rc_all_parent_gap",
+      "result": "unsat",
+      "disjuncts": 1
+    },
+    {
+      "obligation": "binary_rc_inside_parent_packing",
+      "result": "unsat",
+      "disjuncts": 1
+    },
+    {
+      "obligation": "binary_rc_parent_gap_exceeds_class",
+      "result": "sat",
+      "disjuncts": 1
+    },
+    {
+      "obligation": "base4_all_k_online_invariant",
+      "result": "unsat",
+      "disjuncts": 2
+    },
+    {
+      "obligation": "base4_integer_injectivity",
+      "result": "unsat",
+      "disjuncts": 2
+    },
+    {
+      "obligation": "base4_integer_digitial_separation",
+      "result": "unsat",
+      "disjuncts": 1
+    },
+    {
+      "obligation": "ifs_p6_all_transitions",
+      "result": "unsat",
+      "disjuncts": 50
+    },
+    {
+      "obligation": "ifs_p6_all_outputs",
+      "result": "unsat",
+      "disjuncts": 25
+    },
+    {
+      "obligation": "ifs_p6_all_lower_witness_neighbors",
+      "result": "unsat",
+      "disjuncts": 4
+    },
+    {
+      "obligation": "ifs_p9_all_transitions",
+      "result": "unsat",
+      "disjuncts": 218
+    },
+    {
+      "obligation": "ifs_p9_all_outputs",
+      "result": "unsat",
+      "disjuncts": 109
+    },
+    {
+      "obligation": "ifs_p9_all_lower_witness_neighbors",
+      "result": "unsat",
+      "disjuncts": 20
+    },
+    {
+      "obligation": "ifs_p12_all_transitions",
+      "result": "unsat",
+      "disjuncts": 930
+    },
+    {
+      "obligation": "ifs_p12_all_outputs",
+      "result": "unsat",
+      "disjuncts": 465
+    },
+    {
+      "obligation": "ifs_p12_all_lower_witness_neighbors",
+      "result": "unsat",
+      "disjuncts": 88
+    }
+  ]
+}

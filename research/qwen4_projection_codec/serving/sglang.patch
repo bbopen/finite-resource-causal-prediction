@@ -1,0 +1,58 @@
+--- a/sglang/srt/model_executor/runner/decode_cuda_graph_runner.py
++++ b/sglang/srt/model_executor/runner/decode_cuda_graph_runner.py
+@@ -1600,6 +1600,16 @@
+                     capture_inputs=None,
+                     post_warmup_hook=post_warmup_hook,
+                 )
++                import proj_hook
++                for mode in ("packed","dense","audit"):
++                    proj_hook.mode = mode
++                    n = proj_hook.hook_calls
++                    self.backend.capture_one(
++                        dataclasses.replace(shape_key, logits_variant="race-" + mode),
++                        run_once, capture_inputs=None, post_warmup_hook=post_warmup_hook,
++                    )
++                    assert proj_hook.hook_calls > n, "Model bypassed benchmark hook"
++                proj_hook.mode = "stock"
+ 
+     def _set_dp_real_num_tokens(self, raw_num_token: int) -> None:
+         # An idle DP rank replays a fabricated batch whose count may not reach
+@@ -2178,7 +2188,14 @@
+             if shared_read_ends is SharedReadEnds.PRE_REPLAY:
+                 self._publish_read_done(in_graph=False)
+ 
+-            output = self.backend.replay(self._replay_graph_key, forward_batch)
++            import proj_hook
++            mode = (proj_hook.root / "mode").read_text().strip()
++            key = self._replay_graph_key
++            if mode in ("packed","dense","audit"):
++                key = dataclasses.replace(key, logits_variant="race-" + mode)
++            output = self.backend.replay(key, forward_batch)
++            if mode == "audit":
++                proj_hook.log_sample()
+ 
+             if shared_read_ends is SharedReadEnds.IN_REPLAY:
+                 self._publish_read_done(in_graph=True)
+--- a/sglang/srt/models/qwen3_5.py
++++ b/sglang/srt/models/qwen3_5.py
+@@ -771,6 +771,8 @@
+         qkvz.weight.data = fused[: self._fused_in_proj_qkvz_width]
+         ba.weight.data = fused[self._fused_in_proj_qkvz_width :]
+         self._fused_in_proj_weight = fused
++        import proj_hook
++        self._codec_state = proj_hook.prepare(fused)
+ 
+     def _finalize_fused_fp8_in_proj(self) -> bool:
+         """Pack loaded Quark per-channel FP8 projections without requantizing."""
+@@ -906,9 +908,8 @@
+             # the merged (m, 4120) GEMM is ~10% slower than the two separate GEMMs.
+             and hidden_states.shape[0] <= 1024
+         ):
+-            fused_out = bf16_gemm_dispatch(
+-                hidden_states, self._fused_in_proj_weight, None
+-            )
++            import proj_hook
++            fused_out = proj_hook.project(hidden_states,self._fused_in_proj_weight,self._codec_state)
+             return (
+                 fused_out[:, : self._fused_in_proj_qkvz_width],
+                 fused_out[:, self._fused_in_proj_qkvz_width :],

@@ -1,0 +1,636 @@
+{
+  "preserve": true,
+  "device": "NVIDIA GB10",
+  "pytorch": "2.14.1+cu130",
+  "layers": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    20,
+    21,
+    22,
+    24,
+    25,
+    26,
+    28,
+    29,
+    30,
+    32,
+    33,
+    34,
+    36,
+    37,
+    38
+  ],
+  "matrices": [
+    {
+      "layer": 0,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38852352,
+      "literal_tiles": 1820
+    },
+    {
+      "layer": 1,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38891968,
+      "literal_tiles": 2439
+    },
+    {
+      "layer": 2,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38851200,
+      "literal_tiles": 1802
+    },
+    {
+      "layer": 4,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38886976,
+      "literal_tiles": 2361
+    },
+    {
+      "layer": 5,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38859840,
+      "literal_tiles": 1937
+    },
+    {
+      "layer": 6,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38867968,
+      "literal_tiles": 2064
+    },
+    {
+      "layer": 8,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38856640,
+      "literal_tiles": 1887
+    },
+    {
+      "layer": 9,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38849728,
+      "literal_tiles": 1779
+    },
+    {
+      "layer": 10,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38847616,
+      "literal_tiles": 1746
+    },
+    {
+      "layer": 12,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38860352,
+      "literal_tiles": 1945
+    },
+    {
+      "layer": 13,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38850112,
+      "literal_tiles": 1785
+    },
+    {
+      "layer": 14,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38867712,
+      "literal_tiles": 2060
+    },
+    {
+      "layer": 16,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38877696,
+      "literal_tiles": 2216
+    },
+    {
+      "layer": 17,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38875456,
+      "literal_tiles": 2181
+    },
+    {
+      "layer": 18,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38869376,
+      "literal_tiles": 2086
+    },
+    {
+      "layer": 20,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38870848,
+      "literal_tiles": 2109
+    },
+    {
+      "layer": 21,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38871936,
+      "literal_tiles": 2126
+    },
+    {
+      "layer": 22,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38879040,
+      "literal_tiles": 2237
+    },
+    {
+      "layer": 24,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38884672,
+      "literal_tiles": 2325
+    },
+    {
+      "layer": 25,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38879360,
+      "literal_tiles": 2242
+    },
+    {
+      "layer": 26,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38858752,
+      "literal_tiles": 1920
+    },
+    {
+      "layer": 28,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38863168,
+      "literal_tiles": 1989
+    },
+    {
+      "layer": 29,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38857472,
+      "literal_tiles": 1900
+    },
+    {
+      "layer": 30,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38892352,
+      "literal_tiles": 2445
+    },
+    {
+      "layer": 32,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38895936,
+      "literal_tiles": 2501
+    },
+    {
+      "layer": 33,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38853888,
+      "literal_tiles": 1844
+    },
+    {
+      "layer": 34,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38883136,
+      "literal_tiles": 2301
+    },
+    {
+      "layer": 36,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38911040,
+      "literal_tiles": 2737
+    },
+    {
+      "layer": 37,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38879296,
+      "literal_tiles": 2241
+    },
+    {
+      "layer": 38,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38913024,
+      "literal_tiles": 2768
+    }
+  ],
+  "parity": {
+    "0-input": {
+      "output_elements": 148224,
+      "native_bit_mismatch_64": 0,
+      "native_bit_mismatch_128": 0,
+      "native_bit_mismatch_256": 0
+    },
+    "1-input": {
+      "output_elements": 148224,
+      "native_bit_mismatch_64": 0,
+      "native_bit_mismatch_128": 0,
+      "native_bit_mismatch_256": 0
+    },
+    "2-input": {
+      "output_elements": 148224,
+      "native_bit_mismatch_64": 0,
+      "native_bit_mismatch_128": 0,
+      "native_bit_mismatch_256": 0
+    },
+    "4-input": {
+      "output_elements": 148224,
+      "native_bit_mismatch_64": 0,
+      "native_bit_mismatch_128": 0,
+      "native_bit_mismatch_256": 0
+    },
+    "5-input": {
+      "output_elements": 148224,
+      "native_bit_mismatch_64": 0,
+      "native_bit_mismatch_128": 0,
+      "native_bit_mismatch_256": 0
+    },
+    "6-input": {
+      "output_elements": 148224,
+      "native_bit_mismatch_64": 0,
+      "native_bit_mismatch_128": 0,
+      "native_bit_mismatch_256": 0
+    },
+    "8-input": {
+      "output_elements": 148224,
+      "native_bit_mismatch_64": 0,
+      "native_bit_mismatch_128": 0,
+      "native_bit_mismatch_256": 0
+    },
+    "9-input": {
+      "output_elements": 148224,
+      "native_bit_mismatch_64": 0,
+      "native_bit_mismatch_128": 0,
+      "native_bit_mismatch_256": 0
+    },
+    "10-input": {
+      "output_elements": 148224,
+      "native_bit_mismatch_64": 0,
+      "native_bit_mismatch_128": 0,
+      "native_bit_mismatch_256": 0
+    },
+    "12-input": {
+      "output_elements": 148224,
+      "native_bit_mismatch_64": 0,
+      "native_bit_mismatch_128": 0,
+      "native_bit_mismatch_256": 0
+    },
+    "13-input": {
+      "output_elements": 148224,
+      "native_bit_mismatch_64": 0,
+      "native_bit_mismatch_128": 0,
+      "native_bit_mismatch_256": 0
+    },
+    "14-input": {
+      "output_elements": 148224,
+      "native_bit_mismatch_64": 0,
+      "native_bit_mismatch_128": 0,
+      "native_bit_mismatch_256": 0
+    },
+    "16-input": {
+      "output_elements": 148224,
+      "native_bit_mismatch_64": 0,
+      "native_bit_mismatch_128": 0,
+      "native_bit_mismatch_256": 0
+    },
+    "17-input": {
+      "output_elements": 148224,
+      "native_bit_mismatch_64": 0,
+      "native_bit_mismatch_128": 0,
+      "native_bit_mismatch_256": 0
+    },
+    "18-input": {
+      "output_elements": 148224,
+      "native_bit_mismatch_64": 0,
+      "native_bit_mismatch_128": 0,
+      "native_bit_mismatch_256": 0
+    },
+    "20-input": {
+      "output_elements": 148224,
+      "native_bit_mismatch_64": 0,
+      "native_bit_mismatch_128": 0,
+      "native_bit_mismatch_256": 0
+    },
+    "21-input": {
+      "output_elements": 148224,
+      "native_bit_mismatch_64": 0,
+      "native_bit_mismatch_128": 0,
+      "native_bit_mismatch_256": 0
+    },
+    "22-input": {
+      "output_elements": 148224,
+      "native_bit_mismatch_64": 0,
+      "native_bit_mismatch_128": 0,
+      "native_bit_mismatch_256": 0
+    },
+    "24-input": {
+      "output_elements": 148224,
+      "native_bit_mismatch_64": 0,
+      "native_bit_mismatch_128": 0,
+      "native_bit_mismatch_256": 0
+    },
+    "25-input": {
+      "output_elements": 148224,
+      "native_bit_mismatch_64": 0,
+      "native_bit_mismatch_128": 0,
+      "native_bit_mismatch_256": 0
+    },
+    "26-input": {
+      "output_elements": 148224,
+      "native_bit_mismatch_64": 0,
+      "native_bit_mismatch_128": 0,
+      "native_bit_mismatch_256": 0
+    },
+    "28-input": {
+      "output_elements": 148224,
+      "native_bit_mismatch_64": 0,
+      "native_bit_mismatch_128": 0,
+      "native_bit_mismatch_256": 0
+    },
+    "29-input": {
+      "output_elements": 148224,
+      "native_bit_mismatch_64": 0,
+      "native_bit_mismatch_128": 0,
+      "native_bit_mismatch_256": 0
+    },
+    "30-input": {
+      "output_elements": 148224,
+      "native_bit_mismatch_64": 0,
+      "native_bit_mismatch_128": 0,
+      "native_bit_mismatch_256": 0
+    },
+    "32-input": {
+      "output_elements": 148224,
+      "native_bit_mismatch_64": 0,
+      "native_bit_mismatch_128": 0,
+      "native_bit_mismatch_256": 0
+    },
+    "33-input": {
+      "output_elements": 148224,
+      "native_bit_mismatch_64": 0,
+      "native_bit_mismatch_128": 0,
+      "native_bit_mismatch_256": 0
+    },
+    "34-input": {
+      "output_elements": 148224,
+      "native_bit_mismatch_64": 0,
+      "native_bit_mismatch_128": 0,
+      "native_bit_mismatch_256": 0
+    },
+    "36-input": {
+      "output_elements": 148224,
+      "native_bit_mismatch_64": 0,
+      "native_bit_mismatch_128": 0,
+      "native_bit_mismatch_256": 0
+    },
+    "37-input": {
+      "output_elements": 148224,
+      "native_bit_mismatch_64": 0,
+      "native_bit_mismatch_128": 0,
+      "native_bit_mismatch_256": 0
+    },
+    "38-input": {
+      "output_elements": 148224,
+      "native_bit_mismatch_64": 0,
+      "native_bit_mismatch_128": 0,
+      "native_bit_mismatch_256": 0
+    }
+  },
+  "screen": {
+    "input": {
+      "certified": 0,
+      "tested": 395264
+    }
+  },
+  "ms": {
+    "native": [
+      10.218156433105468,
+      9.867660522460938,
+      10.079647827148438,
+      10.07357406616211,
+      10.062278747558594,
+      9.610355377197266,
+      8.021151733398437,
+      7.956511688232422,
+      10.248191833496094
+    ],
+    "dense-64": [
+      8.196902465820312,
+      8.193619537353516,
+      8.256761932373047,
+      8.404857635498047,
+      8.254105377197266,
+      5.953100967407226,
+      6.10975341796875,
+      5.9512382507324215,
+      8.250393676757813
+    ],
+    "dense-128": [
+      7.485395050048828,
+      7.4731903076171875,
+      7.501773071289063,
+      7.5211326599121096,
+      7.5321533203125,
+      6.053952026367187,
+      6.126355361938477,
+      6.214611053466797,
+      7.5232704162597654
+    ],
+    "dense-256": [
+      7.36561279296875,
+      7.241062164306641,
+      7.268761444091797,
+      7.276614379882813,
+      7.259117126464844,
+      6.06115837097168,
+      6.059577560424804,
+      7.026080322265625,
+      7.243936157226562
+    ],
+    "packed-64": [
+      7.463001251220703,
+      7.363488006591797,
+      7.409587097167969,
+      7.436198425292969,
+      7.4722434997558596,
+      5.2190910339355465,
+      4.893510437011718,
+      7.4227134704589846,
+      7.4403839111328125
+    ],
+    "packed-128": [
+      6.801606750488281,
+      6.734764862060547,
+      6.824678039550781,
+      6.844793701171875,
+      6.711456298828125,
+      6.859731292724609,
+      5.048479843139648,
+      6.654515075683594,
+      6.671923065185547
+    ],
+    "packed-256": [
+      6.527967834472657,
+      6.55962905883789,
+      6.53521957397461,
+      6.519417572021484,
+      6.527385711669922,
+      6.696755218505859,
+      4.886278533935547,
+      6.5533500671386715,
+      6.543443298339843
+    ]
+  }
+}

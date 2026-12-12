@@ -1,0 +1,99 @@
+\begin{figure}[tbp]
+\centering
+\definecolor{rcnavy}{HTML}{233E55}%
+\definecolor{rcteald}{HTML}{087F80}%
+\definecolor{rcteall}{HTML}{74B7B4}%
+\definecolor{rcorange}{HTML}{AD5919}%
+\definecolor{rctext}{HTML}{263C4B}%
+\definecolor{rcedge}{HTML}{88969E}%
+\begin{tikzpicture}
+\begin{axis}[
+  name=panelA,
+  width=0.47\linewidth,
+  height=4.8cm,
+  xmode=log,
+  ymode=log,
+  xmin=90, xmax=1700000,
+  ymin=0.14, ymax=280,
+  xtick={125,1000,10000,100000,1000000},
+  xticklabels={$125$,$10^3$,$10^4$,$10^5$,$10^6$},
+  ytick={0.2,1,10,100},
+  yticklabels={0.2,1,10,100},
+  xmajorgrids=true,
+  ymajorgrids=true,
+  grid style={rcedge!25},
+  axis x line*=bottom,
+  axis y line*=left,
+  axis line style={rcedge},
+  tick label style={font=\scriptsize,color=rctext},
+  xlabel={Mesh dimension $N=m^3$},
+  ylabel={Runtime (s)},
+  xlabel style={font=\footnotesize,color=rctext},
+  ylabel style={font=\footnotesize,color=rctext},
+  title={(a) \texttt{Heat3D} GPU vs.\ 20-core CPU},
+  title style={font=\small\bfseries,color=rctext,at={(0,1.02)},anchor=south west},
+  legend pos=north west,
+  legend style={draw=none,fill=none,font=\scriptsize,text=rctext,cells={anchor=west},row sep=-1pt},
+  legend image post style={scale=0.8},
+  clip=true,
+]
+\addplot[rcnavy,thick,mark=square*,mark options={fill=rcnavy,scale=0.6}] coordinates {
+  (125,0.596) (1000,0.604) (8000,1.251) (125000,8.864) (1000000,117.099)
+};
+\addlegendentry{CPU two-sided}
+\addplot[rcteald,very thick,mark=*,mark options={fill=rcteald,scale=0.65}] coordinates {
+  (125,0.226) (1000,0.578) (8000,1.191) (125000,3.636) (1000000,52.931)
+};
+\addlegendentry{GPU two-sided}
+\addplot[rcteall,thick,densely dashed,mark=triangle*,mark options={fill=rcteall,scale=0.68}] coordinates {
+  (125,0.221) (1000,0.570) (8000,1.167) (125000,3.296) (1000000,28.672)
+};
+\addlegendentry{GPU upper-only}
+\addplot[rcorange,only marks,mark=diamond*,mark options={fill=rcorange,scale=0.85}] coordinates {
+  (1000000,135.322) (1000000,62.622) (1000000,33.795)
+};
+\addlegendentry{\texttt{HETERO100}}
+\end{axis}
+
+\begin{axis}[
+  name=panelB,
+  at={(panelA.south east)},
+  xshift=1.55cm,
+  width=0.45\linewidth,
+  height=4.8cm,
+  ybar,
+  bar width=14pt,
+  bar shift=0pt,
+  ymin=0, ymax=315,
+  xmin=0.4, xmax=5.6,
+  xtick={1,2,3,4,5},
+  xticklabels={Ours,Stm~2\\[-2pt]def,Stm~2\\[-2pt]snd,\texttt{mcsta}\\[-2pt]def,\texttt{mcsta}\\[-2pt]snd},
+  xticklabel style={font=\scriptsize,color=rctext,align=center},
+  ytick={0,60,120,180,240,300},
+  ymajorgrids=true,
+  grid style={rcedge!25},
+  axis x line*=bottom,
+  axis y line*=left,
+  axis line style={rcedge},
+  tick label style={font=\scriptsize,color=rctext},
+  ylabel={Mean PAR-2 (s)},
+  ylabel style={font=\footnotesize,color=rctext},
+  title={(b) 33-case PAR-2 \& exactness},
+  title style={font=\small\bfseries,color=rctext,at={(0,1.02)},anchor=south west},
+  clip=false,
+]
+\addplot[rcteald,fill=rcteald] coordinates {
+  (1,14.04)
+};
+\addplot[rcnavy!80,fill=rcnavy!80] coordinates {
+  (2,97.59) (3,138.71) (4,220.14) (5,241.91)
+};
+\node[font=\tiny,color=rctext,anchor=south,align=center] at (axis cs:1,14.04) {24/24\\[-1pt]14.0s};
+\node[font=\tiny,color=rctext,anchor=south,align=center] at (axis cs:2,97.59) {14/20\\[-1pt]97.6s};
+\node[font=\tiny,color=rctext,anchor=south,align=center] at (axis cs:3,138.71) {13/18\\[-1pt]138.7s};
+\node[font=\tiny,color=rctext,anchor=south,align=center] at (axis cs:4,220.14) {8/12\\[-1pt]220.1s};
+\node[font=\tiny,color=rctext,anchor=south,align=center] at (axis cs:5,241.91) {8/10\\[-1pt]241.9s};
+\end{axis}
+\end{tikzpicture}
+\caption{Physical ODE scaling and aggregate shootout penalty. Left: \texttt{HEAT01}--\texttt{HEAT05} ($N\in[125,10^6]$) and heterogeneous $10^6$-state \texttt{HETERO100} live measurements comparing directed-rounded CUDA routines against 20-thread OpenMP CPU passes. Right: mean PAR-2 score ($360\text{ s}$ penalty per non-\texttt{OK} run) across all $33$ shootout cases annotated with exact-check pass rates.}\label{fig:heat3d-par2}
+\end{figure}

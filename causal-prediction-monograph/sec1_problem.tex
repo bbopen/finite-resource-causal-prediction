@@ -1,0 +1,101 @@
+\section{The Prediction Problem and Structural Resources}\label{sec:problem}\label{sec:intro}
+
+Consider the scalar relaxation recurrence (RC) $x_t(a)=a x_{t-1}(a)+(1-a)u_t$ ($x_0=0$, $u_t\in\{0,1\}$) whose retention coefficient $a$ remains constant along a run while lying anywhere in $[\ell,h]\subset(0,1)$. Even given complete access to the past stream $w\in\{0,1\}^*$, parametric ambiguity imposes an irreducible error floor $D/2=\frac{1}{2}\max_{k\ge 1}(h^k-\ell^k)$. What changes, as excess error slack $\delta=e-D/2\downarrow 0$, when the predictor keeps only a finite buffer or finite persistent state and varies whether it sees the external tick count? Storing a sliding window requires $M(\delta)=\Theta_{\ell,h}(\ln(1/\delta))$ bits; summarizing arbitrarily old prefixes autonomously still requires $\Theta_{\ell,h}(M(\delta))$ states ($\Theta(\log\ln(1/\delta))$ persistent bits); exposing exact time~$t$ reduces the state count to $L(\delta)=\Theta_{\ell,h}(\log\ln(1/\delta))$ states ($\Theta(\log\log\ln(1/\delta))$ bits).
+
+This monograph characterizes when such resource collapses succeed and when they fail across causal streams, spatial fields, interconnected networks, and continuous-time quantitative verification. Three structural questions organize the main development (Figure~\ref{fig:architecture}):
+\begin{enumerate}
+\item \emph{Which histories can share a checkpoint?} Exact state equivalence reduces sequential compression to valid-answer intervals $J_e(w)$, transition-closed covers, and shift-aligned packing (Section~\ref{sec:labels}).
+\item \emph{How many labels does each information interface require?} Moving between sliding windows, autonomous registers, periodic clocks, randomized sketches, continuous inputs $[0,1]^*$, and composite wires creates sharp quantitative thresholds governed by filter overlap, layered ROBP collisions, and extremal rays (Sections~\ref{sec:positive-filters}--\ref{sec:interfaces}).
+\item \emph{How does a local error enclosure propagate to a requested observable?} One discrete positive-adjoint inequality carries local tolerances to sparse terminal reads, coupled networks, and continuous-time uniformized PDEs under directed IEEE-754 rounding (Sections~\ref{sec:sensing-adjoint}--\ref{sec:operators}).
+\end{enumerate}
+
+\input{figures/architecture_figure}
+
+\subsection{Formal resource model and complexity regimes}\label{sec:model-defs}
+
+Let $\mathcal{U}$ be an input alphabet (either discrete, such as $\{0,1\}$, or bounded real $[0,1]$), and let $\mathcal{U}^*$ denote finite chronological input words $w=u_1\cdots u_t$ of length $|w|=t\ge 0$, with most recent symbol~$u_t$. A parameterized causal family indexes each hidden parameter $\theta\in\Theta$ with exact response $F(w,\theta)\in\mathcal{Y}$ in a metric space $(\mathcal{Y},d)$ (usually $(\mathbb{R},|\cdot|)$ or $(\mathbb{R}^N,\|\cdot\|_\infty)$). Along each run, $\theta$ stays constant; stochastic process noise and online parameter drift lie outside the present formulation. The \emph{feasible output set} after reading~$w$ is
+\begin{equation}
+Y(w) = \{F(w,\theta) : \theta\in\Theta\} \subseteq \mathcal{Y}\,,
+\label{eq:feasible-set}
+\end{equation}
+with diameter of information $D=\sup_w\operatorname{diam}Y(w)$. Assume $\Theta\ne\varnothing$ and $D<\infty$. The full-history minimax error and the additive slack are
+\begin{equation}
+ E_\infty=\sup_w\inf_{y\in\mathcal Y}\sup_{z\in Y(w)}d(y,z),
+ \qquad \delta=e-E_\infty .
+ \label{eq:full-history-radius}
+\end{equation}
+The triangle inequality gives $E_\infty\ge D/2$. For every $\delta>0$ one can select a valid answer separately for each history. At $\delta=0$ this requires a point within $E_\infty$ of every member of each fiber. In $\mathbb R$ and in $\mathbb R^N$ with the supremum norm, coordinatewise midpoints of the bounding intervals attain $E_\infty=D/2$. For known dynamics $E_\infty=0$.
+
+\begin{definition}[Finite-state checkpoint and compression models]\label{def:checkpoint-models}
+Let $\mathcal{C}$ be an external time alphabet with sequence $c\colon\mathbb{N}\to\mathcal{C}$. A deterministic \emph{checkpoint machine} $A=(S,s_0,\tau,g)$ consists of a finite persistent state set $S$ ($|S|=K$), initial state $s_0\in S$, transition map $\tau\colon\mathcal{C}\times S\times\mathcal{U}\to S$, and decoder $g\colon\mathcal{C}\times S\to\mathcal{Y}$. Reading $w=u_1\cdots u_t$ updates $s_k=\tau(c(k-1),s_{k-1},u_k)$ ($1\le k\le t$) and outputs $g(c(t),s_t)$. Five primary resource models follow:
+\begin{enumerate}
+\item \emph{Autonomous checkpoint}: $\mathcal{C}=\{()\}$ is trivial (time-invariant update and readout), with persistent width $B=\lceil\log_2 K\rceil$ bits.
+\item \emph{$P$-periodic checkpoint}: for integer period $P\ge 1$, $\mathcal{C}=\mathbb{Z}/P\mathbb{Z}$ with $c(t)=t\bmod P$, counting only persistent cardinality $|S|=K$.
+\item \emph{Clocked checkpoint}: $\mathcal{C}=\mathbb{N}$ with $c(t)=t$, counting a common persistent state set cardinality $|S|=K$ across all layers~$t\ge 0$. Unrolling to horizon~$T$ yields a width-$K$, length-$T$ deterministic layered read-once branching program (ROBP) reading $u_1,\dots,u_T$ forward in time.
+\item \emph{Offline report}: a non-causal encoder $\mathrm{enc}\colon\mathcal{U}^*\to\{1,\dots,K\}$ paired with an untimed decoder $\mathrm{dec}\colon\{1,\dots,K\}\to\mathcal{Y}$ or a timed decoder $\mathrm{dec}\colon\mathbb{N}\times\{1,\dots,K\}\to\mathcal{Y}$ observing $|w|$, without transition closure between prefixes.
+\item \emph{Sliding window}: a length-$m$ buffer decoder $d\colon\mathbb{N}\times\mathcal{U}^m\to\mathcal{Y}$ observing only the trailing $m$ input symbols (zero-padded for $|w|<m$) and exact time~$|w|$.
+\end{enumerate}
+An \emph{$N$-unit joint autonomous checkpoint} reads vectors in $\mathcal{U}^N$ per tick using one shared state set~$S$ to meet error $e$ coordinatewise. Lower bounds allow arbitrary between-tick computation in $\tau$ and~$g$; constructive realizations (Appendix~\ref{app:decoders} and Section~\ref{sec:sensing-adjoint}) account separately for persistent state bits, immutable lookup tables, temporary workspace, external clocks, and step latency.
+\end{definition}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}%
+>{\raggedright\arraybackslash}p{.19\linewidth}%
+>{\raggedright\arraybackslash}p{.57\linewidth}%
+>{\raggedright\arraybackslash}p{.18\linewidth}@{}}
+\toprule
+Symbol & Role and definition & Scope \\
+\midrule
+$w\in\mathcal{U}^*$, $Y(w)$ & Chronological input word ($|w|=t$) and feasible output set $\{F(w,\theta):\theta\in\Theta\}$ & \S\ref{sec:model-defs} \\
+$D$, $E_\infty$, $\delta$ & Diameter of information, full-history minimax error, and slack $e-E_\infty$ (scalar case $e-D/2$) & \S\ref{sec:model-defs}, \S\ref{sec:filter-overlap} \\
+$J_e(w)$ & Valid-answer set $\bigcap_{y\in Y(w)}\overline{B}(y,e)$ compatible with history~$w$ & \S\ref{sec:valid-answers-covers} \\
+$K$, $P$ & Persistent state/label count ($K_{\mathrm{tr}}$ or $K$ for Poisson truncation in \S\ref{sec:operators}); clock period (\S\ref{sec:problem}, \S\ref{sec:rc-powerlaw}, \S\ref{sec:shared-accounting}) or substochastic operator (\S\ref{sec:sensing-adjoint}--\ref{sec:operators}) & Global \\
+$M(\delta)$, $L(\delta)$ & Exponential RC scales $M(\delta)=\max(1,\lceil-\ln\delta\rceil)$ and $L(\delta)=1+\lfloor\log_2 M(\delta)\rfloor$ & \S\ref{sec:rc-frontier} \\
+$H$, $R(p)$ & Horizon cutoff ($H\asymp\delta^{-1/b}$ for power laws) and payment-to-tail ratio $w_a(p)/S_b(p)$ & \S\ref{sec:single-crossing}--\ref{sec:powerlaw-frontier} \\
+$D_{\mathrm{sh}}$, $r$ & Screened shunt diagonal $\operatorname{diag}(\mathbf{1}-P\mathbf{1})$ and nonnegative adjoint residual $c+P^\top v-v$ & \S\ref{sec:master-adjoint}--\ref{sec:spatial-sensing} \\
+\bottomrule
+\end{tabular}
+\caption{Core notation conventions across the monograph.}\label{tab:notation}
+\end{table}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}%
+>{\raggedright\arraybackslash}p{.15\linewidth}%
+>{\raggedright\arraybackslash}p{.22\linewidth}%
+>{\raggedright\arraybackslash}p{.33\linewidth}%
+>{\raggedright\arraybackslash}p{.22\linewidth}@{}}
+\toprule
+Section & Domain & Principal tight law & Primary Lean / Python \\
+\midrule
+\S\ref{sec:labels} & Equiv., piercing, $D=0$ & Valid answers $J_e$; \texttt{hshift}; closed covers; $M-r+1$; $E_K=\frac{1-r}{2(1-r^K)}$; $2^k$ RC & \texttt{CausalCore}, \texttt{Terminal}, SMT \\
+\S\ref{sec:positive-filters} & Positive \& single-crossing & Filter overlap; ROBP collision; $R(p)=w_a(p)/S_b(p)$ classification & \texttt{FilterDiameter}, \texttt{LayerCollision}, \texttt{KernelCore}, \texttt{GeneralKernel} \\
+\S\ref{sec:rc-powerlaw} & RC \& Power-Law ($D>0$) & RC $\Theta(M)$ vs.\ $\Theta(L)$; $\lfloor M/P\rfloor+L$; $ML^{N-1}$; PL $\Theta(\log\log(1/\delta))$ vs.\ $M^{1-(b-a)}$ & \texttt{RCFull}, \texttt{RCProduct}, \texttt{PowerLawFilter}, \texttt{*.py} \\
+\S\ref{sec:interfaces} & Interfaces \& Cascades & Morris/$\max$-Geom; public stopping with reset; $[0,1]^*$ $\Omega(1/\delta)$; joint vs.\ wire & \texttt{Randomized*}, \texttt{ExtremalGeometry}, \texttt{CompositionalNetwork} \\
+\S\ref{sec:sensing-adjoint} & Sensing, adjoints, costs & $E^*(C,K)=\Delta+W-V_C+V_C/K$; positive adjoint; $2^{40}$ local $22$ reads; $N\ge 2$ & \texttt{CompositionalNetwork}, \texttt{Terminal}, \texttt{ComputableDecoders} \\
+\S\ref{sec:operators} & Continuous-time PDEs & Uniformized box duality; unimodal Poisson peaks; \texttt{FloatLib}/\texttt{MulTree}/\texttt{LeanCert} & \texttt{PositiveAdjointODE}, \texttt{IEEE754Directed}, \texttt{PoissonTaylorCert} \\
+\S\ref{sec:signed-pruning} & Signed \& GPU selection & Block-power adjoints; oscillatory $\Theta(L_\delta)/\Theta(L_\delta^2)/\Theta(\delta^{-d})$; exact top-$k$ $\mathrm{INT8}$/block-max ($+13.0\%$ SGLang, $-0.43\text{ GiB}$) \& packing boundaries & \texttt{verify\_\allowbreak signed\_\allowbreak operators.py}, \texttt{exact-lm-head}, \texttt{qwen4\_*} \\
+\S\ref{sec:evidence-scope} & Live runs, scope, open & $10^6$-dim \texttt{Heat3D} ($2.21\times$ GPU); $51/51$ QVBS/CME; $33/33$ shootout; 7 open & \texttt{heat3d\_gpu}, \texttt{qvbs\_engine}, \texttt{sota\_bench.py} \\
+Apps.~A--E & Full proofs \& tables & Similarities, LTI, $\mathbb{Q}$ tables, cones, BitFSAI, Bellman/LRA/CME, 33-row eval, index & \texttt{Monotone\allowbreak FixpointVerify}, SMT, \texttt{appendix} tables \\
+\bottomrule
+\end{tabular}
+\caption{Overview of the reduced main argument (Sections~\ref{sec:problem}--\ref{sec:evidence-scope}) and self-contained technical appendices (Appendices~\ref{app:temporal}--\ref{app:eval-correspondence}).}\label{tab:roadmap}
+\end{table}
+
+\subsection{Related literature and guide to the monograph}\label{sec:problem-lit-org}
+
+Our framework connects minimax optimal recovery and set-membership system identification~\cite{bakhvalov,ettehad,milanesetempo,milanesevicino}---where $E_\infty$ is the full-history radius of information---with bounded-memory sequential state theory. Rather than stochastic causal states ($\varepsilon$-machines~\cite{crutchfieldyoung1989,shalizi,bialek2001}) or Nerode right congruence~\cite{nerode}, set-valued parameter uncertainty produces non-transitive future compatibility~\cite{paull} and overlapping closed covers (Section~\ref{sec:labels}), connecting finite-resource state tracking~\cite{merrill2024,wolfram2002,wolfram2020,tarraf,boker,sector,liberzon,nair2007} to exact dynamical dimensions~\cite{hutchinson,kalman}. Across temporal filters (Sections~\ref{sec:positive-filters}--\ref{sec:rc-powerlaw}), worst-case unknown-rate decay contrasts with stochastic finite-memory testing~\cite{hellmancover1970,hellmancover1971,berg2024,berg2025} and known-weight sliding histograms~\cite{datar,cohenstrauss,bravermanlangullahzhou}. When changing observer interfaces (Section~\ref{sec:interfaces}), oblivious randomized savings build on approximate counting and streaming sketches~\cite{morris1978,flajoletmartin1985,nelsonyu} and the Morris stopping example illustrates the distinction between fixed-time and simultaneous accuracy in adversarial streaming~\cite{woodruffzhou2021,beneliezer2022}.
+
+In spatial and networked prediction (Section~\ref{sec:sensing-adjoint} and Appendix~\ref{app:spatial-spectral}), exact minimax decoding links interval piercing~\cite{piercing}, weighted quadrature~\cite{curbera}, local graph push vectors~\cite{andersen}, goal-oriented residual estimation~\cite{becker}, and factorized sparse approximate inverses~\cite{kolotilina,bitfsai}. Finally, lifting positive-adjoint transport to continuous-time Metzler systems, MDPs, and CMEs (Section~\ref{sec:operators} and Appendix~\ref{app:operators-numerics}) intersects probabilistic model checking~\cite{puterman1994,baierkatoen2008,foxglynn1988,meyntweedie1993}, interval and optimistic value iteration~\cite{haddadmonmege2018,hartmannskaminski2020}, BRTDP and dead-end planning~\cite{mcmahan2005,meggendorfer2024,cimatti1998,steinmetz2016,chatterjee2025}, stationary/Lyapunov enclosures~\cite{munskykhammash2006,gupta2014,kuntz2019,baharikordabad2026}, GPU tensor solvers and Anderson acceleration~\cite{mathiesen2024,li2026,walkerni2011}, standard QVBS/QComp/ARCH-COMP comparators~\cite{hartmanns2019qvbs,hensel2022,hartmannshermanns2014,budde2021,andriushchenko2025,althoff2024,duflot2006}, and Lean~4 formalizations of IEEE-754 floating-point and kernel interval arithmetic~\cite{kohlen2025,george2026floatlib,radisic2026leancert}.
+
+Sections~\ref{sec:labels}--\ref{sec:signed-pruning} present the minimal mathematical spine cleanly in dependency order; Section~\ref{sec:evidence-scope} summarizes live experimental results, audited Lean/SMT counts, explicit trust boundaries, and seven open problems. Appendices~\ref{app:temporal}--\ref{app:eval-correspondence} provide all auxiliary constructions and proofs (known dynamics, arbitrary-period meshes, power-law regime proofs, computable $\mathbb{Q}$ decoders, space--time cones, mesh dichotomies, convolution sandwiches, BitFSAI sharpness, Bellman/LRA/CME operators, IEEE-754 numerics), complete empirical tables, and claim-by-claim Lean/SMT/Python/CUDA correspondence.
+
+\paragraph{Reader paths.}
+\begin{itemize}
+\item \emph{Streaming, finite-memory, and information-based complexity readers:} Sections~\ref{sec:problem}--\ref{sec:interfaces} and Appendices~\ref{app:temporal}--\ref{app:decoders}.
+\item \emph{Numerical analysis, PDE, and probabilistic verification readers:} Section~\ref{sec:problem}, Sections~\ref{sec:sensing-adjoint}--\ref{sec:evidence-scope}, and Appendices~\ref{app:spatial-spectral}--\ref{app:eval-correspondence}.
+\item \emph{Formal-verification and Lean~4 auditors:} Section~\ref{sec:numerics-bridge}, Section~\ref{sec:verif-corpus}, Appendix~\ref{app:numerics-details}, and the claim-by-claim index in Appendix~\ref{app:claim-correspondence}.
+\end{itemize}

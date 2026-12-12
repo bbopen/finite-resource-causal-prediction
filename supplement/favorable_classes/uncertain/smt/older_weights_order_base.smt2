@@ -1,0 +1,7 @@
+(set-logic QF_NRA)
+(declare-const l Real)
+(declare-const h Real)
+(assert (< 0 l h))
+(assert (<= h (/ 1 2)))
+(assert (<= (* (- 1 h) h) (* (- 1 l) l)))
+(check-sat)

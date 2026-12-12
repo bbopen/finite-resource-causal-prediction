@@ -1,0 +1,118 @@
+{
+  "planned_timed_requests": 54,
+  "recorded_timed_requests": 40,
+  "timed_requests_in_complete_groups": 39,
+  "excluded_incomplete_groups": [
+    {
+      "prompt": "code",
+      "round": 4,
+      "recorded_modes": [
+        "dense"
+      ]
+    }
+  ],
+  "median_tok_s": {
+    "stock": 34.27898622281424,
+    "dense": 32.62033213445072,
+    "packed": 29.054716556433732
+  },
+  "by_prompt": {
+    "count": {
+      "stock": 25.823661912693026,
+      "dense": 27.11018037253738,
+      "packed": 28.70247167819766
+    },
+    "prose": {
+      "stock": 17.16828555270573,
+      "dense": 18.39345057694236,
+      "packed": 18.974900475868257
+    },
+    "code": {
+      "stock": 34.74409344817389,
+      "dense": 37.06342016469324,
+      "packed": 33.78431490423203
+    }
+  },
+  "matched_stock_packed_pairs": 4,
+  "matched_stock_dense_pairs": 5,
+  "matched_stock_pairs_by_prompt": {
+    "count": {
+      "dense": 4,
+      "packed": 4
+    },
+    "prose": {
+      "dense": 0,
+      "packed": 0
+    },
+    "code": {
+      "dense": 1,
+      "packed": 0
+    }
+  },
+  "total_pairs": 13,
+  "distinct_sequences_per_prompt": {
+    "count": 1,
+    "prose": 15,
+    "code": 7
+  },
+  "distinct_sequences_per_prompt_by_mode": {
+    "count": {
+      "stock": 1,
+      "dense": 1,
+      "packed": 1
+    },
+    "prose": {
+      "stock": 5,
+      "dense": 5,
+      "packed": 5
+    },
+    "code": {
+      "stock": 4,
+      "dense": 2,
+      "packed": 4
+    }
+  },
+  "paired_gains": {
+    "dense": {
+      "median": 0.07330071190596654,
+      "min": -0.06659854707034163,
+      "max": 0.21529241210664662,
+      "positive_pairs": 12
+    },
+    "packed": {
+      "median": 0.10915494766778777,
+      "min": -0.1641661323655098,
+      "max": 0.172894180998155,
+      "positive_pairs": 12
+    },
+    "packed_vs_dense": {
+      "median": 0.033529607071116185,
+      "min": -0.2219472190646874,
+      "max": 0.1838941779118437,
+      "positive_pairs": 10
+    }
+  },
+  "mismatch_count": 0,
+  "live_projections": 8550,
+  "live_BF16_values": 105609600,
+  "audit_steps": 285,
+  "ttft_median_ms": {
+    "stock": 72.67782097915187,
+    "dense": 74.1075089899823,
+    "packed": 74.44248703541234
+  },
+  "tok_s_range": {
+    "stock": [
+      12.664902732762767,
+      34.9478051829313
+    ],
+    "dense": [
+      15.391560191195325,
+      37.491968366985965
+    ],
+    "packed": [
+      13.753612414976532,
+      38.7929728215558
+    ]
+  }
+}

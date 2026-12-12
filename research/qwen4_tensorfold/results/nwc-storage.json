@@ -1,0 +1,1296 @@
+{
+  "device": "NVIDIA RTX Spark N1X (6144-core Blackwell RTX GPU)",
+  "nwc_version": 11,
+  "layers": [
+    {
+      "layer": 0,
+      "padded_codes": 25427968,
+      "scale_bytes": 794624,
+      "logical_codes": 25296896,
+      "entropy_bits": 6.639018842543912,
+      "scales_sha256": "10da9698a7c0c0f57d2358cf6f294aa251f0f46d8b2921dcb19abfb6e9525115",
+      "layouts": [
+        {
+          "layout": 0,
+          "payload": {
+            "low": 12648960,
+            "data": 9404896,
+            "bases": 24704,
+            "hdr": 197632,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 1,
+          "payload": {
+            "low": 12648960,
+            "data": 9188704,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 2,
+          "payload": {
+            "low": 22135296,
+            "data": 1532848,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "layer": 1,
+      "padded_codes": 25427968,
+      "scale_bytes": 794624,
+      "logical_codes": 25296896,
+      "entropy_bits": 6.72411178738738,
+      "scales_sha256": "cd0174f3359711bf705a9e3b928f395d0a8bc67ba11a09bddb9c45bd6369ac3b",
+      "layouts": [
+        {
+          "layout": 0,
+          "payload": {
+            "low": 12648960,
+            "data": 9609664,
+            "bases": 24704,
+            "hdr": 197632,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 1,
+          "payload": {
+            "low": 12648960,
+            "data": 9401264,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 2,
+          "payload": {
+            "low": 22135296,
+            "data": 1916584,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "layer": 2,
+      "padded_codes": 25427968,
+      "scale_bytes": 794624,
+      "logical_codes": 25296896,
+      "entropy_bits": 6.626567039118021,
+      "scales_sha256": "bb03ec4bad4bc8b1ea291a967404e7ad88cbf9e3f25f75ebefa7a1cd37edd3eb",
+      "layouts": [
+        {
+          "layout": 0,
+          "payload": {
+            "low": 12648960,
+            "data": 9381112,
+            "bases": 24704,
+            "hdr": 197632,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 1,
+          "payload": {
+            "low": 12648960,
+            "data": 9164016,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 2,
+          "payload": {
+            "low": 22135296,
+            "data": 1491616,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "layer": 4,
+      "padded_codes": 25427968,
+      "scale_bytes": 794624,
+      "logical_codes": 25296896,
+      "entropy_bits": 6.7301167795832875,
+      "scales_sha256": "4d51ac5b295ca5732dc0f0d45c5fff2cc43bf896bd6c1345995c5457b63f973b",
+      "layouts": [
+        {
+          "layout": 0,
+          "payload": {
+            "low": 12648960,
+            "data": 9624752,
+            "bases": 24704,
+            "hdr": 197632,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 1,
+          "payload": {
+            "low": 12648960,
+            "data": 9420096,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 2,
+          "payload": {
+            "low": 22135296,
+            "data": 1923368,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "layer": 5,
+      "padded_codes": 25427968,
+      "scale_bytes": 794624,
+      "logical_codes": 25296896,
+      "entropy_bits": 6.651352793159531,
+      "scales_sha256": "d93e8cb081b82e6a71bb19e86538e66e83cd4df9650bc333abf05e8b5b725c61",
+      "layouts": [
+        {
+          "layout": 0,
+          "payload": {
+            "low": 12648960,
+            "data": 9425224,
+            "bases": 24704,
+            "hdr": 197632,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 1,
+          "payload": {
+            "low": 12648960,
+            "data": 9211760,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 2,
+          "payload": {
+            "low": 22135296,
+            "data": 1584872,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "layer": 6,
+      "padded_codes": 25427968,
+      "scale_bytes": 794624,
+      "logical_codes": 25296896,
+      "entropy_bits": 6.669110173347784,
+      "scales_sha256": "78106db38096a851568f4ed93ebcf332c49ef0df2f0e29945e5a7ff2cc7f7ce9",
+      "layouts": [
+        {
+          "layout": 0,
+          "payload": {
+            "low": 12648960,
+            "data": 9461016,
+            "bases": 24704,
+            "hdr": 197632,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 1,
+          "payload": {
+            "low": 12648960,
+            "data": 9248800,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 2,
+          "payload": {
+            "low": 22135296,
+            "data": 1656472,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "layer": 8,
+      "padded_codes": 25427968,
+      "scale_bytes": 794624,
+      "logical_codes": 25296896,
+      "entropy_bits": 6.649811418374271,
+      "scales_sha256": "9ffc796275a8832f02cfc252037094c805d7aa41e90b5113c62b2704576dad0e",
+      "layouts": [
+        {
+          "layout": 0,
+          "payload": {
+            "low": 12648960,
+            "data": 9419576,
+            "bases": 24704,
+            "hdr": 197632,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 1,
+          "payload": {
+            "low": 12648960,
+            "data": 9204464,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 2,
+          "payload": {
+            "low": 22135296,
+            "data": 1574984,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "layer": 9,
+      "padded_codes": 25427968,
+      "scale_bytes": 794624,
+      "logical_codes": 25296896,
+      "entropy_bits": 6.636803454631791,
+      "scales_sha256": "0907f3860e041804c63274cb21dac5e00bd7d5f5565ad0eacf65fb4b93a623a1",
+      "layouts": [
+        {
+          "layout": 0,
+          "payload": {
+            "low": 12648960,
+            "data": 9393240,
+            "bases": 24704,
+            "hdr": 197632,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 1,
+          "payload": {
+            "low": 12648960,
+            "data": 9176560,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 2,
+          "payload": {
+            "low": 22135296,
+            "data": 1527120,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "layer": 10,
+      "padded_codes": 25427968,
+      "scale_bytes": 794624,
+      "logical_codes": 25296896,
+      "entropy_bits": 6.636173071843951,
+      "scales_sha256": "91fac867f68c4620d7c15f92e22a99071b0a678fc159db6760d8367f2f3b2438",
+      "layouts": [
+        {
+          "layout": 0,
+          "payload": {
+            "low": 12648960,
+            "data": 9395368,
+            "bases": 24704,
+            "hdr": 197632,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 1,
+          "payload": {
+            "low": 12648960,
+            "data": 9179648,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 2,
+          "payload": {
+            "low": 22135296,
+            "data": 1527608,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "layer": 12,
+      "padded_codes": 25427968,
+      "scale_bytes": 794624,
+      "logical_codes": 25296896,
+      "entropy_bits": 6.638774506216703,
+      "scales_sha256": "cb6d1a7ab062e26c635d025f795a7125d794ca1682c667e866ddb691023f4997",
+      "layouts": [
+        {
+          "layout": 0,
+          "payload": {
+            "low": 12648960,
+            "data": 9403480,
+            "bases": 24704,
+            "hdr": 197632,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 1,
+          "payload": {
+            "low": 12648960,
+            "data": 9188192,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 2,
+          "payload": {
+            "low": 22135296,
+            "data": 1539496,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "layer": 13,
+      "padded_codes": 25427968,
+      "scale_bytes": 794624,
+      "logical_codes": 25296896,
+      "entropy_bits": 6.627831167370883,
+      "scales_sha256": "ac1d260117e7ebacfc6be6e4cad563add6a7359b3310040f3b6165a78c78b4b4",
+      "layouts": [
+        {
+          "layout": 0,
+          "payload": {
+            "low": 12648960,
+            "data": 9384944,
+            "bases": 24704,
+            "hdr": 197632,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 1,
+          "payload": {
+            "low": 12648960,
+            "data": 9167496,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 2,
+          "payload": {
+            "low": 22135296,
+            "data": 1503184,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "layer": 14,
+      "padded_codes": 25427968,
+      "scale_bytes": 794624,
+      "logical_codes": 25296896,
+      "entropy_bits": 6.669452257212756,
+      "scales_sha256": "58787da6dc813f47e497962ed5aa880e4bbafaf764ef4d208f1cbf2b6b8bc284",
+      "layouts": [
+        {
+          "layout": 0,
+          "payload": {
+            "low": 12648960,
+            "data": 9479592,
+            "bases": 24704,
+            "hdr": 197632,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 1,
+          "payload": {
+            "low": 12648960,
+            "data": 9267424,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 2,
+          "payload": {
+            "low": 22135296,
+            "data": 1671944,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "layer": 16,
+      "padded_codes": 25427968,
+      "scale_bytes": 794624,
+      "logical_codes": 25296896,
+      "entropy_bits": 6.697145234927171,
+      "scales_sha256": "1175d4f2d024b26d3e12c0d3f4b1da7eaf92cd2cf96f04c365ebe7875f13ad5b",
+      "layouts": [
+        {
+          "layout": 0,
+          "payload": {
+            "low": 12648960,
+            "data": 9540520,
+            "bases": 24704,
+            "hdr": 197632,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 1,
+          "payload": {
+            "low": 12648960,
+            "data": 9331232,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 2,
+          "payload": {
+            "low": 22135296,
+            "data": 1779368,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "layer": 17,
+      "padded_codes": 25427968,
+      "scale_bytes": 794624,
+      "logical_codes": 25296896,
+      "entropy_bits": 6.697768486452735,
+      "scales_sha256": "53e95d023dd0a555f2e94fbad189af34d82511f4b5a2648d91cacd86a51bf4fc",
+      "layouts": [
+        {
+          "layout": 0,
+          "payload": {
+            "low": 12648960,
+            "data": 9546776,
+            "bases": 24704,
+            "hdr": 197632,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 1,
+          "payload": {
+            "low": 12648960,
+            "data": 9336600,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 2,
+          "payload": {
+            "low": 22135296,
+            "data": 1795664,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "layer": 18,
+      "padded_codes": 25427968,
+      "scale_bytes": 794624,
+      "logical_codes": 25296896,
+      "entropy_bits": 6.664034704339185,
+      "scales_sha256": "658df64e99077465e0090cff2c19497ececd712c89a03e68b398185aadcef847",
+      "layouts": [
+        {
+          "layout": 0,
+          "payload": {
+            "low": 12648960,
+            "data": 9468560,
+            "bases": 24704,
+            "hdr": 197632,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 1,
+          "payload": {
+            "low": 12648960,
+            "data": 9256624,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 2,
+          "payload": {
+            "low": 22135296,
+            "data": 1656568,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "layer": 20,
+      "padded_codes": 25427968,
+      "scale_bytes": 794624,
+      "logical_codes": 25296896,
+      "entropy_bits": 6.668877872944771,
+      "scales_sha256": "7a083aefdff257081f71f151c24be20438f77721f70b20d83a3a025a2ff67c42",
+      "layouts": [
+        {
+          "layout": 0,
+          "payload": {
+            "low": 12648960,
+            "data": 9473432,
+            "bases": 24704,
+            "hdr": 197632,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 1,
+          "payload": {
+            "low": 12648960,
+            "data": 9262784,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 2,
+          "payload": {
+            "low": 22135296,
+            "data": 1658400,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "layer": 21,
+      "padded_codes": 25427968,
+      "scale_bytes": 794624,
+      "logical_codes": 25296896,
+      "entropy_bits": 6.676907677148152,
+      "scales_sha256": "ef154be09ce173582f28c0a9abcba822e1ada742c76583cbc4ab87401bc6b2b0",
+      "layouts": [
+        {
+          "layout": 0,
+          "payload": {
+            "low": 12648960,
+            "data": 9490784,
+            "bases": 24704,
+            "hdr": 197632,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 1,
+          "payload": {
+            "low": 12648960,
+            "data": 9279728,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 2,
+          "payload": {
+            "low": 22135296,
+            "data": 1699568,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "layer": 22,
+      "padded_codes": 25427968,
+      "scale_bytes": 794624,
+      "logical_codes": 25296896,
+      "entropy_bits": 6.681168853764871,
+      "scales_sha256": "5754f050929b9426edf9bdb5550b84c482c08049db2d0ff4b626610e39a82b15",
+      "layouts": [
+        {
+          "layout": 0,
+          "payload": {
+            "low": 12648960,
+            "data": 9503320,
+            "bases": 24704,
+            "hdr": 197632,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 1,
+          "payload": {
+            "low": 12648960,
+            "data": 9293064,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 2,
+          "payload": {
+            "low": 22135296,
+            "data": 1716168,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "layer": 24,
+      "padded_codes": 25427968,
+      "scale_bytes": 794624,
+      "logical_codes": 25296896,
+      "entropy_bits": 6.714092369699744,
+      "scales_sha256": "da3829a78298a2c48c66500dfdbe2829edef140b816898c77194ffda47683adc",
+      "layouts": [
+        {
+          "layout": 0,
+          "payload": {
+            "low": 12648960,
+            "data": 9586408,
+            "bases": 24704,
+            "hdr": 197632,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 1,
+          "payload": {
+            "low": 12648960,
+            "data": 9380176,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 2,
+          "payload": {
+            "low": 22135296,
+            "data": 1853632,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "layer": 25,
+      "padded_codes": 25427968,
+      "scale_bytes": 794624,
+      "logical_codes": 25296896,
+      "entropy_bits": 6.680470402587033,
+      "scales_sha256": "31ff28f6636cea2325452e29576489e2d044a2c7be2554e548d6dd73c6369880",
+      "layouts": [
+        {
+          "layout": 0,
+          "payload": {
+            "low": 12648960,
+            "data": 9506752,
+            "bases": 24704,
+            "hdr": 197632,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 1,
+          "payload": {
+            "low": 12648960,
+            "data": 9297368,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 2,
+          "payload": {
+            "low": 22135296,
+            "data": 1720568,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "layer": 26,
+      "padded_codes": 25427968,
+      "scale_bytes": 794624,
+      "logical_codes": 25296896,
+      "entropy_bits": 6.645048189845526,
+      "scales_sha256": "0d7797c0f941b29f96bde71fc6e2eb7c8c96ce4e56a85b9403b65a1e230b9053",
+      "layouts": [
+        {
+          "layout": 0,
+          "payload": {
+            "low": 12648960,
+            "data": 9420656,
+            "bases": 24704,
+            "hdr": 197632,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 1,
+          "payload": {
+            "low": 12648960,
+            "data": 9205632,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 2,
+          "payload": {
+            "low": 22135296,
+            "data": 1571520,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "layer": 28,
+      "padded_codes": 25427968,
+      "scale_bytes": 794624,
+      "logical_codes": 25296896,
+      "entropy_bits": 6.654422928273999,
+      "scales_sha256": "7211698792be143024b1b95e68ef2bfab79b1681cca61200753fda02e9de8e26",
+      "layouts": [
+        {
+          "layout": 0,
+          "payload": {
+            "low": 12648960,
+            "data": 9437576,
+            "bases": 24704,
+            "hdr": 197632,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 1,
+          "payload": {
+            "low": 12648960,
+            "data": 9223848,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 2,
+          "payload": {
+            "low": 22135296,
+            "data": 1608968,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "layer": 29,
+      "padded_codes": 25427968,
+      "scale_bytes": 794624,
+      "logical_codes": 25296896,
+      "entropy_bits": 6.646140911550404,
+      "scales_sha256": "19dfdb703da1d6ee886e38644d650e80a7d8fbcf64627f7bbc18d86ca086cfd5",
+      "layouts": [
+        {
+          "layout": 0,
+          "payload": {
+            "low": 12648960,
+            "data": 9424344,
+            "bases": 24704,
+            "hdr": 197632,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 1,
+          "payload": {
+            "low": 12648960,
+            "data": 9209208,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 2,
+          "payload": {
+            "low": 22135296,
+            "data": 1570952,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "layer": 30,
+      "padded_codes": 25427968,
+      "scale_bytes": 794624,
+      "logical_codes": 25296896,
+      "entropy_bits": 6.720847100658254,
+      "scales_sha256": "1e4f00ea3deaff5f26fb06902780a9bef8ce7531f279b20f846898a304246c84",
+      "layouts": [
+        {
+          "layout": 0,
+          "payload": {
+            "low": 12648960,
+            "data": 9614392,
+            "bases": 24704,
+            "hdr": 197632,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 1,
+          "payload": {
+            "low": 12648960,
+            "data": 9404376,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 2,
+          "payload": {
+            "low": 22135296,
+            "data": 1895992,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "layer": 32,
+      "padded_codes": 25427968,
+      "scale_bytes": 794624,
+      "logical_codes": 25296896,
+      "entropy_bits": 6.727520250742757,
+      "scales_sha256": "e66ed561bb6ca47f9d4c75905e77d953c659b7b816c6bb55c1bf356b4e885860",
+      "layouts": [
+        {
+          "layout": 0,
+          "payload": {
+            "low": 12648960,
+            "data": 9626552,
+            "bases": 24704,
+            "hdr": 197632,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 1,
+          "payload": {
+            "low": 12648960,
+            "data": 9419040,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 2,
+          "payload": {
+            "low": 22135296,
+            "data": 1929888,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "layer": 33,
+      "padded_codes": 25427968,
+      "scale_bytes": 794624,
+      "logical_codes": 25296896,
+      "entropy_bits": 6.6425132982526875,
+      "scales_sha256": "d033ec036cc9c6e96d8701df301c26a11a85f0f53a17bad18c33c9b8159dc120",
+      "layouts": [
+        {
+          "layout": 0,
+          "payload": {
+            "low": 12648960,
+            "data": 9416448,
+            "bases": 24704,
+            "hdr": 197632,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 1,
+          "payload": {
+            "low": 12648960,
+            "data": 9202832,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 2,
+          "payload": {
+            "low": 22135296,
+            "data": 1554704,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "layer": 34,
+      "padded_codes": 25427968,
+      "scale_bytes": 794624,
+      "logical_codes": 25296896,
+      "entropy_bits": 6.717732429140007,
+      "scales_sha256": "77bc16bdac2b80ceb0d80be4c3011e8c1987849d72a284c7b6dc819b7fefde4e",
+      "layouts": [
+        {
+          "layout": 0,
+          "payload": {
+            "low": 12648960,
+            "data": 9593624,
+            "bases": 24704,
+            "hdr": 197632,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 1,
+          "payload": {
+            "low": 12648960,
+            "data": 9388760,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 2,
+          "payload": {
+            "low": 22135296,
+            "data": 1885040,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "layer": 36,
+      "padded_codes": 25427968,
+      "scale_bytes": 794624,
+      "logical_codes": 25296896,
+      "entropy_bits": 6.740846991243447,
+      "scales_sha256": "d93847aa61ff13bc47904b91a069b738102272d817150223c17c39c3c587ac3c",
+      "layouts": [
+        {
+          "layout": 0,
+          "payload": {
+            "low": 12648960,
+            "data": 9670808,
+            "bases": 24704,
+            "hdr": 197632,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 1,
+          "payload": {
+            "low": 12648960,
+            "data": 9460456,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 2,
+          "payload": {
+            "low": 22135296,
+            "data": 1990832,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "layer": 37,
+      "padded_codes": 25427968,
+      "scale_bytes": 794624,
+      "logical_codes": 25296896,
+      "entropy_bits": 6.682085459103703,
+      "scales_sha256": "b5c0be3d793cd53f509b1d0e84ac5084de083e322c1e8ce0c4a57fccb6692413",
+      "layouts": [
+        {
+          "layout": 0,
+          "payload": {
+            "low": 12648960,
+            "data": 9506024,
+            "bases": 24704,
+            "hdr": 197632,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 1,
+          "payload": {
+            "low": 12648960,
+            "data": 9296528,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 2,
+          "payload": {
+            "low": 22135296,
+            "data": 1725720,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "layer": 38,
+      "padded_codes": 25427968,
+      "scale_bytes": 794624,
+      "logical_codes": 25296896,
+      "entropy_bits": 6.764439725668482,
+      "scales_sha256": "c925b49e3c2b583ab9b0767443b2ab27e6bc859f0d449fd157c11fbc97583819",
+      "layouts": [
+        {
+          "layout": 0,
+          "payload": {
+            "low": 12648960,
+            "data": 9740088,
+            "bases": 24704,
+            "hdr": 197632,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 1,
+          "payload": {
+            "low": 12648960,
+            "data": 9538104,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        },
+        {
+          "layout": 2,
+          "payload": {
+            "low": 22135296,
+            "data": 2131312,
+            "bases": 12352,
+            "hdr": 98816,
+            "lut": 16384
+          },
+          "mismatches": 0
+        }
+      ]
+    }
+  ]
+}

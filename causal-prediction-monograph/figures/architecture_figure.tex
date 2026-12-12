@@ -1,0 +1,51 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[
+  stagebox/.style={
+    draw=#1, line width=1pt, rounded corners=3pt, fill=rcbg,
+    text width=3.32cm, minimum height=2.2cm, align=left,
+    font=\scriptsize, inner sep=4.5pt, text=rctext
+  },
+  stagearrow/.style={-{Stealth[length=5pt,width=4pt]}, line width=1pt, color=rctext},
+  groupbar/.style={draw=rcedge, dashed, line width=0.7pt, rounded corners=2pt, inner sep=5pt}
+]
+\node[stagebox=rcnavy] (s1) {%
+  \textbf{\textcolor{rcnavy}{1.\ Equivalence (\S\ref{sec:labels})}}\\[2pt]
+  Valid answers $J_e(w)$\\
+  \texttt{FutureCompat} \& clocks\\
+  Closed covers \& piercing\\
+  Exact labels vs.\ $Y(w)$%
+};
+\node[stagebox=rcteald, right=0.45cm of s1] (s2) {%
+  \textbf{\textcolor{rcteald}{2.\ Filters (\S\ref{sec:positive-filters}--\ref{sec:interfaces})}}\\[2pt]
+  Filter overlap $D$, $e_m^*$\\
+  ROBP collisions, $R(p)$\\
+  RC, power law, Morris\\
+  $[0,1]^*$ rays \& cascades%
+};
+\node[stagebox=rcnavy, right=0.45cm of s2] (s3) {%
+  \textbf{\textcolor{rcnavy}{3.\ Adjoints (\S\ref{sec:sensing-adjoint})}}\\[2pt]
+  $\langle c,e\rangle\!\le\!\langle v,b\rangle\!+\!M\|r\|_1$\\
+  Screened $2^{40}$ sensing\\
+  ($22$ reads, $0$ global solves)\\
+  $N\!\ge\!2$ shared table bits%
+};
+\node[stagebox=rcorange, right=0.45cm of s3] (s4) {%
+  \textbf{\textcolor{rcorange}{4.\ Operators (\S\ref{sec:operators}--\ref{sec:evidence-scope})}}\\[2pt]
+  Uniformized Metzler ODE\\
+  Scalar endpoint bounds\\
+  $10^6$-dim \texttt{Heat3D}, QVBS\\
+  \texttt{FloatLib}/\texttt{LeanCert} GPU%
+};
+
+\draw[stagearrow] (s1.east) -- (s2.west);
+\draw[stagearrow] (s2.east) -- (s3.west);
+\draw[stagearrow] (s3.east) -- (s4.west);
+
+\begin{scope}[on background layer]
+  \node[groupbar, fit=(s1)(s2), label={[font=\scriptsize\itshape, text=rctext]below:{Part I: Worst-case finite-memory compression bounds}}] (g1) {};
+  \node[groupbar, fit=(s3)(s4), label={[font=\scriptsize\itshape, text=rctext]below:{Part II: Positive-adjoint transport \& operator enclosures}}] (g2) {};
+\end{scope}
+\end{tikzpicture}
+\caption{Architecture of the monograph (schematic dependency map). Sections~\ref{sec:labels}--\ref{sec:interfaces} classify finite-checkpoint complexity under parameter ambiguity, randomization, continuous inputs, and component cascades; Sections~\ref{sec:sensing-adjoint}--\ref{sec:evidence-scope} lift nonnegativity and order enclosure to sparse network sensing, uniformized PDEs, and IEEE-754 verified solvers.}\label{fig:architecture}
+\end{figure}

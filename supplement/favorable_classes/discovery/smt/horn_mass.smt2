@@ -1,0 +1,10 @@
+; Any finite sequence of partial pushes of residual mass, variable mass splits.
+(set-logic HORN)
+(declare-rel M (Real Real))
+(declare-rel bad ())
+(declare-var l Real) (declare-var r Real) (declare-var taken Real) (declare-var absorb Real)
+(rule (M 0 1))
+(rule (=> (and (M l r) (<= 0 taken) (<= taken r) (<= 0 absorb) (<= absorb taken))
+          (M (+ l absorb) (- r absorb))))
+(rule (=> (and (M l r) (or (< l 0) (< r 0) (< (+ l r) 1) (> (+ l r) 1))) bad))
+(query bad)

@@ -1,0 +1,173 @@
+diff --git i/TensorFold/zig/src/families/flashnext/ablation.zig w/TensorFold/zig/src/families/flashnext/ablation.zig
+new file mode 100644
+index 0000000..da9c309
+--- /dev/null
++++ w/TensorFold/zig/src/families/flashnext/ablation.zig
+@@ -0,0 +1,23 @@
++const std = @import("std");
++const cuda = @import("cuda");
++var ready = false;
++var modeFn: *const fn () callconv(.c) c_uint = undefined;
++var projFn: *const fn (usize, usize, u64, u64, ?*anyopaque) callconv(.c) c_int = undefined;
++var headFn: *const fn (usize, u64, u64, ?*anyopaque) callconv(.c) c_int = undefined;
++pub fn init() !void {
++    const initFn: *const fn () callconv(.c) void = @ptrCast(@alignCast(std.c.dlsym(null, "q4init") orelse return error.MissingAblation));
++    modeFn = @ptrCast(@alignCast(std.c.dlsym(null, "q4mode") orelse return error.MissingAblation));
++    projFn = @ptrCast(@alignCast(std.c.dlsym(null, "q4project") orelse return error.MissingAblation));
++    headFn = @ptrCast(@alignCast(std.c.dlsym(null, "q4head") orelse return error.MissingAblation));
++    initFn();
++    ready = true;
++}
++pub fn mode() u64 {
++    return if (ready) modeFn() else 0;
++}
++pub fn proj(i: usize, n: usize, x: u64, y: u64, s: cuda.Stream) bool {
++    return ready and projFn(i, n, x, y, s.handle) != 0;
++}
++pub fn head(n: usize, x: u64, y: u64, s: cuda.Stream) bool {
++    return ready and headFn(n, x, y, s.handle) != 0;
++}
+diff --git i/TensorFold/zig/src/families/flashnext/cuda_batch.zig w/TensorFold/zig/src/families/flashnext/cuda_batch.zig
+index 0a8ee1d..79c3bf0 100644
+--- i/TensorFold/zig/src/families/flashnext/cuda_batch.zig
++++ w/TensorFold/zig/src/families/flashnext/cuda_batch.zig
+@@ -341,7 +341,9 @@ pub fn Pass(comptime Tri: type) type {
+             const g = try self.k.gdnSet(h); // before any launch: the full kernels, or the _h8 twins for a rank's half
+             const pw = h.projWidth();
+             const cd = h.convDim();
+-            _ = try self.lane(s.mixed, s.xsm, lw.proj, s.proj, s.dummy, n, 1);
++            if (self.hooks.prompt or self.m.collective != null or !@import("ablation.zig").proj(layer, n, s.mixed, s.proj, self.stream)) {
++                _ = try self.lane(s.mixed, s.xsm, lw.proj, s.proj, s.dummy, n, 1);
++            }
+             const fused = self.lanes.len == 0 and (n >= 64 or marks.inPass(self)) and self.k.forms.gdn_fused;
+             const cuts = try marks.cuts(self, li, fused);
+             if (fused and keep.log != 0) return error.UnexpectedTensor;
+diff --git i/TensorFold/zig/src/families/flashnext/cuda_batch_head.zig w/TensorFold/zig/src/families/flashnext/cuda_batch_head.zig
+index 4d50e53..29a2ac0 100644
+--- i/TensorFold/zig/src/families/flashnext/cuda_batch_head.zig
++++ w/TensorFold/zig/src/families/flashnext/cuda_batch_head.zig
+@@ -67,7 +67,9 @@ pub fn head(self: anytype, logits_host: ?[]u8) !void {
+                 }
+             }
+             const out = if (self.hooks.logits_out != 0) self.hooks.logits_out else return error.UnexpectedTensor;
+-            try self.projectHead(out, n);
++            if (!self.hooks.greedy_only_head or !@import("ablation.zig").head(n, s.mixed, out, self.stream)) {
++                try self.projectHead(out, n);
++            }
+             var row0: usize = 0;
+             for (self.lanes) |l| {
+                 if (l.logits != 0) try self.copy(l.logits, out + row0 * vocab * 2, l.rows * vocab * 2);
+diff --git i/TensorFold/zig/src/families/flashnext/cuda_batch_state.zig w/TensorFold/zig/src/families/flashnext/cuda_batch_state.zig
+index d35c753..66a17b4 100644
+--- i/TensorFold/zig/src/families/flashnext/cuda_batch_state.zig
++++ w/TensorFold/zig/src/families/flashnext/cuda_batch_state.zig
+@@ -188,6 +188,8 @@ pub const Hooks = struct {
+     tail: ?*const @import("cuda_graph_tail.zig").Tail = null,
+     /// Distributed sharded lm_head reduction on TP2/TP4: 0 = full logits, 1 = shard argmax, 2..65 = shard top-K (k = val - 1).
+     head_reduce: u8 = 0,
++    /// A single-rank, unmasked, greedy verify window that consumes only the winning ID.
++    greedy_only_head: bool = false,
+     /// Forces Layer 39 MoE tail to run even when logits == .none and streams == 0 (TP followers matching leader MTP streams).
+     keep_tail: bool = false,
+ };
+diff --git i/TensorFold/zig/src/families/flashnext/cuda_lanes_verify.zig w/TensorFold/zig/src/families/flashnext/cuda_lanes_verify.zig
+index 7712dc4..00c8451 100644
+--- i/TensorFold/zig/src/families/flashnext/cuda_lanes_verify.zig
++++ w/TensorFold/zig/src/families/flashnext/cuda_lanes_verify.zig
+@@ -68,7 +68,11 @@ pub fn windows(self: anytype, wins: []const be.Window, out: []be.Verified, draft
+             }
+         } else if (n == 1 or cap <= 1) {
+             // TF_FLASHNEXT_GRAPH_TAIL: draws' own condition for its row best, known before the pass
+-            for (drafted[at..][0..n], ds[0..n]) |wi, d| d.best_ahead = draw.bestFirst(wins[wi].stream.sampling, wins[wi].masks);
++            for (drafted[at..][0..n], ds[0..n]) |wi, d| {
++                const window = wins[wi];
++                d.best_ahead = draw.bestFirst(window.stream.sampling, window.masks);
++                d.greedy_only_head = self.ranks == null and window.masks.len == 0 and !mtp.isSampled(window.stream.sampling);
++            }
+             for (seqs[0..n], ds[0..n], idss[0..n]) |q, d, ids| try self.ops().verify(q, d, ids);
+         } else if (self.ranks) |r| {
+             if (@hasDecl(@TypeOf(r.*), "verifyManyReduceBegin")) {
+diff --git i/TensorFold/zig/src/families/flashnext/cuda_mtp_draft.zig w/TensorFold/zig/src/families/flashnext/cuda_mtp_draft.zig
+index de4c642..2b309df 100644
+--- i/TensorFold/zig/src/families/flashnext/cuda_mtp_draft.zig
++++ w/TensorFold/zig/src/families/flashnext/cuda_mtp_draft.zig
+@@ -111,6 +111,7 @@ pub const Draft = struct {
+     best_host: [max_rows * 4]f32 = undefined,
+     /// TF_FLASHNEXT_GRAPH_TAIL: set before verify when the next draws reduce the window's rows to their best.
+     best_ahead: bool = false,
++    greedy_only_head: bool = false,
+     /// TF_FLASHNEXT_GRAPH_TAIL: the verify queued that reduction after its pass, so draws skips its own.
+     best_queued: bool = false,
+ 
+diff --git i/TensorFold/zig/src/families/flashnext/cuda_mtp_ops.zig w/TensorFold/zig/src/families/flashnext/cuda_mtp_ops.zig
+index 608f9fe..c11c85f 100644
+--- i/TensorFold/zig/src/families/flashnext/cuda_mtp_ops.zig
++++ w/TensorFold/zig/src/families/flashnext/cuda_mtp_ops.zig
+@@ -344,7 +344,9 @@ pub fn Ops(comptime Tri: type) type {
+             d.rows = n;
+             d.history = seq.history;
+             @memcpy(d.ids[0..n], ids);
+-            const hooks: batch.Hooks = .{ .logits = .all, .logits_out = d.logits.ptr, .keep = if (keeps) &d.keep else null, .streams = d.streams.ptr, .host_logits = @import("cuda_batch_state.zig").verifyHostLogits() };
++            const host_logits = @import("cuda_batch_state.zig").verifyHostLogits();
++            const hooks: batch.Hooks = .{ .logits = .all, .logits_out = d.logits.ptr, .keep = if (keeps) &d.keep else null, .streams = d.streams.ptr, .host_logits = host_logits, .greedy_only_head = d.greedy_only_head and !host_logits };
++            d.greedy_only_head = false;
+             try verifyTail(o, seq, d, ids, hooks, keeps);
+             d.open = keeps;
+             d.open_logged_nostore = keeps and d.log != null;
+diff --git i/TensorFold/zig/src/families/flashnext/cuda_prompt.zig w/TensorFold/zig/src/families/flashnext/cuda_prompt.zig
+index bda75b2..650c2c2 100644
+--- i/TensorFold/zig/src/families/flashnext/cuda_prompt.zig
++++ w/TensorFold/zig/src/families/flashnext/cuda_prompt.zig
+@@ -143,6 +143,7 @@ pub const Engine = struct {
+         if (!cuda.kernels.available) return error.BuiltWithoutKernels;
+         if ((world != 1 and world != 2 and world != 4) or rank >= world) return error.BadRank;
+         // refused before anything loads: a bad TF_FLASHNEXT_CHUNK leaves no module or buffer behind
++        try @import("ablation.zig").init();
+         const busy = try chunkRows();
+         const chunk = try chunks.soloRows(busy, false);
+         const fuse_split_n = @import("fused_split.zig").columns(try @import("fused_split.zig").on());
+diff --git i/TensorFold/zig/src/families/flashnext/cuda_window_graph.zig w/TensorFold/zig/src/families/flashnext/cuda_window_graph.zig
+index 3791d38..0c5b44b 100644
+--- i/TensorFold/zig/src/families/flashnext/cuda_window_graph.zig
++++ w/TensorFold/zig/src/families/flashnext/cuda_window_graph.zig
+@@ -146,6 +146,8 @@ pub const Key = struct {
+         };
+         const qh: usize = if (@hasField(S, "heads")) seq.heads.q else 16;
+         var h: Hash = .{};
++        h.fixed(@import("ablation.zig").mode());
++        h.fixed(@intFromBool(hooks.greedy_only_head));
+         h.geometry(.atRowsHeads(pos0 + rows, seq.cap, rows, qh, 32768));
+         h.values(&[_]u64{ seq.gen, seq.cap, pieces(seq), s.h, s.cap, scores, model, hooks.logits_out, hooks.streams });
+         if (retainSettleGraphs()) {
+@@ -179,6 +181,7 @@ pub const HeadKey = struct {
+ 
+     pub fn init(d: anytype, rows: usize, last: bool, scores: bool, input: u64, s: *const parts.Scratch, score_rows: u64) HeadKey {
+         var h: Hash = .{};
++        h.fixed(@import("ablation.zig").mode());
+         h.fixed(@intFromBool(input == d.out.ptr));
+         h.geometry(.atRowsHeads(d.len + rows, d.cap, rows, 16, 32768));
+         h.values(&[_]u64{ d.gen, d.cap, d.kc.ptr, input, d.out.ptr, d.dlogits.ptr, s.h, s.cap, score_rows });
+@@ -226,6 +229,7 @@ pub const SharedKey = struct {
+ 
+     pub fn initReduce(lanes: []const parts.Lane, s: *const parts.Scratch, scores: u64, model: u64, out: u64, attn: bool, head_reduce: u8) SharedKey {
+         var h: Hash = .{};
++        h.fixed(@import("ablation.zig").mode());
+         var rows: usize = 0;
+         var all_no_logits = true;
+         var max_rows: usize = 0;
+@@ -341,6 +345,7 @@ pub const HeadManyKey = struct {
+ 
+     pub fn initCopy(ds: anytype, nexts: anytype, inputs: []const u64, total: usize, scores: bool, copy_logits: bool, s: *const parts.Scratch, score_rows: u64) HeadManyKey {
+         var h: Hash = .{};
++        h.fixed(@import("ablation.zig").mode());
+         h.fixed(@intFromBool(copy_logits));
+         for (ds, nexts, inputs) |d, nx, input| {
+             h.fixed(nx.len);
+@@ -362,6 +367,7 @@ pub const RollbackKey = struct {
+ 
+     pub fn init(seq: anytype, d: anytype, keep: usize, s: *const parts.Scratch) RollbackKey {
+         var h: Hash = .{};
++        h.fixed(@import("ablation.zig").mode());
+         h.values(&[_]u64{ seq.gen, d.gen, seq.tail.ptr, d.saved.ptr, s.h, s.cap });
+         for (seq.conv) |b| h.values(&[_]u64{b.ptr});
+         for (seq.state) |b| h.values(&[_]u64{b.ptr});

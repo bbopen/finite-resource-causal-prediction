@@ -1,0 +1,8 @@
+(set-option :timeout 20000)
+(define-fun mag ((v Real)) Real (ite (>= v 0) v (- v)))
+(declare-const a Real)
+(declare-const b Real)
+(assert (= a (/ 1 2)))
+(assert (= b 0))
+(assert (= (/ a 2) (+ (/ b 2) (/ 1 4))))
+(check-sat)

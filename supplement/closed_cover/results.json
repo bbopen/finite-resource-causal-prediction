@@ -1,0 +1,9 @@
+{
+  "one_below_one": "unsat",
+  "one_at_one": "sat",
+  "two_below_half": "unsat",
+  "two_at_half": "sat",
+  "partition_two_at_half": "unsat",
+  "three_at_zero": "sat",
+  "arbitrary_capacity_invariant": "unsat"
+}

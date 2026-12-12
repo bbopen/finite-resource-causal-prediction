@@ -1,0 +1,219 @@
+\section{Signed Operators, Oscillatory Memory, and Exact GPU Selection}\label{sec:signed-pruning}
+
+The preceding sections rely on nonnegative operator entries and single-crossing order to convert local bounds into global monotone enclosures. Here we establish three extensions to signed operators and finite inner-product selection, along with the finite-precision invariants and representation limits governing exact GPU execution: finite-block signed-adjoint transport preserves local read thresholds when the entrywise nonnegative lift diverges; signed oscillatory filters split into logarithmic damping laws and matched polynomial frequency laws; and outward-rounded rowwise enclosures paired with contiguous block-max fusion accelerate large-vocabulary exact top-$k$ selection on Tensor Cores while marking the limits of full-vector projections, lossless weight coding, and non-associative hardware reduction order.
+
+\subsection{Signed sparse-adjoint transport and block-power sensing}\label{sec:signed-adjoint}
+
+Consider an equilibrium system $x = Px + Bf$ over $N$~sites with spectral radius $\rho(P)<1$---without requiring $P\ge 0$ or $\rho(|P|)<1$---driven by independent bounded loads $|f_i|\le R_i$, independent additive discrepancy $|\omega|\le\Delta$, and scalar observable $y = c^\top x + \omega$. Put $T \coloneqq P^\top$, exact load weights $w \coloneqq B^\top(I-T)^{-1}c$, approximate weights $b \coloneqq B^\top v$ produced by an arbitrary candidate $v\in\mathbb{R}^N$, and adjoint residual $r \coloneqq c + Tv - v$. Given per-site measurement noise radii $\eta_i\ge 0$, effective residual radii $h_i \coloneqq \min(R_i,\eta_i)$, and $K\ge 1$ terminal output labels ($\alpha \coloneqq 1 - 1/K$), associate to any weight vector $a$ and read cap $q\in\mathbb{N}$ the optimal fixed-plan radius
+\begin{equation}
+E_q(a) \coloneqq \Delta + \min_{|S|\le q}\sum_i |a_i|\bigl[R_i - \alpha\,\mathbf{1}_{i\in S}(R_i - h_i)\bigr]\,.
+\label{eq:signed-read-fn}
+\end{equation}
+Combining transpose pairing with finite block contraction encloses both the discrepancy from omitted defects and the optimal adaptive read count directly from $r$ without matrix inversion (Theorem~\ref{thm:signed-adjoint}).
+
+\begin{theorem}[Signed sparse-adjoint transport and block-power sensing enclosure]\label{thm:signed-adjoint}
+Let $P\in\mathbb{R}^{N\times N}$ obey $\rho(P)<1$, set $T=P^\top$, and let $v,r\in\mathbb{R}^N$ satisfy $r = c + Tv - v$ with $b = B^\top v$ and exact Green vector $w = B^\top(I-T)^{-1}c$ (\texttt{research/\allowbreak verify\_\allowbreak signed\_\allowbreak operators.py}).
+\begin{enumerate}
+\item (Signed residual transport.) One has $w - b = B^\top(I-T)^{-1}r$. Any vector $e\in\mathbb{R}^N$ satisfying $|(I-P)e|\le d$ and $|e|\le M$ coordinatewise obeys
+\begin{equation}
+|c^\top e| \le \sum_{i=1}^N |v_i|\,d_i + \sum_{i=1}^N |r_i|\,M_i\,.
+\label{eq:signed-transport}
+\end{equation}
+\item (Block-power load enclosure.) For any integer $k\ge 1$ such that $\gamma \coloneqq \|T^k\|_1 < 1$, put $J \coloneqq \sum_{j=0}^{k-1} T^j$. Then the $R$-weighted load-sensitivity error satisfies
+\begin{equation}
+\|\operatorname{diag}(R)(w - b)\|_1 \le \varepsilon \coloneqq \frac{\|\operatorname{diag}(R)\,B^\top J\|_1\,\|r\|_1}{1 - \gamma}\,.
+\label{eq:block-power-eps}
+\end{equation}
+\item (Exact adaptive read-count bracket.) Across all deterministic adaptive acquisition policies using at most $q$~loads and $K$~terminal labels, the minimax error is $E^*(q,K) = E_q(w)$ and satisfies $|E_q(w) - E_q(b)| \le \varepsilon$. Consequently, at target tolerance~$e$,
+\begin{equation}
+\min\{q : E_q(b) - \varepsilon \le e\} \le q^* \le \min\{q : E_q(b) + \varepsilon \le e\}\,,
+\label{eq:signed-q-bracket}
+\end{equation}
+and $E_q(b)+\varepsilon$ is attained by reading the $q$ sites maximizing $|b_i|(R_i-h_i)$ inside $\operatorname{supp}(b)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Substituting $c = v - Tv + r$ into $c^\top e$ and transposing $v^\top(Te)^\top$ as $(Tv)^\top e = v^\top(Pe)$ yields $c^\top e = v^\top(I-P)e + r^\top e$, and applying the triangle inequality termwise proves~\eqref{eq:signed-transport}; similarly, $B^\top(I-T)^{-1}(c - (v-Tv)) = w - b$. For~(2), since $\gamma = \|T^k\|_1 < 1$, $(I-T^k)^{-1} = \sum_{m=0}^\infty T^{mk}$ converges in induced $\ell_1$ operator norm with $\|(I-T^k)^{-1}\|_1 \le (1-\gamma)^{-1}$, and multiplying $(I-T)J = I - T^k$ gives $(I-T)^{-1} = J(I-T^k)^{-1}$, hence $\operatorname{diag}(R)(w-b) = \operatorname{diag}(R)\,B^\top J(I-T^k)^{-1}r$, yielding~\eqref{eq:block-power-eps} by submultiplicativity. For~(3), Theorem~\ref{thm:terminal-frontier} gives $E^*(q,K) = E_q(w)$ because each signed load coordinate~$f_i\in[-R_i,R_i]$ scales independently by~$|w_i|$. Because $0 \le R_i - \alpha\,\mathbf{1}_{i\in S}(R_i - h_i) \le R_i$ for every fixed subset $|S|\le q$, each fixed-plan radius in~\eqref{eq:signed-read-fn} is $1$-Lipschitz in $\ell_1$ with respect to $\|\operatorname{diag}(R)(a-b)\|_1$, so their pointwise minimum $E_q(\cdot)$ satisfies $|E_q(w)-E_q(b)|\le\varepsilon$; reading $S\subseteq\operatorname{supp}(b)$ leaves omitted exact error within $E_q(b)+\varepsilon$ on the true box, proving~\eqref{eq:signed-q-bracket}.
+\end{proof}
+
+\paragraph{Exact rational witness beyond positive lifts.}
+Set $B=I$, $R=\mathbf{1}$, $\eta=\Delta=0$, $c=(1,0,1/4)^\top$, and $P = \operatorname{diag}\bigl(\begin{psmallmatrix}3/4 & 3/4 \\ -3/4 & -1/2\end{psmallmatrix},\, 0\bigr)$. Here $|P|$ has minimum leading-block row sum $5/4>1$, so the nonnegative lift diverges geometrically at factor $(5/4)^n$ on a positive seed. By contrast, block step $k=2$ satisfies $\gamma = \|P^2\|_\infty = \|T^2\|_1 = 1/2 < 1$ with exact weights $w = (8/5,4/5,1/4)^\top$. At $K=16$ labels ($\alpha=15/16$), exact minimax errors are $E_1(w)=23/20$ and $E_2(w)=2/5$, and eight block-power updates ($k=2$, $J=I+T$) in \texttt{research/\allowbreak verify\_\allowbreak signed\_\allowbreak operators.py} enclose $E_2(b)+\varepsilon \le 0.40002487 \le 1/2 < 1.14997225 \le E_1(b)-\varepsilon$, fixing $q^*=2$ at tolerance $e=1/2$ directly from~$r$.
+
+\subsection{Signed temporal filters and oscillatory state complexity}\label{sec:oscillatory-memory}
+
+For signed discrete causal filters $F(w,\theta) = \sum_{j=0}^{t-1} g_\theta(j)\,u_{t-j}$ over binary ($\mathcal{U}=\{0,1\}$) or bipolar ($\mathcal{U}=\{-1,1\}$) chronological words $w = u_1\cdots u_t$, set $s(x) \coloneqq \max_{u\in\mathcal{U}} u x$, so $s(x) = (x)_+$ on $\{0,1\}$ and $s(x) = |x|$ on $\{-1,1\}$. Before imposing monotonicity or parameter ordering, exact full-history diameter and sliding-window minimax error follow from signed support optimization.
+
+\begin{proposition}[Signed diameter and sliding-window minimax error]\label{prop:signed-window}
+For any family of absolutely summable impulse responses with uniformly bounded $\ell_1$ norms $\{g_\theta\}_{\theta\in\Theta}$ on $\mathcal{U}\in\{\{0,1\},\{-1,1\}\}$,
+\begin{align}
+D &= \sup_{\theta,\phi\in\Theta}\sum_{j\ge 0} s\bigl(g_\theta(j)-g_\phi(j)\bigr)\,,\nonumber\\
+2e_{\mathrm{win}}(m) &= \sup_{\theta,\phi\in\Theta}\Bigl[\sum_{j=0}^{m-1} s\bigl(g_\theta(j)-g_\phi(j)\bigr) + \sum_{j\ge m}\bigl(s(g_\theta(j))+s(-g_\phi(j))\bigr)\Bigr]\,.
+\label{eq:signed-window}
+\end{align}
+With a free clock observing~$t=|w|$ (or startup flag for short histories), the central fiber midpoint of each trailing $m$-symbol suffix attains~$e_{\mathrm{win}}(m)$.
+\end{proposition}
+\begin{proof}
+At any common horizon~$t$ and trailing suffix length $m \le t$, choosing $u_{t-j}$ on $0\le j<m$ to maximize $(g_\theta(j)-g_\phi(j))u_{t-j}$ contributes $s(g_\theta(j)-g_\phi(j))$, while independent prefix choices on $j\ge m$ contribute $\max_u g_\theta(j)u - \min_{u'} g_\phi(j)u' = s(g_\theta(j)) + s(-g_\phi(j))$. Taking $\sup_{\theta,\phi}$ and letting $t\to\infty$ establishes both formulas as equal-length lower bounds and matching upper fiber diameters whose midpoints halve~$2e_{\mathrm{win}}(m)$.
+\end{proof}
+
+Evaluating the damped harmonic family $g_{r,\omega}(j) = r^j\cos(j\omega)$ ($j\ge 0$, satisfying $g(j+2)=2r\cos(\omega)\,g(j+1)-r^2 g(j)$) via Proposition~\ref{prop:signed-window} separates two regimes of parameter uncertainty (Theorem~\ref{thm:oscillatory-memory}): phase uncertainty at fixed small damping forces matching polynomial state complexity across offline, clocked, and autonomous machines, whereas known phase with uncertain damping yields iterated-logarithmic clocked states that square under quarter-turn parity decoupling.
+
+\begin{theorem}[Oscillatory filter memory under damping and frequency uncertainty]\label{thm:oscillatory-memory}
+Consider $g_{r,\omega}(j) = r^j\cos(j\omega)$ ($j\ge 0$) over either binary $\mathcal{U}=\{0,1\}$ or bipolar $\mathcal{U}=\{-1,1\}$, and write $L_\delta \coloneqq 1 + \log(1 + \log(1/\delta))$ for $0<\delta<1$, with all asymptotics as $\delta\downarrow0$:
+\begin{enumerate}
+\item (Known frequency, uncertain damping $0<\ell<h<1$, $r\in[\ell,h]$.) At alternating phase $\omega=\pi$, optimal clocked memory satisfies $K^*_{\mathrm{clk}}(\delta) = \Theta_{\ell,h}(L_\delta)$. At quarter-turn phase $\omega=\pi/2$, odd lag weights vanish and both input parities decouple, giving $K^*_{\mathrm{clk}}(\delta) = \Theta_{\ell,h}(L_\delta^2)$.
+\item (Fixed damping, uncertain resonant frequency $\omega\in[0,2\pi/m]$, integer $m\ge 2$.) Whenever $0<r<1$ obeys $\sum_{j\ge 2} j^2 r^j < r$, the diameter of information equals $D = \sum_{j\ge 0} r^j\bigl(1-\cos(2\pi j/m)\bigr)$, and offline, clocked, and autonomous state counts all coincide polynomially:
+\begin{equation}
+K^*_{\mathrm{off}}(\delta),\; K^*_{\mathrm{clk}}(\delta),\; K^*_{\mathrm{aut}}(\delta) = \Theta_{r,m}\bigl(\delta^{-d}\bigr)\,,\qquad d = \frac{\log 2}{m\log(1/r)}\,.
+\label{eq:resonant-poly}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+We establish each clause separately for $\mathcal{U}=\{0,1\}$ and $\mathcal{U}=\{-1,1\}$, writing alphabet spacing $s_{\mathcal{U}}\in\{1,2\}$.
+
+\par\smallskip\noindent
+\emph{Part (1).} At $\omega=\pi$, store the newest symbol separately and write $a_j=u_{t-j}$ for $1\le j<t$. Reflecting the sign of the older contribution, the maximizing pattern is $a_j=1$ at odd lags and $a_j=\min\mathcal U$ at even lags. Its infinite sum is
+\[
+ G(r)=\frac{r-(\min\mathcal U)r^2}{1-r^2},\qquad D=G(h)-G(\ell).
+\]
+Indeed, for binary symbols the odd-lag variation exceeds the even-lag variation since $r/(1+r)$ increases. For bipolar symbols both orientations attain $D$. In either case equality requires the endpoint parameters and an extremal pattern at every positive lag, by strict increase of each $r^j$.
+
+Track the length of the current alternating run in the older symbols, with its orientation. An equal adjacent pair resets this length to one. When all older symbols alternate, a flag and the clock recover the entire word. For the opposite orientation, change the sign and use the corresponding maximizing sum $r^2/(1-r^2)$ in the binary case and the same $G$ in the bipolar case. Write $G$ for either oriented sum below, so $G(h)-G(\ell)\le D$. When the run ends, the first mismatch at lag $p$ reduces the oriented response from $G(r)$ by between $r^p$ and $2r^p/(1-r)$, including the missing tail. Fix $\ell<r_1<r_2<h$ and $1<b<\log r_1/\log r_2$. If $n\le p\le bn+O(1)$, all oriented responses for large $n$ lie in
+\[
+ [G(\ell)-2r_1^n/(1-h),\ G(h)-r_2^{bn+O(1)}].
+\]
+For the lower endpoint use the deficit bound below $r_1$ and the fixed gap $G(r_1)-G(\ell)$ above it. For the upper endpoint use the minimum deficit above $r_2$ and the gap $G(h)-G(r_2)$ below it. Since $r_1<r_2^b$, the interval has width at most $D$.
+
+Choose the least $H$ with $2h^H/(1-h)\le2\delta$. The overflow class $p\ge H$ has width at most $D+2\delta$. Proposition~\ref{prop:dyadic-age} with $d(x)=\max(1,\lfloor(b-1)x\rfloor)$ tracks the last reset in $O(\log H)$ states. For the finitely many small mismatch ages, keep a fixed additional suffix. Indeed, on infinite sequences with a mismatch among the first fixed number of lags in both orientations, compactness and the equality condition give a uniform gap below $D$. A suffix whose omitted tail is smaller than half that gap suffices, and the clock identifies shorter words exactly. Taking the midpoint of each resulting fiber proves the upper bound.
+
+For the lower bound return to the odd-lag maximizing pattern, fix lag zero and flip just the symbol at $p_i=p_0 B^i$ in the extremal pattern, with $B$ an integer satisfying $h^B<\ell$. Choose $p_0$ large enough that $h^{Bp}\le\ell^p/4$ for $p\ge p_0$. Keep all $p_i$ with $\ell^{p_i}>8\delta$ and truncate the words at a common length $T> \max_i p_i$ with $2h^T/(1-h)\le\delta$. For $i<j$ the response at $h$ for word $j$ exceeds that at $\ell$ for word $i$ in the reflected orientation by at least $D+s_{\mathcal U}(\ell^{p_i}-h^{p_j})-2\delta>D+2\delta$. This gives $\Omega(L_\delta)$ disjoint answer sets.
+
+At $\omega=\pi/2$ the two parities form alternating filters with damping $r^2$. Running both gives the product upper bound. For the lower bound, interleave two independent equal-length packing words, deleting the fixed newest symbol of the second word. At the current tick one sees the first word. Appending that fixed symbol exposes the second at the next tick. A collision would therefore identify both indices, giving the square lower bound.
+
+\par\smallskip\noindent
+\emph{Part (2).} Put $x=\cos\omega$, $x_0=\cos(2\pi/m)$, and write $a_j=u_{t-j}$ for the symbol at lag $j$. Since $\cos(j\omega)=T_j(x)$ and $|T'_j(x)|\le j^2$, the first-lag term determines the derivative sign whenever $|a_1|=1$. If the first lag is absent or zero, the width is at most $(1-x_0)\sum_{j\ge2}j^2r^j<r(1-x_0)$. Thus the largest width is the supremum approached by finite all-ones words, namely $D$ in the statement. Here the hypothesis implies $r<1/4$.
+
+At lags divisible by $m$ both endpoint gains equal $r^j$. Vary the $n$ digits at $0,m,\ldots,(n-1)m$, fill other lags with ones and extend to a common length $T$ with $2r^T/(1-r)\le\delta$. Every width is at least $D-\delta$. At the first differing multiple $im$ the endpoint midpoints differ by at least $s_{\mathcal U}r^{im}(1-2r^m)/(1-r^m)$. Choose the largest $n$ for which this lower bound at $i=n-1$ exceeds $4\delta$. Valid-answer intervals have width at most $3\delta$, giving $2^n=\Omega_{r,m}(\delta^{-d})$ disjoint intervals.
+
+For the autonomous upper bound choose the least $H$ with $r^H/(1-r)\le\delta$. Seek the shortest suffix of length $p\le H$ in which, for each residue class modulo $m$, both letters occur outside that class. Store it and up to $J$ older letters, or the most recent $H$ letters if the condition has not yet been met. Always cap storage at $H$. A new letter permutes the old residue classes and preserves every old witness, so the required length grows by at most one. A short word is retained in full until enough letters are available.
+
+If the witness exists and $|a_1|=1$, the width falls short of $D$ by at least $\kappa r^{p-1}$, where $\kappa=\min_{1\le j<m}(1-\cos(2\pi j/m))>0$. Indeed, outside class zero the suffix contains a letter opposed to the extremizing orientation. For $a_1=0$ use the fixed gap above. Choose $J$ so $2r^{p+J}/(1-r)$ fits either gap for every $p\ge1$. The midpoint for the retained word then covers every continuation into the omitted past at error $D/2$. At the cap the extra error is at most $\delta$.
+
+For a stored length $n$, the most recent $\max(0,n-J-1)$ letters fail the witness condition. Outside some residue class they are constant, leaving at most $\lceil n/m\rceil$ free positions inside that class. The remaining $J+1$ digits cost a constant factor. Summing $O_{r,m}(2^{n/m})$ over $n\le H$ gives $O_{r,m}(\delta^{-d})$ states.
+\end{proof}
+
+All $16{,}960$ rational and series cross-checks in $32$~test groups of \texttt{research/\allowbreak verify\_\allowbreak signed\_\allowbreak operators.py} pass with zero failures across Theorems~\ref{thm:signed-adjoint}--\ref{thm:oscillatory-memory} and Proposition~\ref{prop:signed-window}, including exact rational Chebyshev evaluations at $m\in\{2,3,4,6\}$.
+
+\subsection{Exact inner-product top-\texorpdfstring{$k$}{k} screening, block-max fusion, and soundness}\label{sec:exact-argmax-pruning}
+
+The residual principle of Theorem~\ref{thm:signed-adjoint} also governs high-dimensional greedy ($k=1$) and top-$k$ ($k\le 64$) vocabulary selection over a dense $\mathrm{BF16}$ projection matrix $W\in\mathbb{BF}16^{V\times D}$ ($V\in[152{,}064,\,262{,}144]$), where small-batch decode latency is dominated by reading $2VD$~bytes of weights and materializing an $[M,V]$ logit buffer. Scanning compact rowwise approximations~$\widehat{W}$ equipped with exact Euclidean residual radii prunes uncompetitive rows while preserving exact argmax equality without host synchronization (Theorem~\ref{thm:exact-argmax-pruning}, extending exact CPU maximum inner-product pruning~\cite{ram2012cones,teflioudi2015lemp,li2017fexipro} to flat coalesced GPU scans).
+
+\begin{theorem}[Lossless inner-product argmax pruning via rowwise enclosures]\label{thm:exact-argmax-pruning}
+Let $W\in\mathbb{R}^{V\times D}$ have rows $w_v$, let $\widehat{W}\in\mathbb{R}^{V\times D}$ be any rowwise approximation with radii $r_v \ge \|w_v-\widehat{w}_v\|_2$ ($1\le v\le V$), and for query $h\in\mathbb{R}^D$ set
+\begin{equation}
+L_v(h) \coloneqq \widehat{w}_v^\top h - r_v\|h\|_2\,,\qquad
+U_v(h) \coloneqq \widehat{w}_v^\top h + r_v\|h\|_2\,,\qquad
+L^*(h) \coloneqq \max_{1\le v\le V} L_v(h)\,.
+\label{eq:argmax-bounds}
+\end{equation}
+With candidate survival set $S(h) \coloneqq \{v\in\{1,\dots,V\} : U_v(h)\ge L^*(h)\}$:
+\begin{enumerate}
+\item $L_v(h) \le w_v^\top h \le U_v(h)$ holds for every $v\in\{1,\dots,V\}$;
+\item every exact maximizer $v^*\in\arg\max_{1\le v\le V} w_v^\top h$ satisfies $v^*\in S(h)$, so maximizing $w_v^\top h$ solely over $v\in S(h)$ recovers $\arg\max_v w_v^\top h$ identically.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+By Cauchy--Schwarz, $|w_v^\top h - \widehat{w}_v^\top h| \le \|w_v-\widehat{w}_v\|_2\|h\|_2 \le r_v\|h\|_2$, yielding~(1). If $v^*\in\arg\max_v w_v^\top h$, then for every $u\in\{1,\dots,V\}$, $U_{v^*}(h)\ge w_{v^*}^\top h\ge w_u^\top h\ge L_u(h)$; taking the maximum over~$u$ yields $U_{v^*}(h)\ge L^*(h)$, hence $v^*\in S(h)$.
+\end{proof}
+
+Lifting Theorem~\ref{thm:exact-argmax-pruning} from exact $\mathbb{R}$-arithmetic to bit-exact CUDA Tensor Core execution for arbitrary $1\le k\le \min(64,V)$ and batch sizes $M\ge 1$ requires three additional invariants: contiguous block-max reduction for overflow-safe fallback and zero-logit-allocation greedy/top-$k$ execution~\cite{ding2011bmw}, an explicit floating-point accumulation envelope~\cite{higham2002asna} paired with $\mathrm{BF16}$ tie-boundary protection, and an ambiguity guard when matching an external runtime's non-associative GEMM tree (Proposition~\ref{prop:gpu-top-k-soundness}~\cite{bonner2026exactlmhead}).
+
+\begin{proposition}[Finite-precision Tensor Core top-$k$ screening, block-max fusion, and tie guards]\label{prop:gpu-top-k-soundness}
+Fix $W\in\mathbb{BF}16^{V\times D}$ and $H\in\mathbb{BF}16^{M\times D}$ ($16\mid D$, $16\le D\le 6{,}144$), canonicalizing $-0.0\mapsto +0.0$ in comparisons and outputs. Let $s_{i,j}^{\mathrm{f32}}=\langle w_j,h_i\rangle_{\mathrm{mma}}$ be the \texttt{binary32} \texttt{mma.m16n8k16} dot product, let $y_{i,j}=\operatorname{bf16}(s_{i,j}^{\mathrm{f32}})$, and order pairs by $\succ$ (higher score wins, with lowest index~$j$ breaking ties and \texttt{NaN} preceding finite values).
+\begin{enumerate}
+\item (Contiguous block-max fusion, \texttt{bf16\_bmax}.) Partition $\{0,\dots,V-1\}$ into $B=\lceil V/128\rceil$ contiguous $128$-column blocks~$G_b$. For $k=1$, reducing block winners $(m_{i,b}^{\mathrm{f32}},\hat j_{i,b})$ under~$\succ$ emits the exact greedy pair without allocating an $[M,V]$ logit tensor. For $k>1$ on finite rows, letting $\mathcal{B}_i$ be the $\min(k,B)$ blocks maximizing $(m_{i,b},-b)$ ($m_{i,b}=\max_{j\in G_b} y_{i,j}$), every global exact top-$k$ column lies in $\bigcup_{b\in\mathcal{B}_i}G_b$ ($\le 128k$ logits), and reducing that union under~$\succ$ matches global exact top-$k$ bit-for-bit.
+\item (Hardware accumulation envelope and $\mathrm{BF16}$ tie protection, \texttt{int8\_bound\_pruned}.) Quantize $w_j$ to $q_j\in\{-127,\dots,127\}^D$ with scale $\alpha_j=\|w_j\|_\infty/127$, evaluate $r_j^{\mathrm{raw}}=\|w_j-\alpha_j q_j\|_2$ and $\|w_j\|_2$ in \texttt{binary64}, and round outward via $\operatorname{nextafter}_{+\infty}$:
+\begin{align}
+\tilde{\rho}_j &= \operatorname{nextafter}_{+\infty}\!\bigl((1+10^{-3})r_j^{\mathrm{raw}} + 5\cdot 10^{-5}\|w_j\|_2 + 10^{-6}\bigr)\,, \nonumber\\
+\tilde{H}_i &= \operatorname{nextafter}_{+\infty}\!\bigl((1+10^{-4})\sqrt{\mathrm{fl}(\|h_i\|_2^2)} + 10^{-6}\bigr)\,.
+\label{eq:gpu-rounding-radii}
+\end{align}
+Under single-rounding \texttt{mma.m16n8k16} depth $n_{\mathrm{mma}}=D/16\le 384$ and SIMD depth $n_{\mathrm{simd}}=8\lceil D/512\rceil+6\le 102$ (no overflow, subnormal sum $\le 10^{-6}$), Higham's forward inner-product bound $\gamma_n=nu/(1-nu)$ ($u=2^{-24}$)~\cite{higham2002asna} guarantees $L_{i,j}=\hat s_{i,j}-\tilde{\rho}_j\tilde{H}_i \le s_{i,j}^{\mathrm{f32}} \le \hat s_{i,j}+\tilde{\rho}_j\tilde{H}_i = U_{i,j}$. Setting $\tau_i=\max_r L_{i,r}$ for $k=1$, and (whenever $B\ge k$) taking $k$~distinct block-maximum seed columns verified against raw~$W$ with minimum BF16 score $m_{\mathrm{seed},i}$ and predecessor threshold $\tau_i=\operatorname{prev\_bf16}(m_{\mathrm{seed},i})$ for $k>1$ (since $\operatorname{bf16}(x)\ge v\implies x>\operatorname{prev\_bf16}(v)$), retains every exact top-$k$ winner under the negated filter \texttt{!(}$U_{i,j}<\tau_i$\texttt{)} (which also retains \texttt{NaN} bounds). Verifying survivors~$C_i$ with the same MMA microkernel and routing $|C_i|>C_{\max}$, $|C_i|<k$, $B<k$, or any non-finite row on device (\texttt{*any\_overflow == 0}) to \texttt{bf16\_bmax} preserves bit-exact outputs with zero host synchronization.
+\item (Cross-engine accumulation-order parity.) If an external dense reference head evaluates $w_j^\top h_i$ with a different \texttt{binary32} reduction tree (e.g., cuBLAS \texttt{torch.mm}) with forward error at most~$\eta_{i,j}$ relative to exact $\langle w_j,h_i\rangle$, then routing any row whose top-$2$ verified margin satisfies $s_{i,(1)}^{\mathrm{f32}}-s_{i,(2)}^{\mathrm{f32}}\le \eta_{i,(1)}+\eta_{i,(2)}+\gamma_{n_{\mathrm{mma}}}(\|w_{(1)}\|_2+\|w_{(2)}\|_2)\|h_i\|_2$ to the native dense head restores bit-exact argmax parity against that runtime.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For~(1), associativity of $\max^\succ$ handles $k=1$. For $k>1$ with $B>k$, if a global top-$k$ column $j^*\in G_{b^*}$ had $b^*\notin\mathcal{B}_i$, then each of the $k$~disjoint blocks $b\in\mathcal{B}_i$ contains some $j_b\in G_b$ with either $y_{i,j_b}=m_{i,b}>m_{i,b^*}\ge y_{i,j^*}$ or $y_{i,j_b}=m_{i,b}=m_{i,b^*}\ge y_{i,j^*}$ and $b<b^*\implies j_b<j^*$, giving $k$~strict predecessors of~$j^*$ under~$\succ$, a contradiction. For~(2), $\mathbb{BF}16\times\mathbb{BF}16$ and signed-byte $\times\,\mathbb{BF}16$ products have at most $16\le 24$ significand bits and are exact in \texttt{binary32}; combining Cauchy--Schwarz with Higham's depth bound~\cite[Ch.~3]{higham2002asna} gives $\gamma_{384}+\gamma_{385}+u(1+\gamma_{385})\approx 4.59\times 10^{-5} < 5\cdot 10^{-5}(1-u)^6(1+9.7\times 10^{-5})$, yielding $L_{i,j}\le s_{i,j}^{\mathrm{f32}}\le U_{i,j}$ (on two-phase $k=8$ pipelines where depth doubles to $D/8$, $5\cdot 10^{-5}$ is replaced by $10^{-4}$ for worst-case $D=6{,}144$). Monotonicity of round-to-nearest-even then ensures every exact winner satisfies $U_{i,j^*}\ge s_{i,j^*}^{\mathrm{f32}}>\operatorname{prev\_bf16}(m_{\mathrm{seed},i})$ for $k>1$ (and $U_{i,j^*}\ge\max_r L_{i,r}$ for $k=1$), and device fallback covers every overflow or non-finite case. For~(3), the margin inequality ensures the external engine's top-$1$ and runner-up intervals cannot cross.
+\end{proof}
+
+\paragraph{Execution invariants for bit-exact GPU kernels.}
+Realizing Proposition~\ref{prop:gpu-top-k-soundness} bit-for-bit on GPU hardware (\texttt{bbopen/exact-lm-head}~\cite{bonner2026exactlmhead}) relies on four structural execution invariants: (i)~stream-ordered zeroing of device overflow flags before kernel launch (\texttt{cudaMemsetAsync}), preventing inter-block races across batch tiles; (ii)~explicitly routing small vocabularies with $B=\lceil V/128\rceil < k$ to \texttt{bf16\_bmax} so seed extraction always operates on $k$~disjoint blocks; (iii)~canonicalizing IEEE~$-0.0\mapsto +0.0$ before float-to-integer key packing and $\mathrm{BF16}$ casts so numerically equal zeros carry identical bit patterns; and (iv)~enforcing the ambiguity fallback of Proposition~\ref{prop:gpu-top-k-soundness}(3) when matching an external non-associative GEMM backend such as cuBLAS \texttt{torch.mm}. In SGLang's dense-head integration, this ambiguity guard yields exact argmax parity across $50/50$ CPU/CUDA unit tests, $96/96$ generated tokens on a $2$-layer full-head fixture, and $144/144$ layer-$27$ \texttt{Qwen4} router inputs ($31$ native fallbacks, lowering \texttt{N1X} head latency from $6.14$ to $5.16\text{ ms}$).
+
+\paragraph{Bit-width pruning threshold ($4$-bit vs.\ $8$-bit) and standalone/serving measurements.}
+Because Cauchy--Schwarz radii scale with relative residual $\rho_j=r_j^{\mathrm{raw}}/\|w_j\|_2$, pruning collapses whenever $\rho_j\|w_j\|_2\|h_i\|_2$ exceeds the top-$k$ logit margin. Across $M=32$ decode probes on \texttt{Inkling-2-Mini} ($200\text{K}\times 2{,}304$, real captured states), \texttt{Qwen3.8-Flash-Next} ($248\text{K}\times 2{,}560$), and \texttt{Qwen2.5-7B-Instruct} ($152\text{K}\times 3{,}584$), even asymmetric $4$-bit quantization leaves $\rho_{\mathrm{med}}\in[0.1349,0.2271]$ and overflows a $4{,}096$-candidate offline cap on $93.8\%$--$100\%$ of rows ($0.27\%$--$8.88\%$ pruned at $k=20$), whereas symmetric $8$-bit cuts $\rho_{\mathrm{med}}$ by $16\times$--$18\times$ into $[0.0084,0.0167]$, pruning $98.59\%$--$99.9996\%$ with $0$ runtime overflows at $C_{\max}=8{,}192$~\cite{bonner2026exactlmhead}.
+
+Table~\ref{tab:int8-lm-head} reports single-row ($M=1,k=1$) \texttt{RTX Spark N1X} measurements ($2.54\times$--$3.38\times$ over PyTorch $\mathrm{BF16}$, $1.77\times$--$2.25\times$ over custom $\mathrm{BF16}$ across $192$~queries). On unthrottled \texttt{NVIDIA GB10} ($2{,}093$--$2{,}288\text{ MHz}$, STREAM $216.2$--$226.1\text{ GB/s}$), the batched Tensor Core implementation \texttt{int8\_bound\_pruned} sustains $1.97\times$--$2.78\times$ standalone speedup at $M=1$ ($2.02\times$--$2.78\times$ greedy) and $1.62\times$--$1.80\times$ across $M=4$--$32$ on \texttt{Inkling-2-Mini}, \texttt{Qwen3.8}, \texttt{Gemma3-27B-Shape} ($262\text{K}\times 5{,}376$), and greedy \texttt{Qwen2.5} with $0$-ULP divergence against \texttt{bf16\_bmax} and $0$ runtime overflows, handing off to \texttt{bf16\_bmax} ($1.00\times$--$1.03\times$) for $M>32$ where $y$-tiled \texttt{MT=2} double-reads~$W_q$~\cite{bonner2026exactlmhead}. End-to-end \texttt{NVIDIA GB10} serving confirms two distinct regimes of gain:
+\begin{itemize}
+\item \emph{SGLang \texttt{Qwen4-35B-A3B-NVFP4} ($V=248{,}320,D=2{,}048$, batch-$1$ greedy, no speculation):} stock SGLang $\mathrm{BF16}$ runs $35.12\text{ tok/s}$ ($5.457\text{ ms}$ head), exhaustive fused $\mathrm{BF16}$ reaches $36.03\text{ tok/s}$ ($4.777\text{ ms}$, $+2.6\%$), and $\mathrm{INT8}$ screening with $\mathrm{BF16}$ verification reaches $39.68\text{ tok/s}$ ($2.210\text{ ms}$, $+13.0\%$ over stock and $+10.1\%$ over fused $\mathrm{BF16}$), with all $18/18$ permuted runs emitting identical $192$-token sequences (\texttt{docs/\allowbreak research/\allowbreak qwen4-\allowbreak bf16-\allowbreak head-\allowbreak baseline.md}). Direct CUDA-graph replay drops head latency from $5.262\text{ ms}$ (PyTorch) and $4.907\text{ ms}$ (fused $\mathrm{BF16}$) to $2.075\text{ ms}$ (screened), while rising to $6.767\text{ ms}$ on an adversarial all-zero total-tie row, confirming that pruning gain depends directly on row margin.
+\item \emph{TensorFold \texttt{Inkling-2-Mini} $+$ DFlash2:} fusing block-max selection into the $12$-bit lossless exponent-coded head (\texttt{bf16x\_bmax}) eliminates $[M,V]$ logit allocation, freeing $0.43\text{ GiB}$ of server VRAM ($37.86\to 37.43\text{ GiB}$) with only $0.80\text{ MB}$ scratch while raising $8$-stream \texttt{top\_k=20} throughput by $+2.06\%$ ($193.65\to 197.63\text{ tok/s}$; $+1.97\%$ at $1$~stream) with $0$ parity mismatches across $6/6$ drafted/undrafted replies ($721$ GB10 / $725$ N1X accepted drafts) and deterministic Block Verification (\texttt{BV=0}).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Model / shape ($V\times D$) & Exact & Surv.\ med & \texttt{PT BF16} & \texttt{CU BF16} & \texttt{CU INT8} / gr.\ & Eff.\ BW & Speedup \\
+ & $\mathrm{FP32}$ & (max) & (ms) & (ms) & (ms) & (GB/s, \% STR) & (\texttt{PT} / \texttt{CU}) \\
+\midrule
+\texttt{Qwen3-0.6B} ($151{,}669\times 1{,}024$) & $64/64$ & $1$ ($7$) & $3.46$ & $2.26$ & $1.27$ / $1.27$ & $123.8$ ($84.6\%$) & $2.71\times$ / $1.77\times$ \\
+\texttt{Qwen3-4B} ($151{,}665\times 2{,}560$) & $64/64$ & $1$ ($13$) & $7.74$ & $5.46$ & $2.99$ / $2.99$ & $130.5$ ($90.5\%$) & $2.58\times$ / $1.82\times$ \\
+\texttt{Inkling-2-Mini} ($200{,}058\times 2{,}304$) & $32/32$ & $1$ ($2$) & $12.24$ & $6.57$ & $3.62$ / $3.62$ & $128.2$ ($89.4\%$) & $3.38\times$ / $1.81\times$ \\
+\texttt{27B} aligned ($262{,}144\times 5{,}376$, synth) & $16/16$ & $1$ ($1$) & $27.12$ & $19.38$ & $10.52$ / $10.52$ & $134.4$ ($94.2\%$) & $2.58\times$ / $1.84\times$ \\
+\texttt{27B} Gauss ($262{,}144\times 5{,}376$, synth) & $16/16$ & $132$ ($324$) & $27.94$ & $24.74$ & $10.98$ / $11.01$ & $128.8$ ($88.6\%$) & $2.54\times$ / $2.25\times$ \\
+\bottomrule
+\end{tabular}
+\caption{Single-row ($M=1,k=1$) \texttt{CU INT8} argmax pruning versus dense PyTorch \texttt{BF16} (\texttt{PT BF16}) and custom peak-bandwidth \texttt{BF16} (\texttt{CU BF16}) on \texttt{RTX Spark N1X} (\texttt{research/\allowbreak spark\_\allowbreak int8\_\allowbreak lm\_\allowbreak head\_\allowbreak kernel.py}, $192$~queries, $0$~interval violations, $0$~overflows). On unthrottled \texttt{NVIDIA GB10}, the batched Tensor Core extension (\texttt{bbopen/exact-lm-head}~\cite{bonner2026exactlmhead}) delivers $1.97\times$--$2.78\times$ at $M=1$ and $1.62\times$--$1.80\times$ across $M=4$--$32$ with $0$-ULP divergence against \texttt{bf16\_bmax}.}\label{tab:int8-lm-head}
+\end{table}
+
+\subsection{Representation boundaries: full-vector projections, lossless coding, and negative controls}\label{sec:representation-boundaries}
+
+Three controlled Qwen4 experiments on \texttt{NVIDIA GB10} and \texttt{RTX Spark N1X} isolate the regimes where exact pruning or lossless weight compression fails to yield wall-clock acceleration (Table~\ref{tab:llm-boundaries}):
+
+\begin{enumerate}
+\item \emph{Already-compressed speculative heads (negative control).} On \texttt{RTX Spark N1X} speculative \texttt{Qwen4} TensorFold recipes whose baseline heads already read $4$-bit affine screening weights (\texttt{MTP} recipe, $304\text{ MB}$) or grouped \texttt{FP8G} weights (\texttt{Mia DFlash2}), replacing the baseline head with $511\text{ MB}$ $\mathrm{INT8}$ screening $+$ $\mathrm{BF16}$ verification \emph{reduced} end-to-end throughput by $-5.8\%$ (\texttt{MTP}) and $-7.2\%$ (\texttt{Mia DFlash2}; $-4.7\%$ on warmed $1{,}024$-token counting, $237.2\to 224.5\text{ tok/s}$), while restoring $\mathrm{BF16}$ weights over \texttt{FP8G}/\texttt{MXFP8} altered prose continuations (\texttt{research/\allowbreak qwen4\_tensorfold/\allowbreak README.md}, \texttt{mia.md}). Exactness is always relative to the baseline precision contract, and $8$-bit exact screening improves speed only over wider ($\ge 12$-bit or $16$-bit) head traffic.
+
+\item \emph{Full-vector recurrent projections require lossless coding and exact reduction-tree recovery.} In \texttt{Qwen4-35B-A3B}'s $30$ DeltaNet input projections ($12{,}352\times 2{,}048$, $1.518\text{ GB}$ logical / $1.526\text{ GB}$ padded $\mathrm{BF16}$), downstream recurrence consumes the \emph{entire} $\mathrm{BF16}$ vector rather than a top-$k$ subset; an $\mathrm{INT8}$ row enclosure verified the exact rounded $\mathrm{BF16}$ entry for $0$ of $395{,}264$ elements across $32$ test vectors (\texttt{research/\allowbreak qwen4\_projection\_codec/\allowbreak README.md}). Preserving exact outputs therefore requires zero-error exponent coding~\cite{zhang2025dfloat11,fan2026zipserv} plus matching the reference \texttt{binary32} reduction tree. Using $348{,}204$ cancellation probes to recover the Spark cuBLAS $16$-lane pairwise tree enabled a matched-order packed $\mathrm{BF16}$ kernel ($23.2\%$ byte reduction, $1.166\text{ GB}$): across $30$ projections on \texttt{GB10}, replay latency fell from $10.062\text{ ms}$ (native) to $7.244\text{ ms}$ (matched dense) and $6.535\text{ ms}$ (matched packed). On dedicated \texttt{GB10} SGLang serving, replacing only those $30$ projections raised median paired decode throughput by $+9.8\%$ on short prompts ($26.33\to 28.88\text{ tok/s}$) and $+9.1\%$ on a $3{,}072$-token code prompt ($25.30\to 27.63\text{ tok/s}$), with $+1.8\%$ and $+1.6\%$ attributable specifically to packing over tuned dense and all $128{,}954{,}880$ audited live $\mathrm{BF16}$ outputs matching bit-for-bit over $348$ steps (though stock SGLang itself varied across fixed-seed prose and code runs, keeping whole-server sequence equivalence narrower than per-layer equality; \texttt{research/\allowbreak qwen4\_decode\_trace/\allowbreak README.md}).
+
+\item \emph{Byte reduction does not imply latency reduction: operand order and the FP8 unpacking wall.} Even when representation error is identically zero, wall-clock speed depends on where decompression happens and how much DRAM margin remains (packing studies in \texttt{docs/research/} and \texttt{research/qwen4\_ffn/n1x/README.md}):
+\begin{itemize}
+\item \emph{Shared memory vs.\ register operand order ($\mathrm{BF16}$):} Across the $30$ DeltaNet projections at $8$~verification rows on \texttt{N1X}, shared-memory $\mathrm{BF16}$ unpacking cut storage $23.2\%$ ($1.526\to 1.172\text{ GB}$) yet slowed projection latency from $6.74$ to $11.57\text{ ms}$ ($-12.7\%$ \texttt{MTP} / $-13.5\%$ \texttt{DFlash2} serving vs.\ matched dense $\mathrm{BF16}$). By contrast, register-direct operand-order packing (\texttt{bf16x}) stored $1.4\%$ \emph{more} bytes ($1.188\text{ GB}$) yet ran $2.05\times$ faster than shared-memory packing and beat dense $\mathrm{BF16}$ at every batch size ($6.74\to 5.65\text{ ms}$ at $8$~rows, $10{,}746{,}240/10{,}746{,}240$ bit-exact outputs). Matrix size also matters: on \texttt{N1X}, packed $\mathrm{BF16}$ beat tuned dense by $+22.08\%$ on the $30$ large DeltaNet projections ($6.240\to 5.135\text{ ms}$) yet \emph{regressed} $-9.86\%$ on $40$ smaller shared-expert FFN input projections ($0.732\to 0.792\text{ ms}$).
+\item \emph{Lossless coding of already-quantized $\mathrm{FP8}$ hits an ALU wall:} On the same $30$ DeltaNet matrices quantized to \texttt{MXFP8} ($786.68\text{ MB}$ including $23.84\text{ MB}$ group scales; empirical zero-order entropy $6.677$~bits/weight, ideal floor $657.28\text{ MB}$), \texttt{NWC} layout~$1$ recovered all $758{,}906{,}880$ \texttt{E4M3} bytes bit-for-bit and cut storage $12.83\%$ ($685.74\text{ MB}$), yet even its fastest operand-ordered fused CUDA reader \emph{increased} $8$-row \texttt{N1X} latency by $+65\%$ ($3.183\to 5.254\text{ ms}$, a $+2.071\text{ ms}$ penalty where $12.8\%$ byte reduction yields at most $\sim 0.4\text{ ms}$ bandwidth headroom; $21{,}492{,}480/21{,}492{,}480$ outputs matched). Enabling CUDA generic VMM memory compression ($788.5\text{ MB}$ driver-granted allocation) left $8$-row latency neutral ($3.137\to 3.174\text{ ms}$).
+\end{itemize}
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}%
+>{\raggedright\arraybackslash}p{.22\linewidth}%
+>{\raggedright\arraybackslash}p{.16\linewidth}%
+>{\raggedright\arraybackslash}p{.14\linewidth}%
+>{\raggedright\arraybackslash}p{.19\linewidth}%
+>{\raggedright\arraybackslash}p{.23\linewidth}@{}}
+\toprule
+Regime & Hardware / engine & Storage delta & Speed / latency delta & Exactness \& structural lesson \\
+\midrule
+\texttt{Qwen4} $\mathrm{BF16}$ head (\texttt{int8} screen) & GB10 / SGLang (greedy, $M=1$) & $970\to 487\text{ MiB}$ read ($+511\text{ MB}$ pack) & $35.12\to 39.68\text{ tok/s}$ ($+13.0\%$; head $5.46\to 2.21\text{ ms}$) & $18/18$ exact $192$-ID runs; spikes to $6.77\text{ ms}$ on all-zero total tie \\
+\texttt{Inkling-2} \texttt{bf16x\_bmax} & GB10 / TensorFold (DFlash2) & $-0.43\text{ GiB}$ VRAM ($0.80\text{ MB}$ scratch) & $+2.06\%$ $8$-stream \texttt{top\_k=20} ($193.7\to 197.6\text{ tok/s}$) & $0$ mismatches ($6/6$ replies, \texttt{BV=0}); eliminates $[M,V]$ logit tensor \\
+\texttt{Qwen4} spec.\ heads (\texttt{MTP} / \texttt{Mia}) & N1X / TensorFold (affine4 / FP8G) & $+207\text{ MB}$ vs.\ affine4 copy & $-5.8\%$ (\texttt{MTP}), $-7.2\%$ (\texttt{Mia}) E2E ($-4.7\%$ long count) & Negative control: $8$-bit exact screen loses against $4$-bit/\texttt{FP8G} baselines \\
+\texttt{Qwen4} DeltaNet $\mathrm{BF16}$ (matched packed) & GB10 / SGLang\newline ($30$ layers, $M=1$) & $-23.2\%$ ($1.518\to 1.166\text{ GB}$) & $+9.8\%$ short / $+9.1\%$ $3\text{k}$ ($+1.8\%$ / $+1.6\%$ over dense) & $128.95\text{M}/128.95\text{M}$ live outputs exact via $348\text{k}$-probe cuBLAS tree \\
+\texttt{Qwen4} DeltaNet $\mathrm{BF16}$ (smem vs.\ \texttt{bf16x}) & N1X ($30$ layers, $M=8$ / $40$ FFN) & $-23.2\%$ smem vs.\ $-22.1\%$ \texttt{bf16x} & smem $6.74\to 11.57\text{ ms}$; \texttt{bf16x} $5.65\text{ ms}$ (FFN $-9.86\%$) & Operand-order register unpacking beats smem $2.05\times$; small matrices lose \\
+\texttt{Qwen4} DeltaNet \texttt{MXFP8} (\texttt{NWC} / VMM) & N1X ($30$ layers, $M=8$) & $-12.83\%$ ($786.7\to 685.7\text{ MB}$) & \texttt{NWC} $3.18\to 5.25\text{ ms}$ ($+65\%$); VMM $3.14\to 3.17\text{ ms}$ & $758.9\text{M}$ bytes \& $21.5\text{M}$ outputs exact; unpacking exceeds $<0.4\text{ ms}$ margin \\
+\bottomrule
+\end{tabular}
+\caption{Positive wins and controlled negative boundaries across exact GPU vocabulary screening and lossless weight coding on \texttt{NVIDIA GB10} and \texttt{RTX Spark N1X} (\texttt{bbopen/exact-lm-head}~\cite{bonner2026exactlmhead}, \texttt{docs/research/qwen4-*.md}, \texttt{research/qwen4\_*/README.md}).}\label{tab:llm-boundaries}
+\end{table}
+
+Together, Table~\ref{tab:llm-boundaries} and Section~\ref{sec:shared-accounting} yield one constructive-accounting rule: exact representation compression converts into wall-clock acceleration only when the requested query leaves a pruning margin (top-$k$ selection) or enough redundant bits ($\mathrm{BF16}$ exponents) for register-resident operand-order decoding to pay its arithmetic cost strictly inside the saved memory-transfer margin, while matching (or conservatively guarding against) the target runtime's non-associative floating-point reduction order.

@@ -1,0 +1,7 @@
+(set-logic QF_LRA)
+(set-option :timeout 30000)
+(define-fun mag ((a Real)) Real (ite (< a 0) (- a) a))
+(declare-const x Real)
+(assert (or (= x (- 1)) (= x 1)))
+(assert (distinct x (ite (>= x 0) 1 (- 1))))
+(check-sat)

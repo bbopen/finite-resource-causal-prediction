@@ -1,0 +1,105 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=panelA,
+  width=0.45\linewidth,
+  height=4.7cm,
+  xmin=-0.06, xmax=1.02,
+  ymin=-0.18, ymax=0.73,
+  xtick={0,0.25,0.5,0.75,1},
+  ytick={-0.1,0,0.2,0.4,0.6},
+  xmajorgrids=true,
+  ymajorgrids=true,
+  grid style={rcedge!25},
+  axis x line*=bottom,
+  axis y line*=left,
+  axis line style={rcedge},
+  tick label style={font=\scriptsize,color=rctext},
+  xlabel={Ray parameter $t\in[0,1]$},
+  ylabel={Valid answers $J_e(\gamma(t))$},
+  xlabel style={font=\footnotesize,color=rctext},
+  ylabel style={font=\footnotesize,color=rctext},
+  title={(a) Strict vertex ($s_0<s_1$, $\rho=3/2$)},
+  title style={font=\small\bfseries,color=rctext,at={(0,1.02)},anchor=south west},
+  clip=true,
+]
+% Wedge fill between y_lo = 0.60 - 0.75 t and y_hi = 0.65 - 0.50 t
+\fill[rcteall!22] (axis cs:0,0.60) -- (axis cs:1,-0.15) -- (axis cs:1,0.15) -- (axis cs:0,0.65) -- cycle;
+\draw[rcnavy, thin] (axis cs:0,0.65) -- (axis cs:1,0.15);
+\draw[rcnavy, thin, dashed] (axis cs:0,0.60) -- (axis cs:1,-0.15);
+
+% 5 exact pairwise-disjoint vertical intervals J_e(gamma(t_i))
+\draw[rcteald, line width=2.2pt] (axis cs:0.0000,0.6000) -- (axis cs:0.0000,0.6500);
+\draw[rcteald, line width=2.2pt] (axis cs:0.1050,0.5212) -- (axis cs:0.1050,0.5975);
+\draw[rcteald, line width=2.2pt] (axis cs:0.2625,0.4031) -- (axis cs:0.2625,0.5187);
+\draw[rcteald, line width=2.2pt] (axis cs:0.4988,0.2259) -- (axis cs:0.4988,0.4006);
+\draw[rcteald, line width=2.2pt] (axis cs:0.8531,-0.0398) -- (axis cs:0.8531,0.2234);
+\addplot[only marks, mark=*, mark options={fill=rcteald, draw=rcteald, scale=0.45}] coordinates {
+  (0.0000,0.6000) (0.0000,0.6500)
+  (0.1050,0.5212) (0.1050,0.5975)
+  (0.2625,0.4031) (0.2625,0.5187)
+  (0.4988,0.2259) (0.4988,0.4006)
+  (0.8531,-0.0398) (0.8531,0.2234)
+};
+% Thin separator guides between consecutive packed levels
+\draw[rcedge, dotted] (axis cs:0,0.5988) -- (axis cs:0.45,0.5988);
+\draw[rcedge, dotted] (axis cs:0.10,0.5200) -- (axis cs:0.55,0.5200);
+\draw[rcedge, dotted] (axis cs:0.26,0.4018) -- (axis cs:0.70,0.4018);
+\draw[rcedge, dotted] (axis cs:0.50,0.2246) -- (axis cs:0.95,0.2246);
+
+\node[font=\tiny, color=rctext, anchor=west] at (axis cs:0.32,0.62) {geometric spacing ($\log(1/\delta)$)};
+\end{axis}
+
+\begin{axis}[
+  name=panelB,
+  at={(panelA.south east)},
+  xshift=1.45cm,
+  width=0.45\linewidth,
+  height=4.7cm,
+  xmin=-0.06, xmax=1.06,
+  ymin=0.46, ymax=0.73,
+  xtick={0,0.25,0.5,0.75,1},
+  ytick={0.48,0.54,0.60,0.66,0.72},
+  xmajorgrids=true,
+  ymajorgrids=true,
+  grid style={rcedge!25},
+  axis x line*=bottom,
+  axis y line*=left,
+  axis line style={rcedge},
+  tick label style={font=\scriptsize,color=rctext},
+  xlabel={Ray parameter $t\in[0,1]$},
+  ylabel={Valid answers $J_e(\gamma(t))$},
+  xlabel style={font=\footnotesize,color=rctext},
+  ylabel style={font=\footnotesize,color=rctext},
+  title={(b) Neutral face ($s_0=s_1$, tied peak)},
+  title style={font=\small\bfseries,color=rctext,at={(0,1.02)},anchor=south west},
+  clip=true,
+]
+% Tube fill between y_lo = 0.6725 - 0.1875 t and y_hi = 0.7025 - 0.1875 t
+\fill[rcorange!16] (axis cs:0,0.6725) -- (axis cs:1,0.4850) -- (axis cs:1,0.5150) -- (axis cs:0,0.7025) -- cycle;
+\draw[rcnavy, thin] (axis cs:0,0.7025) -- (axis cs:1,0.5150);
+\draw[rcnavy, thin, dashed] (axis cs:0,0.6725) -- (axis cs:1,0.4850);
+
+% 7 exact pairwise-disjoint vertical intervals at uniform t_i = 0.165 i
+\draw[rcorange, line width=2.2pt] (axis cs:0.000,0.6725) -- (axis cs:0.000,0.7025);
+\draw[rcorange, line width=2.2pt] (axis cs:0.165,0.6416) -- (axis cs:0.165,0.6716);
+\draw[rcorange, line width=2.2pt] (axis cs:0.330,0.6106) -- (axis cs:0.330,0.6406);
+\draw[rcorange, line width=2.2pt] (axis cs:0.495,0.5797) -- (axis cs:0.495,0.6097);
+\draw[rcorange, line width=2.2pt] (axis cs:0.660,0.5487) -- (axis cs:0.660,0.5787);
+\draw[rcorange, line width=2.2pt] (axis cs:0.825,0.5178) -- (axis cs:0.825,0.5478);
+\draw[rcorange, line width=2.2pt] (axis cs:0.990,0.4869) -- (axis cs:0.990,0.5169);
+\addplot[only marks, mark=*, mark options={fill=rcorange, draw=rcorange, scale=0.45}] coordinates {
+  (0.000,0.6725) (0.000,0.7025)
+  (0.165,0.6416) (0.165,0.6716)
+  (0.330,0.6106) (0.330,0.6406)
+  (0.495,0.5797) (0.495,0.6097)
+  (0.660,0.5487) (0.660,0.5787)
+  (0.825,0.5178) (0.825,0.5478)
+  (0.990,0.4869) (0.990,0.5169)
+};
+\node[font=\tiny, color=rctext, anchor=west] at (axis cs:0.34,0.688) {uniform width $2\delta$ ($\Omega(1/\delta)$)};
+\end{axis}
+\end{tikzpicture}
+\caption{Continuous-input extremal rays from Theorem~\ref{thm:ext-geom}. (a)~On a strict vertex ($\mathrm{RC}[1/4,1/2]$, $\gamma(t)=[1-t]$, $\delta=0.025$), endpoint slopes $s_0=1/2 < s_1=3/4$ ($\rho=3/2$) give valid-answer intervals of width $2\delta+(s_1-s_0)t$, packing $\Omega(\log(1/\delta))$ disjoint intervals ($5$ shown). (b)~On a tied-peak neutral face ($\mathrm{RC}[1/4,3/4]$, $\gamma(t)=[1-t,1]$, $\delta=0.015$), equal endpoint slopes $s_0=s_1=3/16$ maintain constant width $2\delta=0.03$, forcing uniform $\Omega(1/\delta)$ packing ($7$ disjoint intervals shown).}\label{fig:extremal-ray}
+\end{figure}

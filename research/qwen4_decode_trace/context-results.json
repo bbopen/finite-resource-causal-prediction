@@ -1,0 +1,163 @@
+{
+  "prompt_tokens": 3072,
+  "timed_requests": 18,
+  "tok_s": {
+    "stock": {
+      "median": 25.302175594313653,
+      "min": 25.292345255736944,
+      "max": 33.50629196175286
+    },
+    "dense": {
+      "median": 27.197239355203525,
+      "min": 27.165437366662957,
+      "max": 35.985758419640725
+    },
+    "packed": {
+      "median": 27.63003344996492,
+      "min": 27.526868333743177,
+      "max": 33.866275478395316
+    }
+  },
+  "paired_gain": {
+    "dense_vs_stock": {
+      "median": 0.07450205319644154,
+      "min": 0.07398448743753816,
+      "max": 0.07549689439776897,
+      "positive": 6
+    },
+    "packed_vs_stock": {
+      "median": 0.091401269085853,
+      "min": 0.010743758726073693,
+      "max": 0.09272893089554923,
+      "positive": 6
+    },
+    "packed_vs_dense": {
+      "median": 0.01568616753683094,
+      "min": -0.05889782609357519,
+      "max": 0.01693507409915762,
+      "positive": 5
+    }
+  },
+  "full_sequence_matches": 0,
+  "distinct_stock_sequences": 6,
+  "audited_elements": 23345280,
+  "mismatches": 0,
+  "trace": {
+    "by_round": {
+      "trace": {
+        "forward_ms": 29.9696,
+        "routed_expert_ms": 3.5646399999999994,
+        "component_ms": {
+          "DeltaNet input projections": 8.230879999999999,
+          "DeltaNet output projections": 2.302208,
+          "Other DeltaNet operations": 0.5548480000000029,
+          "Feed-forward stages including MoE": 7.548255999999999,
+          "Full-attention stages": 3.6955199999999997,
+          "Logits processing including stock head": 5.359936,
+          "Remaining model-forward time": 2.2505599999999966
+        }
+      }
+    },
+    "steps": 75,
+    "requests": 5,
+    "per_step_counts": {
+      "graph": 1,
+      "deltanet": 30,
+      "gdn_input": 30,
+      "gdn_output": 30,
+      "ffn": 40,
+      "routed_experts": 40,
+      "full_attention": 10,
+      "logits": 1
+    },
+    "component_ms": {
+      "DeltaNet input projections": {
+        "median": 8.229536000000001,
+        "min": 8.207872000000002,
+        "max": 8.308288
+      },
+      "DeltaNet output projections": {
+        "median": 2.300736,
+        "min": 2.2928319999999998,
+        "max": 2.3161599999999996
+      },
+      "Other DeltaNet operations": {
+        "median": 0.5548480000000029,
+        "min": 0.5533760000000005,
+        "max": 0.557759999999996
+      },
+      "Feed-forward stages including MoE": {
+        "median": 7.553152,
+        "min": 7.509792000000001,
+        "max": 7.600351999999998
+      },
+      "Full-attention stages": {
+        "median": 3.7004159999999997,
+        "min": 3.6900480000000004,
+        "max": 3.7266240000000006
+      },
+      "Logits processing including stock head": {
+        "median": 5.359776,
+        "min": 5.338112,
+        "max": 5.371232
+      },
+      "Remaining model-forward time": {
+        "median": 2.2455359999999978,
+        "min": 2.2389760000000045,
+        "max": 2.272000000000002
+      }
+    },
+    "component_fraction": {
+      "DeltaNet input projections": {
+        "median": 0.27468332075714036,
+        "min": 0.2742681226643195,
+        "max": 0.27539228284132716
+      },
+      "DeltaNet output projections": {
+        "median": 0.07679716786463527,
+        "min": 0.07649591707403461,
+        "max": 0.07689351484613269
+      },
+      "Other DeltaNet operations": {
+        "median": 0.018549230153711106,
+        "min": 0.01847638030184112,
+        "max": 0.018583633881868008
+      },
+      "Feed-forward stages including MoE": {
+        "median": 0.2519141487987876,
+        "min": 0.25171424823188987,
+        "max": 0.2524176916084752
+      },
+      "Full-attention stages": {
+        "median": 0.12346393160933646,
+        "min": 0.12254706409563182,
+        "max": 0.12376161876850417
+      },
+      "Logits processing including stock head": {
+        "median": 0.17889085347753703,
+        "min": 0.1785892828660096,
+        "max": 0.17925285932864346
+      },
+      "Remaining model-forward time": {
+        "median": 0.07510962732618912,
+        "min": 0.07492875288534691,
+        "max": 0.07550857073062543
+      }
+    },
+    "request_median_forward_ms": {
+      "median": 29.91664,
+      "min": 29.81872,
+      "max": 30.241312
+    },
+    "whole_forward_ms": {
+      "median": 29.9696,
+      "min": 29.750048,
+      "max": 33.29312
+    },
+    "routed_expert_module_ms": {
+      "median": 3.5646399999999994,
+      "min": 3.4901440000000004,
+      "max": 3.856736
+    }
+  }
+}

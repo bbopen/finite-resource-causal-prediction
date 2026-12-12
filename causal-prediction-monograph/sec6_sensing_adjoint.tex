@@ -1,0 +1,117 @@
+\section{Terminal Acquisition, Positive-Adjoint Error Transport, and Shared Accounting}\label{sec:sensing-adjoint}
+
+We now turn to the third core question of Section~\ref{sec:problem}: given an observable functional of bounded unknown loads or coupled subsystem errors, how do local read caps and per-node tolerances transport to the requested global error? One positive-adjoint inequality carries sparse terminal sensing, contractive network tolerances, and screened equilibrium bounds before combining with shared-resource table accounting.
+
+\subsection{Optimal adaptive acquisition and finite terminal messages}\label{sec:terminal-frontier}
+
+Consider estimating an affine scalar functional over independent bounded coordinates $x_i$ and bounded model discrepancy~$\omega$:
+\begin{equation}
+y = y_0 + \sum_{i=1}^n a_i x_i + \omega\,, \qquad |x_i|\le r_i\,,\qquad |\omega|\le\Delta\,.
+\label{eq:spatial-affine}
+\end{equation}
+At each site~$i$, a finite menu of sensors offers a reading~$z$ satisfying $|z-x_i|\le\eta_{ij}$ at acquisition price $p_{ij}>0$. A deterministic adaptive policy may choose query locations and precisions interactively up to worst-case acquisition cap~$C$, then emit one of $K\ge 1$ discrete labels to reconstruct~$y$. Set prior radius $W=\sum_{i=1}^n |a_i|r_i$, plan recoverable radius $V(A)=\sum_{i=1}^n |a_i|(r_i-h_i)$ for residual radii~$h_i$, and optimal fixed-plan recovery $V_C=\max_{\operatorname{cost}(A)\le C} V(A)$.
+
+\begin{theorem}[Exact minimax terminal error]\label{thm:terminal-frontier}
+For every acquisition cap $C\ge 0$ and message alphabet size $K\ge 1$, the optimal worst-case terminal error across all deterministic adaptive policies and arbitrary encoders satisfies
+\begin{equation}
+E^*(C,K) = \Delta + W - V_C + \frac{V_C}{K}\,,
+\label{eq:terminal-error}
+\end{equation}
+attained by an offline fixed selection of reads followed by uniform $K$-bin scalar quantization on $[-V_C,V_C]$. Across $b$ independent coordinate blocks with separate acquisition caps $C_j$ and target tolerances $\varepsilon_j > R_j = \Delta_j + W_j - V_j$, the minimal joint message alphabet has size $\prod_{j=1}^b \max(1,\lceil V_j/(\varepsilon_j-R_j)\rceil)$.
+\end{theorem}
+\begin{proof}
+Projecting each purchased reading onto $[-(r_i-h_i),r_i-h_i]$ locates the estimator inside $[-V_C,V_C]$ within residual radius $\Delta+W-V_C$; partitioning $[-V_C,V_C]$ into $K$ equal bins adds $V_C/K$. Conversely, for any $t\in[-1,1]$, answering every coordinate-$i$ query with $z=\operatorname{sgn}(a_i)t(r_i-\min(r_i,\eta))$ stays consistent along any adaptive query tree and embeds an output interval centered at $y_0+tV_C$ of half-width $R=\Delta+W-V_C$; evaluating $K+1$ evenly spaced values $t_j=-1+2j/K$ yields $K+1$ separated intervals unless $e\ge R+V_C/K$.
+\end{proof}
+
+Applying~\eqref{eq:terminal-error} to stable discrete relaxation $x_{t+1}=\lambda x_t+(1-\lambda)u_t$ ($0<\lambda<1$, $|u_t|\le 1$) with random-access reads of accuracy~$\eta$ gives $E^*(q,K)=\Delta+\eta+(1-\eta)/K+(1-\eta)(1-1/K)\lambda^q$. At $\lambda=3/4$, $\Delta=0.005$, $\eta=0.01$, and tolerance $0.02$, eight message bits require $24$ reads whereas ten bits need $20$ and sixteen bits need $19$.
+
+\subsection{Master positive-adjoint error transport}\label{sec:master-adjoint}
+
+In coupled $N$-site systems, computing tight error bounds at one queried observable $\langle c,e\rangle$ avoids global matrix inversion via a single finite positive-adjoint identity proved in \texttt{CompositionalNetwork.lean} (Table~\ref{tab:corr-part5}).
+
+\begin{theorem}[Master positive-adjoint error transport and active-support allocation]\label{thm:comp-adjoint}
+Let $P\in\mathbb{R}_{\ge 0}^{N\times N}$ be a nonnegative operator, $e,b,c,v\in\mathbb{R}_{\ge 0}^N$, and $M\ge 0$ obey $e\le b + Pe$ coordinatewise, $e\le M\mathbf{1}$, and nonnegative adjoint residual $r \coloneqq c + P^\top v - v \ge 0$.
+\begin{enumerate}
+\item (Master transport inequality.) Every nonnegative observable weights the local source vector~$b$ inside $\operatorname{supp}(v)$ and absorbs residual mass $\|r\|_1=\sum_{i=1}^N r_i$ linearly against global cap~$M$:
+\begin{equation}
+\langle c,e\rangle = \langle v, (I-P)e\rangle + \langle r,e\rangle \le \langle v,b\rangle + M\|r\|_1\,.
+\label{eq:comp-master-adjoint}
+\end{equation}
+\item (Contractive network specialization.) If $e_i\le\varepsilon_i+\sum_j\Gamma_{ij}e_j$ with $\Gamma_{ij}\ge 0$, $\sum_j\Gamma_{ij}\le\rho<1$, and $\varepsilon_i\le\varepsilon_{\max}$, then $e\le (\varepsilon_{\max}/(1-\rho))\mathbf{1}$ uniformly and~\eqref{eq:comp-master-adjoint} with $P=\Gamma$, $b=\varepsilon$, $M=\varepsilon_{\max}/(1-\rho)$ gives
+\begin{equation}
+\sum_{i=1}^N c_i e_i \le \sum_{i=1}^N v_i\varepsilon_i + \frac{\sum_{i=1}^N r_i}{1-\rho}\,\varepsilon_{\max}\,.
+\label{eq:comp-adj-contr}
+\end{equation}
+\item (Screened substochastic specialization and active-support slack.) If $e_i\le d_i\varepsilon_i+\sum_j P_{ij}e_j$ with $d_i=1-\sum_j P_{ij}>0$ and $\varepsilon_i\le\varepsilon_{\max}$, then $e\le\varepsilon_{\max}\mathbf{1}$ uniformly, exact screened mass balance $\sum_i d_i v_i+\sum_i r_i=\sum_i c_i$ holds, and~\eqref{eq:comp-master-adjoint} gives
+\begin{equation}
+\sum_{i=1}^N c_i e_i \le \sum_{i=1}^N (d_i v_i)\varepsilon_i + \Bigl(\sum_{i=1}^N r_i\Bigr)\varepsilon_{\max}\,.
+\label{eq:comp-adj-screen}
+\end{equation}
+Moreover, if sites in $S=\operatorname{supp}(v)=\{i : v_i\ne 0\}$ run local checkpoints of error $\varepsilon_i\le D_{\mathrm{loc},i}/2+\delta_{\mathrm{loc},i}$ with $(\sum_i r_i)\varepsilon_{\max}\le\delta_{\mathrm{tot}}/2$ and $\sum_{i\in S}(d_i v_i)\delta_{\mathrm{loc},i}\le\delta_{\mathrm{tot}}/2$, then the uniform cap on all sites suffices outside~$S$. Only sites in~$S$ need individual slack allocations, and
+\begin{equation}
+\sum_{i=1}^N c_i e_i \le \sum_{i\in S}(d_i v_i)\frac{D_{\mathrm{loc},i}}{2} + \delta_{\mathrm{tot}}\,.
+\label{eq:comp-active}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Because $v\ge 0$ and $(I-P)e\le b$, pairing gives $\langle v,(I-P)e\rangle\le\langle v,b\rangle$, while substituting $c=v-P^\top v+r$ and transposing $\langle P^\top v,e\rangle=\langle v,Pe\rangle$ proves the exact identity $\langle c,e\rangle=\langle v,(I-P)e\rangle+\langle r,e\rangle$, bounded by $\langle v,b\rangle+M\|r\|_1$ since $0\le e\le M\mathbf{1}$ and $r\ge 0$. Uniform bounds $e\le(\varepsilon_{\max}/(1-\rho))\mathbf{1}$ and $e\le\varepsilon_{\max}\mathbf{1}$ follow separately by maximizing $e_{i_{\max}}$ over $i\in\mathrm{Fin}\,N$, yielding~\eqref{eq:comp-adj-contr}, \eqref{eq:comp-adj-screen}, and~\eqref{eq:comp-active}; summing $d_i v_i+r_i$ cancels $\sum_j P_{ji}v_j-\sum_j P_{ij}v_i$ identically (full Lean declaration index in Table~\ref{tab:corr-part5}).
+\end{proof}
+
+A site with $v_j=0$ drops out of $\langle v,b\rangle$ but may influence $\langle r,e\rangle$. Take $P_{12}=1/10$ with every other entry zero, $c=v=(1,0)^\top$ and $\varepsilon=(0,t)^\top$ for $0\le t\le1$. Equality in the screened recurrence gives $e=(t/10,t)^\top$ and $r=(0,1/10)^\top$. The entire target error $t/10$ comes through the residual. Omitting an update therefore requires a bound on the resulting local error that preserves the residual budget.
+
+Exact $\mathbb{Q}$-checks in \texttt{supplement/compositional\_verify.py} verify~\eqref{eq:comp-adj-screen}--\eqref{eq:comp-active} on an $8\times 8$ screened grid ($\rho=1/3$, $\sum_j v_j\approx 1.473088<1.50$) and on a decoupled $4\times 4$ active block where assigning error $1/2$ to all $48$ inactive sites keeps target error exact at $\delta_{\mathrm{tot}}=10^{-3}$ while $+10^{-4}$ extra slack breaks the bound ($0.001101>0.001$).
+
+\subsection{Application: sparse positive-adjoint local sensing}\label{sec:spatial-sensing}
+
+Consider a steady screened network $x=D_{\mathrm{sh}}f+Px$ with bounded loads $|f_i|\le 1$, substochastic coupling $P\mathbf{1}\le\rho\mathbf{1}$ ($\rho<1$), and shunt diagonal $D_{\mathrm{sh}}=\operatorname{diag}(\mathbf{1}-P\mathbf{1})$. A target observable at site~$o$ satisfies $x_o=w^\top f$ for exact Green weights $w=D_{\mathrm{sh}}(I-P^\top)^{-1}e_o\ge 0$, $\mathbf{1}^\top w=1$. For unit-cost load measurements of noise radius $\eta_i$, put $c_i=(1-\eta_i)_+$, let $V_q$ sum the $q$ largest values $c_i w_i$, and set $\alpha_K=1-1/K$. Combining Theorem~\ref{thm:comp-adjoint}(3)'s screened mass conservation with top-$q$ selection and Theorem~\ref{thm:terminal-frontier} yields constructive two-sided local sensing bounds using only the sparse support of an approximate push vector~\cite{andersen}.
+
+\begin{corollary}[Sparse positive-adjoint residual enclosure]\label{prop:sparse-residual}
+For any sparse $v\ge 0$ with residual $r=e_o+P^\top v-v\ge 0$, mass $m=\mathbf{1}^\top r$, and approximate weights $b=D_{\mathrm{sh}}v$, let $L_q$ sum the $q$ largest values $c_i b_i$. Then
+\begin{equation}
+L_q \le V_q \le \min(1,L_q+m)\,, \qquad
+1-\alpha_K\min(1,L_q+m) \le E^*(q,K) \le 1-\alpha_K L_q\,,
+\label{eq:sparse-residual}
+\end{equation}
+and the upper bound $1-\alpha_K L_q$ is realized using only $\operatorname{supp}(v)$ and the $q$ chosen load locations.
+\end{corollary}
+\begin{proof}
+Writing $w-b=D_{\mathrm{sh}}(I-P^\top)^{-1}r\ge 0$ and summing via $\mathbf{1}^\top D_{\mathrm{sh}}(I-P^\top)^{-1}=\mathbf{1}^\top$ gives $\mathbf{1}^\top(w-b)=m$ (exact mass balance matching Theorem~\ref{thm:comp-adjoint}(3)), trapping $V_q-L_q\in[0,m]$; Theorem~\ref{thm:terminal-frontier} converts $V_q$ to minimax error~\eqref{eq:sparse-residual}.
+\end{proof}
+
+\input{figures/spatial_figure}
+
+Figure~\ref{fig:network}(left) displays this sparse local sensing witness on a $2^{40}$-site ($2^{20}\times 2^{20}$) periodic screened lattice ($c_{ij}\in[1,6]$, $g_i=32-\sum_j c_{ij}$, $\rho\le 24/32$): inspecting $265$ rows ($650$ pairs) across twelve propagation layers proves that at tolerance $0.01$ and $8$ message bits ($K=256$), $22$ reads suffice ($\le 0.009481024$ exact, $\le 0.009966573$ at $1/1024$ quantization) whereas any adaptive $21$-read policy incurs error $\ge 0.010002214$; at tolerance $0.05$, $7$ reads are exact, and sensor noise $1/2$ on one sublattice triggers a one-row infeasibility witness below $3347/8192$. Appendix~\ref{app:spatial-spectral} develops companion spatial and algebraic results: nonlinear space--time light cones (Theorem~\ref{thm:spacetime-cone}), fixed-domain mesh refinement separating rough $\Theta(N)$ from H\"older-regular sensing (Theorem~\ref{thm:mesh-dichotomy}, plotted in Figure~\ref{fig:network}(right)), discrete LTI cascade tail sandwiches (Theorem~\ref{thm:comp-conv}), and sharp BitFSAI conditioning $32041/18816$ (Theorem~\ref{thm:bitfsai}).
+
+\subsection{Shared read-only table and periodic clock accounting}\label{sec:shared-accounting}
+
+Constructive decoders (Appendix~\ref{app:decoders}, Theorem~\ref{thm:computable-decoders}) implement continuous real-valued envelopes in $\mathbb{Q}$ and dyadic tables via \texttt{dyadic\_table\_compression}, whose Lean type \texttt{tbl : C -> Fin K -> Int} (\texttt{ComputableDecoders.lean:650}) makes phase dependence explicit: a phase-independent predictor ($C=\mathrm{Unit}$) needs a $K$-entry table, a generic $P$-periodic predictor ($C=\mathrm{Fin}\,P$) needs up to $PK$ entries, and unrestricted time ($C=\mathbb{N}$) does not compress to a finite lookup table without extra structural symmetry. Accounting explicitly for shared tables and clocks gives exact combinatorial breakeven across $N$ replicated network components (\texttt{CompositionalNetwork.lean:247,257}).
+
+\begin{theorem}[Shared-table breakeven and allocated periodic cardinality]\label{thm:shared-table-breakeven}
+For natural numbers $N,P_{\mathrm{bits}},T_{\mathrm{bits}},C_{\mathrm{bits}},W_{\mathrm{bits}}$:
+\begin{enumerate}
+\item If per-component persistent state satisfies $C_{\mathrm{bits}}\le W_{\mathrm{bits}}$ and immutable shared table plus shared clock bits obey $P_{\mathrm{bits}}+T_{\mathrm{bits}}\le N(W_{\mathrm{bits}}-C_{\mathrm{bits}})$, total shared-network memory satisfies $P_{\mathrm{bits}}+T_{\mathrm{bits}}+N C_{\mathrm{bits}}\le N W_{\mathrm{bits}}$.
+\item Sharing one period-$P$ phase register across $N$ homogeneous $K$-state periodic machines yields exact allocated state type cardinality $|\operatorname{Fin}\,P \times (\operatorname{Fin}\,N\to\operatorname{Fin}\,K)| = P K^N$ (reachable or minimal states may be strictly fewer).
+\end{enumerate}
+\end{theorem}
+
+At equal accuracy on $\mathrm{PL}[2,3]$ ($H=999$, $\delta=10^{-9}$; Appendix~\ref{app:decoders} Table~\ref{tab:benchmark}), the transported dyadic decoder uses $325N+792$ bits ($325N+802$ with its $10$-bit clock), whereas on-the-fly sliding windows use $999N$ bits ($43{,}912+999N$ with a precomputed $44$-bit weight table). Thus $N=2$ is the exact first integer yielding a saving in allocated storage ($1{,}442$ or $1{,}452$ bits vs.\ $1{,}998$ bits), approaching a $3.07\times$ reduction as $N$ grows (Table~\ref{tab:compositional-amort}).
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Components $N$ & \texttt{PL-TransportQ} & \texttt{PL-TransportQ} & \texttt{PL-Window} & \texttt{PL-Window} \\
+ & ($792+325N$) & (+10b clock) & (on-the-fly, $0$-tbl) & ($43{,}912$-bit 44b tbl) \\
+\midrule
+$1$ & $1{,}117$ & $1{,}127$ & $999$ & $44{,}911$ \\
+$2$ & $1{,}442$ & $1{,}452$ & $1{,}998$ & $45{,}910$ \\
+$10$ & $4{,}042$ & $4{,}052$ & $9{,}990$ & $53{,}902$ \\
+$100$ & $33{,}292$ & $33{,}302$ & $99{,}900$ & $143{,}812$ \\
+$1{,}000$ & $325{,}792$ & $325{,}802$ & $999{,}000$ & $1{,}042{,}912$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact total-bit breakeven for Theorem~\ref{thm:shared-table-breakeven} ($\mathrm{PL}[2,3]$, $H=999$, $\delta=10^{-9}$, \texttt{supplement/\allowbreak compositional\_\allowbreak verify.py}).}\label{tab:compositional-amort}
+\end{table}
+
+The comparison counts persistent state and shared tables. It gives no bound on the time or work required to evaluate a decoder.

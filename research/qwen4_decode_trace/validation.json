@@ -1,0 +1,33 @@
+{
+  "requests": 108,
+  "timed_short": 54,
+  "timed_context": 18,
+  "paired_gain_omitting_final_token": {
+    "short": {
+      "stock": 0.09803827971932288,
+      "dense": 0.01767106662657758
+    },
+    "context": {
+      "stock": 0.09130636166975914,
+      "dense": 0.01573225169131376
+    }
+  },
+  "gpu_samples": 1006,
+  "first_sample_epoch": 1796450788.574959,
+  "last_sample_epoch": 1796451340.2692757,
+  "max_sampling_gap_seconds": 0.7514529228210449,
+  "foreign_gpu_samples": 0,
+  "overlapping_requests": 0,
+  "mode_counts": {
+    "stock": 26,
+    "dense": 26,
+    "packed": 26,
+    "trace": 26,
+    "audit": 4
+  },
+  "uninstrumented_median_ms_per_token": {
+    "stock": 37.98183038965554,
+    "dense": 35.21705712620659,
+    "packed": 34.62671306302869
+  }
+}

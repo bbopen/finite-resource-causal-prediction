@@ -1,0 +1,50 @@
+{
+  "holder_q1_upper": {
+    "status": "unsat",
+    "exact_radius": "2/9",
+    "optimal_locations": [
+      2
+    ]
+  },
+  "holder_q1_attained": {
+    "status": "sat",
+    "exact_radius": "2/9",
+    "optimal_locations": [
+      2
+    ]
+  },
+  "holder_q2_upper": {
+    "status": "unsat",
+    "exact_radius": "5/36",
+    "optimal_locations": [
+      1,
+      2
+    ]
+  },
+  "holder_q2_attained": {
+    "status": "sat",
+    "exact_radius": "5/36",
+    "optimal_locations": [
+      1,
+      2
+    ]
+  },
+  "holder_q3_upper": {
+    "status": "unsat",
+    "exact_radius": "1/18",
+    "optimal_locations": [
+      1,
+      2,
+      3
+    ]
+  },
+  "holder_q3_attained": {
+    "status": "sat",
+    "exact_radius": "1/18",
+    "optimal_locations": [
+      1,
+      2,
+      3
+    ]
+  }
+}

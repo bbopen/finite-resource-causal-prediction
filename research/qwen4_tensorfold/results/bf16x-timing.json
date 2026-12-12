@@ -1,0 +1,784 @@
+{
+  "device": "NVIDIA RTX Spark N1X (6144-core Blackwell RTX GPU)",
+  "weights": 758906880,
+  "empirical_word_entropy_bits": 10.638571981306526,
+  "bf16x_bytes": 1188476416,
+  "raw_tiles": 74723,
+  "checked_outputs_per_arm": 10746240,
+  "stock_relative_rms_vs_bf16": [
+    0.026827409863471985,
+    0.02676057070493698,
+    0.02670368365943432,
+    0.026778701692819595
+  ],
+  "observations": [
+    {
+      "rows": 1,
+      "block": 0,
+      "arm": "dense",
+      "ms_per_30_layers": 6.3400318145751955
+    },
+    {
+      "rows": 1,
+      "block": 0,
+      "arm": "original_packed",
+      "ms_per_30_layers": 12.437849426269532
+    },
+    {
+      "rows": 1,
+      "block": 0,
+      "arm": "stock_mxfp8",
+      "ms_per_30_layers": 3.4842945098876954
+    },
+    {
+      "rows": 1,
+      "block": 0,
+      "arm": "bf16x",
+      "ms_per_30_layers": 5.777286529541016
+    },
+    {
+      "rows": 1,
+      "block": 1,
+      "arm": "original_packed",
+      "ms_per_30_layers": 11.929087829589843
+    },
+    {
+      "rows": 1,
+      "block": 1,
+      "arm": "bf16x",
+      "ms_per_30_layers": 5.119839859008789
+    },
+    {
+      "rows": 1,
+      "block": 1,
+      "arm": "dense",
+      "ms_per_30_layers": 6.561293029785157
+    },
+    {
+      "rows": 1,
+      "block": 1,
+      "arm": "stock_mxfp8",
+      "ms_per_30_layers": 3.4103103637695313
+    },
+    {
+      "rows": 1,
+      "block": 2,
+      "arm": "bf16x",
+      "ms_per_30_layers": 5.130636978149414
+    },
+    {
+      "rows": 1,
+      "block": 2,
+      "arm": "stock_mxfp8",
+      "ms_per_30_layers": 3.2904640197753907
+    },
+    {
+      "rows": 1,
+      "block": 2,
+      "arm": "original_packed",
+      "ms_per_30_layers": 11.987468719482422
+    },
+    {
+      "rows": 1,
+      "block": 2,
+      "arm": "dense",
+      "ms_per_30_layers": 6.793068695068359
+    },
+    {
+      "rows": 1,
+      "block": 3,
+      "arm": "stock_mxfp8",
+      "ms_per_30_layers": 3.430003356933594
+    },
+    {
+      "rows": 1,
+      "block": 3,
+      "arm": "dense",
+      "ms_per_30_layers": 6.286431884765625
+    },
+    {
+      "rows": 1,
+      "block": 3,
+      "arm": "bf16x",
+      "ms_per_30_layers": 5.637299346923828
+    },
+    {
+      "rows": 1,
+      "block": 3,
+      "arm": "original_packed",
+      "ms_per_30_layers": 11.361497497558593
+    },
+    {
+      "rows": 1,
+      "block": 4,
+      "arm": "stock_mxfp8",
+      "ms_per_30_layers": 3.3489215850830076
+    },
+    {
+      "rows": 1,
+      "block": 4,
+      "arm": "dense",
+      "ms_per_30_layers": 6.347475051879883
+    },
+    {
+      "rows": 1,
+      "block": 4,
+      "arm": "bf16x",
+      "ms_per_30_layers": 5.6676288604736325
+    },
+    {
+      "rows": 1,
+      "block": 4,
+      "arm": "original_packed",
+      "ms_per_30_layers": 11.451007843017578
+    },
+    {
+      "rows": 1,
+      "block": 5,
+      "arm": "bf16x",
+      "ms_per_30_layers": 5.814419174194336
+    },
+    {
+      "rows": 1,
+      "block": 5,
+      "arm": "stock_mxfp8",
+      "ms_per_30_layers": 3.0268224716186523
+    },
+    {
+      "rows": 1,
+      "block": 5,
+      "arm": "original_packed",
+      "ms_per_30_layers": 12.095340728759766
+    },
+    {
+      "rows": 1,
+      "block": 5,
+      "arm": "dense",
+      "ms_per_30_layers": 6.25214729309082
+    },
+    {
+      "rows": 1,
+      "block": 6,
+      "arm": "original_packed",
+      "ms_per_30_layers": 11.652953338623046
+    },
+    {
+      "rows": 1,
+      "block": 6,
+      "arm": "bf16x",
+      "ms_per_30_layers": 5.323155212402344
+    },
+    {
+      "rows": 1,
+      "block": 6,
+      "arm": "dense",
+      "ms_per_30_layers": 6.793727874755859
+    },
+    {
+      "rows": 1,
+      "block": 6,
+      "arm": "stock_mxfp8",
+      "ms_per_30_layers": 3.046828842163086
+    },
+    {
+      "rows": 1,
+      "block": 7,
+      "arm": "dense",
+      "ms_per_30_layers": 6.550099182128906
+    },
+    {
+      "rows": 1,
+      "block": 7,
+      "arm": "original_packed",
+      "ms_per_30_layers": 11.447232055664063
+    },
+    {
+      "rows": 1,
+      "block": 7,
+      "arm": "stock_mxfp8",
+      "ms_per_30_layers": 3.3753982543945313
+    },
+    {
+      "rows": 1,
+      "block": 7,
+      "arm": "bf16x",
+      "ms_per_30_layers": 5.990214538574219
+    },
+    {
+      "rows": 4,
+      "block": 0,
+      "arm": "dense",
+      "ms_per_30_layers": 6.5957183837890625
+    },
+    {
+      "rows": 4,
+      "block": 0,
+      "arm": "original_packed",
+      "ms_per_30_layers": 11.599289703369141
+    },
+    {
+      "rows": 4,
+      "block": 0,
+      "arm": "stock_mxfp8",
+      "ms_per_30_layers": 3.1995264053344727
+    },
+    {
+      "rows": 4,
+      "block": 0,
+      "arm": "bf16x",
+      "ms_per_30_layers": 5.806739044189453
+    },
+    {
+      "rows": 4,
+      "block": 1,
+      "arm": "original_packed",
+      "ms_per_30_layers": 11.377625274658204
+    },
+    {
+      "rows": 4,
+      "block": 1,
+      "arm": "bf16x",
+      "ms_per_30_layers": 5.9514625549316404
+    },
+    {
+      "rows": 4,
+      "block": 1,
+      "arm": "dense",
+      "ms_per_30_layers": 6.16247673034668
+    },
+    {
+      "rows": 4,
+      "block": 1,
+      "arm": "stock_mxfp8",
+      "ms_per_30_layers": 3.290176010131836
+    },
+    {
+      "rows": 4,
+      "block": 2,
+      "arm": "bf16x",
+      "ms_per_30_layers": 5.82097282409668
+    },
+    {
+      "rows": 4,
+      "block": 2,
+      "arm": "stock_mxfp8",
+      "ms_per_30_layers": 3.122265625
+    },
+    {
+      "rows": 4,
+      "block": 2,
+      "arm": "original_packed",
+      "ms_per_30_layers": 11.616134643554688
+    },
+    {
+      "rows": 4,
+      "block": 2,
+      "arm": "dense",
+      "ms_per_30_layers": 6.088991928100586
+    },
+    {
+      "rows": 4,
+      "block": 3,
+      "arm": "stock_mxfp8",
+      "ms_per_30_layers": 3.2493824005126952
+    },
+    {
+      "rows": 4,
+      "block": 3,
+      "arm": "dense",
+      "ms_per_30_layers": 6.784799957275391
+    },
+    {
+      "rows": 4,
+      "block": 3,
+      "arm": "bf16x",
+      "ms_per_30_layers": 5.206182479858398
+    },
+    {
+      "rows": 4,
+      "block": 3,
+      "arm": "original_packed",
+      "ms_per_30_layers": 11.679366302490234
+    },
+    {
+      "rows": 4,
+      "block": 4,
+      "arm": "stock_mxfp8",
+      "ms_per_30_layers": 3.0621503829956054
+    },
+    {
+      "rows": 4,
+      "block": 4,
+      "arm": "dense",
+      "ms_per_30_layers": 6.742713928222656
+    },
+    {
+      "rows": 4,
+      "block": 4,
+      "arm": "bf16x",
+      "ms_per_30_layers": 5.435590362548828
+    },
+    {
+      "rows": 4,
+      "block": 4,
+      "arm": "original_packed",
+      "ms_per_30_layers": 11.702201843261719
+    },
+    {
+      "rows": 4,
+      "block": 5,
+      "arm": "bf16x",
+      "ms_per_30_layers": 5.188998413085938
+    },
+    {
+      "rows": 4,
+      "block": 5,
+      "arm": "stock_mxfp8",
+      "ms_per_30_layers": 3.3386302947998048
+    },
+    {
+      "rows": 4,
+      "block": 5,
+      "arm": "original_packed",
+      "ms_per_30_layers": 11.961344146728516
+    },
+    {
+      "rows": 4,
+      "block": 5,
+      "arm": "dense",
+      "ms_per_30_layers": 6.784044647216797
+    },
+    {
+      "rows": 4,
+      "block": 6,
+      "arm": "original_packed",
+      "ms_per_30_layers": 11.564313507080078
+    },
+    {
+      "rows": 4,
+      "block": 6,
+      "arm": "bf16x",
+      "ms_per_30_layers": 5.813619232177734
+    },
+    {
+      "rows": 4,
+      "block": 6,
+      "arm": "dense",
+      "ms_per_30_layers": 6.803507232666016
+    },
+    {
+      "rows": 4,
+      "block": 6,
+      "arm": "stock_mxfp8",
+      "ms_per_30_layers": 3.4225215911865234
+    },
+    {
+      "rows": 4,
+      "block": 7,
+      "arm": "dense",
+      "ms_per_30_layers": 6.471564483642578
+    },
+    {
+      "rows": 4,
+      "block": 7,
+      "arm": "original_packed",
+      "ms_per_30_layers": 11.667123413085937
+    },
+    {
+      "rows": 4,
+      "block": 7,
+      "arm": "stock_mxfp8",
+      "ms_per_30_layers": 3.085126495361328
+    },
+    {
+      "rows": 4,
+      "block": 7,
+      "arm": "bf16x",
+      "ms_per_30_layers": 5.608915328979492
+    },
+    {
+      "rows": 8,
+      "block": 0,
+      "arm": "dense",
+      "ms_per_30_layers": 6.211231994628906
+    },
+    {
+      "rows": 8,
+      "block": 0,
+      "arm": "original_packed",
+      "ms_per_30_layers": 11.482054138183594
+    },
+    {
+      "rows": 8,
+      "block": 0,
+      "arm": "stock_mxfp8",
+      "ms_per_30_layers": 3.149523162841797
+    },
+    {
+      "rows": 8,
+      "block": 0,
+      "arm": "bf16x",
+      "ms_per_30_layers": 5.428313446044922
+    },
+    {
+      "rows": 8,
+      "block": 1,
+      "arm": "original_packed",
+      "ms_per_30_layers": 11.815821075439453
+    },
+    {
+      "rows": 8,
+      "block": 1,
+      "arm": "bf16x",
+      "ms_per_30_layers": 5.807411193847656
+    },
+    {
+      "rows": 8,
+      "block": 1,
+      "arm": "dense",
+      "ms_per_30_layers": 7.100025939941406
+    },
+    {
+      "rows": 8,
+      "block": 1,
+      "arm": "stock_mxfp8",
+      "ms_per_30_layers": 3.2206657409667967
+    },
+    {
+      "rows": 8,
+      "block": 2,
+      "arm": "bf16x",
+      "ms_per_30_layers": 5.355852890014648
+    },
+    {
+      "rows": 8,
+      "block": 2,
+      "arm": "stock_mxfp8",
+      "ms_per_30_layers": 3.1880704879760744
+    },
+    {
+      "rows": 8,
+      "block": 2,
+      "arm": "original_packed",
+      "ms_per_30_layers": 11.904070281982422
+    },
+    {
+      "rows": 8,
+      "block": 2,
+      "arm": "dense",
+      "ms_per_30_layers": 6.739091491699218
+    },
+    {
+      "rows": 8,
+      "block": 3,
+      "arm": "stock_mxfp8",
+      "ms_per_30_layers": 3.626496124267578
+    },
+    {
+      "rows": 8,
+      "block": 3,
+      "arm": "dense",
+      "ms_per_30_layers": 6.742867279052734
+    },
+    {
+      "rows": 8,
+      "block": 3,
+      "arm": "bf16x",
+      "ms_per_30_layers": 5.717030334472656
+    },
+    {
+      "rows": 8,
+      "block": 3,
+      "arm": "original_packed",
+      "ms_per_30_layers": 11.430931091308594
+    },
+    {
+      "rows": 8,
+      "block": 4,
+      "arm": "stock_mxfp8",
+      "ms_per_30_layers": 3.391328048706055
+    },
+    {
+      "rows": 8,
+      "block": 4,
+      "arm": "dense",
+      "ms_per_30_layers": 6.73465576171875
+    },
+    {
+      "rows": 8,
+      "block": 4,
+      "arm": "bf16x",
+      "ms_per_30_layers": 5.437779235839844
+    },
+    {
+      "rows": 8,
+      "block": 4,
+      "arm": "original_packed",
+      "ms_per_30_layers": 11.556006622314452
+    },
+    {
+      "rows": 8,
+      "block": 5,
+      "arm": "bf16x",
+      "ms_per_30_layers": 5.800268936157226
+    },
+    {
+      "rows": 8,
+      "block": 5,
+      "arm": "stock_mxfp8",
+      "ms_per_30_layers": 3.444927978515625
+    },
+    {
+      "rows": 8,
+      "block": 5,
+      "arm": "original_packed",
+      "ms_per_30_layers": 11.592966461181641
+    },
+    {
+      "rows": 8,
+      "block": 5,
+      "arm": "dense",
+      "ms_per_30_layers": 7.030802917480469
+    },
+    {
+      "rows": 8,
+      "block": 6,
+      "arm": "original_packed",
+      "ms_per_30_layers": 11.756703948974609
+    },
+    {
+      "rows": 8,
+      "block": 6,
+      "arm": "bf16x",
+      "ms_per_30_layers": 5.5772544860839846
+    },
+    {
+      "rows": 8,
+      "block": 6,
+      "arm": "dense",
+      "ms_per_30_layers": 6.90307846069336
+    },
+    {
+      "rows": 8,
+      "block": 6,
+      "arm": "stock_mxfp8",
+      "ms_per_30_layers": 3.2452545166015625
+    },
+    {
+      "rows": 8,
+      "block": 7,
+      "arm": "dense",
+      "ms_per_30_layers": 6.339110565185547
+    },
+    {
+      "rows": 8,
+      "block": 7,
+      "arm": "original_packed",
+      "ms_per_30_layers": 11.410425567626953
+    },
+    {
+      "rows": 8,
+      "block": 7,
+      "arm": "stock_mxfp8",
+      "ms_per_30_layers": 3.3281280517578127
+    },
+    {
+      "rows": 8,
+      "block": 7,
+      "arm": "bf16x",
+      "ms_per_30_layers": 5.9460289001464846
+    },
+    {
+      "rows": 16,
+      "block": 0,
+      "arm": "dense",
+      "ms_per_30_layers": 6.859404754638672
+    },
+    {
+      "rows": 16,
+      "block": 0,
+      "arm": "original_packed",
+      "ms_per_30_layers": 11.893888092041015
+    },
+    {
+      "rows": 16,
+      "block": 0,
+      "arm": "stock_mxfp8",
+      "ms_per_30_layers": 3.427219009399414
+    },
+    {
+      "rows": 16,
+      "block": 0,
+      "arm": "bf16x",
+      "ms_per_30_layers": 5.856268692016601
+    },
+    {
+      "rows": 16,
+      "block": 1,
+      "arm": "original_packed",
+      "ms_per_30_layers": 11.799488067626953
+    },
+    {
+      "rows": 16,
+      "block": 1,
+      "arm": "bf16x",
+      "ms_per_30_layers": 5.843283081054688
+    },
+    {
+      "rows": 16,
+      "block": 1,
+      "arm": "dense",
+      "ms_per_30_layers": 6.888658905029297
+    },
+    {
+      "rows": 16,
+      "block": 1,
+      "arm": "stock_mxfp8",
+      "ms_per_30_layers": 3.131667137145996
+    },
+    {
+      "rows": 16,
+      "block": 2,
+      "arm": "bf16x",
+      "ms_per_30_layers": 5.729632186889648
+    },
+    {
+      "rows": 16,
+      "block": 2,
+      "arm": "stock_mxfp8",
+      "ms_per_30_layers": 3.4546302795410155
+    },
+    {
+      "rows": 16,
+      "block": 2,
+      "arm": "original_packed",
+      "ms_per_30_layers": 11.586924743652343
+    },
+    {
+      "rows": 16,
+      "block": 2,
+      "arm": "dense",
+      "ms_per_30_layers": 6.953113555908203
+    },
+    {
+      "rows": 16,
+      "block": 3,
+      "arm": "stock_mxfp8",
+      "ms_per_30_layers": 3.296255874633789
+    },
+    {
+      "rows": 16,
+      "block": 3,
+      "arm": "dense",
+      "ms_per_30_layers": 7.028659057617188
+    },
+    {
+      "rows": 16,
+      "block": 3,
+      "arm": "bf16x",
+      "ms_per_30_layers": 5.619916915893555
+    },
+    {
+      "rows": 16,
+      "block": 3,
+      "arm": "original_packed",
+      "ms_per_30_layers": 11.723033905029297
+    },
+    {
+      "rows": 16,
+      "block": 4,
+      "arm": "stock_mxfp8",
+      "ms_per_30_layers": 3.125209617614746
+    },
+    {
+      "rows": 16,
+      "block": 4,
+      "arm": "dense",
+      "ms_per_30_layers": 6.867033386230469
+    },
+    {
+      "rows": 16,
+      "block": 4,
+      "arm": "bf16x",
+      "ms_per_30_layers": 5.79046401977539
+    },
+    {
+      "rows": 16,
+      "block": 4,
+      "arm": "original_packed",
+      "ms_per_30_layers": 11.675308990478516
+    },
+    {
+      "rows": 16,
+      "block": 5,
+      "arm": "bf16x",
+      "ms_per_30_layers": 5.769286346435547
+    },
+    {
+      "rows": 16,
+      "block": 5,
+      "arm": "stock_mxfp8",
+      "ms_per_30_layers": 3.1378816604614257
+    },
+    {
+      "rows": 16,
+      "block": 5,
+      "arm": "original_packed",
+      "ms_per_30_layers": 12.08938217163086
+    },
+    {
+      "rows": 16,
+      "block": 5,
+      "arm": "dense",
+      "ms_per_30_layers": 6.931475067138672
+    },
+    {
+      "rows": 16,
+      "block": 6,
+      "arm": "original_packed",
+      "ms_per_30_layers": 11.449823760986328
+    },
+    {
+      "rows": 16,
+      "block": 6,
+      "arm": "bf16x",
+      "ms_per_30_layers": 5.863692855834961
+    },
+    {
+      "rows": 16,
+      "block": 6,
+      "arm": "dense",
+      "ms_per_30_layers": 6.278688049316406
+    },
+    {
+      "rows": 16,
+      "block": 6,
+      "arm": "stock_mxfp8",
+      "ms_per_30_layers": 3.3646656036376954
+    },
+    {
+      "rows": 16,
+      "block": 7,
+      "arm": "dense",
+      "ms_per_30_layers": 7.126054382324218
+    },
+    {
+      "rows": 16,
+      "block": 7,
+      "arm": "original_packed",
+      "ms_per_30_layers": 11.851455688476562
+    },
+    {
+      "rows": 16,
+      "block": 7,
+      "arm": "stock_mxfp8",
+      "ms_per_30_layers": 3.160063934326172
+    },
+    {
+      "rows": 16,
+      "block": 7,
+      "arm": "bf16x",
+      "ms_per_30_layers": 5.513094329833985
+    }
+  ]
+}

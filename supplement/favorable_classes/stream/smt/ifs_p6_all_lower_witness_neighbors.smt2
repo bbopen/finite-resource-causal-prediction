@@ -1,0 +1,8 @@
+(set-option :timeout 20000)
+(define-fun mag ((v Real)) Real (ite (>= v 0) v (- v)))
+(declare-const y Real)
+(assert (or (and (<= (mag (- y (/ 1 16))) (/ 1 64)) (<= (mag (- y (/ 7 32))) (/ 1 64)))
+(and (<= (mag (- y (/ 7 32))) (/ 1 64)) (<= (mag (- y (/ 13 32))) (/ 1 64)))
+(and (<= (mag (- y (/ 13 32))) (/ 1 64)) (<= (mag (- y (/ 25 32))) (/ 1 64)))
+(and (<= (mag (- y (/ 25 32))) (/ 1 64)) (<= (mag (- y (/ 61 64))) (/ 1 64)))))
+(check-sat)

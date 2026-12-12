@@ -1,0 +1,96 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{array,booktabs,graphicx}
+\usepackage[titles]{tocloft}
+\setlength{\cftbeforesecskip}{0.02em}
+\setlength{\cftbeforesubsecskip}{0em}
+\setlength{\cftaftertoctitleskip}{0.25em}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage{microtype}
+\setlength{\emergencystretch}{1.4em}
+\usepackage{xcolor}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{rcnavy}{HTML}{233E55}
+\definecolor{rcteald}{HTML}{087F80}
+\definecolor{rcteall}{HTML}{74B7B4}
+\definecolor{rcorange}{HTML}{AD5919}
+\definecolor{rctext}{HTML}{263C4B}
+\definecolor{rcedge}{HTML}{88969E}
+\definecolor{rcbg}{HTML}{F4F7F8}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,
+  linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,
+  pdftitle={Foundations of Finite-Resource Causal Prediction: Memory, Time, Sensing, Compositional Bounds, and Verified Operator Enclosures},
+  pdfauthor={Brett Bonner},
+  pdfstartview=Fit}
+\urlstyle{same}
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=1.8em,itemsep=0.25em,topsep=0.35em}
+\setlist[enumerate]{leftmargin=2.1em,itemsep=0.25em,topsep=0.35em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Finite-Resource Causal Prediction}
+\fancyhead[R]{\small\thepage}
+\setlength{\headheight}{14pt}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{2}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\eps}{\varepsilon}
+
+\title{\vspace{-2.0em}Foundations of Finite-Resource Causal Prediction:\\Memory, Time, Sensing, Compositional Bounds, and Verified Operator Enclosures}
+\author{Brett Bonner}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\vspace{-2.2em}
+\begin{abstract}\small
+Parameter uncertainty turns sequential causal prediction into a non-transitive state-compression problem organized around three questions: which histories can share a finite checkpoint label, how many labels each information interface demands, and how local tolerances transport to requested observables.
+
+\par\smallskip\noindent
+Starting from valid-answer sets $J_e(w)$, \texttt{FutureCompat}, shift-aligned clock congruence, and interval piercing, we separate $\Theta(M)$ sliding windows and $\Theta(M)$ autonomous states from $\Theta(\log M)$ clocked states ($M\asymp\ln(1/\delta)$) across all-range RC intervals $[\ell,h]\subset(0,1)$, uniform $P$-periodic frontiers $\Theta(\lfloor M/P\rfloor+L)$, and $N$-unit shared-clock products $\Theta_N(M L^{N-1})$. Across power-law tails, universal $\Theta(\log\log(1/\delta))$ offline compression separates from polynomial $\Omega(\delta^{-(1-(b-a))/b})$ narrow-spread clocked barriers, classified generally by the payment-to-tail ratio $R(p)=w_a(p)/S_b(p)$. Varying the interface quantifies oblivious Morris/$\max$-of-$\mathrm{Geom}(1/2)$ sketches against zero-error determinization and public stopping under uniform reset, continuous-input $\Omega(\log(1/\delta))$ and tied-peak $\Omega(1/\delta)$ barriers, and two-stage cascade wrapping excess.
+
+\par\smallskip\noindent
+One positive-adjoint transport inequality carries sparse $2^{40}$-site local sensing ($22$ reads), $N\ge 2$ shared-table storage breakeven, and uniformized box enclosures across $10^6$-state \texttt{Heat3D}/\texttt{HETERO100} diffusion ($2.21\times$ GPU speedup, width $3.25\times 10^{-5}$). It solves all $51/51$ cached QVBS/CME families ($24/24$ negative controls rejected) and $33/33$ cold-process shootout cases ($14.04\text{ s}$ mean PAR-2 vs.\ $138.71\text{ s}$ sound Storm~2.0, $24/24$ exact checks) under pure-kernel IEEE-754 \texttt{FloatLib}, \texttt{MulTree} binary-squaring, and \texttt{LeanCert} verification across $21$ Lean~4 modules without \texttt{sorry} or custom axioms. Extending to signed dynamics yields block-power signed-adjoint sensing when nonnegative lifts diverge, sharp oscillatory state laws ($\Theta(L_\delta)$ alternating vs.\ $\Theta(L_\delta^2)$ quarter-turn damping and $\Theta_{r,m}(\delta^{-\log 2/(m\log(1/r))})$ uncertain-frequency states across $16{,}960$ Python checks), and zero-synchronization Tensor Core $\mathrm{INT8}$ top-$k$ screening plus contiguous block-max fusion ($1.97\times$--$2.78\times$ standalone on \texttt{GB10}, $+13.0\%$ end-to-end \texttt{Qwen4} SGLang greedy throughput at $39.68$ vs.\ $35.12\text{ tok/s}$, and $-0.43\text{ GiB}$ \texttt{Inkling-2-Mini} TensorFold VRAM), bounded by controlled negative results on speculative heads, full-vector DeltaNet projections, and $\mathrm{FP8}$ lossless packing where operand-order register decoding and non-associative hardware reduction order govern wall-clock exactness.
+\end{abstract}
+
+\clearpage
+{\footnotesize\linespread{0.93}\selectfont\tableofcontents}
+\clearpage
+
+\input{sec1_problem}
+\input{sec2_labels}
+\input{sec3_positive_filters}
+\input{sec4_rc_powerlaw}
+\input{sec5_interfaces}
+\input{sec6_sensing_adjoint}
+\input{sec7_operators}
+\input{sec7b_signed_pruning}
+\input{sec8_evidence_scope}
+\clearpage
+\appendix
+\input{appA_temporal}
+\input{appB_decoders}
+\input{appC_spatial_spectral}
+\input{appD_operators_numerics}
+\input{appE_eval_correspondence}
+\clearpage
+\input{references}
+
+\end{document}

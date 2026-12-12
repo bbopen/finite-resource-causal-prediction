@@ -1,0 +1,98 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=panelA,
+  width=0.47\linewidth,
+  height=4.8cm,
+  xmin=-0.5, xmax=5.5,
+  ymin=-0.16, ymax=0.22,
+  xtick={0,1,2,3,4,5},
+  ytick={-0.15,-0.10,-0.05,0,0.05,0.10,0.15,0.20},
+  yticklabels={$-0.15$,$-0.10$,$-0.05$,$0$,$0.05$,$0.10$,$0.15$,$0.20$},
+  ymajorgrids=true,
+  grid style={rcedge!25},
+  axis x line*=bottom,
+  axis y line*=left,
+  axis line style={rcedge},
+  tick label style={font=\scriptsize,color=rctext},
+  xlabel={Lag $j$ (single-crossing at $k=1$)},
+  ylabel={Difference $g_2(j)-g_3(j)$},
+  xlabel style={font=\footnotesize,color=rctext},
+  ylabel style={font=\footnotesize,color=rctext},
+  title={(a) Single-crossing excess ($\mathrm{PL}[2,3]$)},
+  title style={font=\small\bfseries,color=rctext,at={(0,1.02)},anchor=south west},
+  clip=false,
+]
+% Zero reference line
+\draw[rcedge, thin] (axis cs:-0.5,0) -- (axis cs:5.5,0);
+% Vertical window cutoff m=3 (between lag 2 and lag 3)
+\draw[rcnavy, densely dashed, line width=0.8pt] (axis cs:2.5,-0.155) -- (axis cs:2.5,0.205);
+\node[font=\tiny, color=rcnavy, anchor=west, align=left] at (axis cs:2.62, 0.155) {window $m=3$\\[-1pt]tail $S_3(3)=1/64$};
+
+% Negative bar at j=0
+\addplot[ybar, bar width=12pt, fill=rcorange!75, draw=rcorange] coordinates {(0,-0.12500)};
+% Positive excess bars at j >= 1
+\addplot[ybar, bar width=12pt, fill=rcteald!75, draw=rcteald] coordinates {
+  (1,0.05093) (2,0.02720) (3,0.01487) (4,0.00885) (5,0.00566)
+};
+\node[font=\tiny, color=rcorange, anchor=west] at (axis cs:0.35,-0.115) {$j=0$: $-0.125$};
+\node[font=\tiny, color=rcteald, anchor=east, align=right] at (axis cs:2.35, 0.155) {positive excess sum:\\[-1pt]$D = 1/8$};
+\draw[-{Stealth[length=3.5pt]}, color=rcteald] (axis cs:1.10,0.115) -- (axis cs:1.05,0.058);
+\draw[-{Stealth[length=3.5pt]}, color=rcteald] (axis cs:1.58,0.115) -- (axis cs:1.96,0.035);
+\end{axis}
+
+\begin{axis}[
+  name=panelB,
+  at={(panelA.south east)},
+  xshift=1.55cm,
+  width=0.45\linewidth,
+  height=4.8cm,
+  xmode=log,
+  ymode=log,
+  xmin=0.9, xmax=60,
+  ymin=0.22, ymax=19,
+  xtick={1,2,5,10,25,50},
+  xticklabels={1,2,5,10,25,50},
+  ytick={0.25,0.5,1,2,4,8,16},
+  yticklabels={0.25,0.5,1,2,4,8,16},
+  xmajorgrids=true,
+  ymajorgrids=true,
+  grid style={rcedge!25},
+  axis x line*=bottom,
+  axis y line*=left,
+  axis line style={rcedge},
+  tick label style={font=\scriptsize,color=rctext},
+  xlabel={Matched lag $p$},
+  ylabel={Payment ratio $R(p)=w_a(p)/S_b(p)$},
+  xlabel style={font=\footnotesize,color=rctext},
+  ylabel style={font=\footnotesize,color=rctext},
+  title={(b) Asymptotic regimes ($a=2$)},
+  title style={font=\small\bfseries,color=rctext,at={(0,1.02)},anchor=south west},
+  legend pos=north west,
+  legend style={draw=none,fill=none,font=\scriptsize,text=rctext,cells={anchor=west},row sep=-1pt},
+  legend image post style={scale=0.8},
+  clip=true,
+]
+% Unit-spread asymptote R(p) -> a = 2
+\draw[rcedge!75, dotted, line width=0.8pt] (axis cs:0.9,2) -- (axis cs:60,2);
+\node[font=\tiny, color=rctext, anchor=south east] at (axis cs:55,2.05) {unit asymptote $a{=}2$};
+
+\addplot[rcteald, very thick, mark=*, mark options={fill=rcteald,scale=0.55}] coordinates {
+  (1,1.5713) (2,2.2733) (3,2.8800) (5,3.8992) (8,5.1300) (12,6.4569) (18,8.0749) (25,9.6385) (35,11.5179) (50,13.8735)
+};
+\addlegendentry{$b=3.5$ (wide)}
+
+\addplot[rcnavy, thick, densely dashed, mark=square*, mark options={fill=rcnavy,scale=0.52}] coordinates {
+  (1,1.1111) (2,1.3125) (3,1.4400) (5,1.5918) (8,1.7100) (12,1.7908) (18,1.8525) (25,1.8903) (35,1.9196) (50,1.9427)
+};
+\addlegendentry{$b=3.0$ (unit)}
+
+\addplot[rcorange, very thick, densely dotted, mark=triangle*, mark options={fill=rcorange,scale=0.62}] coordinates {
+  (1,0.7857) (2,0.7578) (3,0.7200) (5,0.6499) (8,0.5700) (12,0.4967) (18,0.4250) (25,0.3707) (35,0.3199) (50,0.2720)
+};
+\addlegendentry{$b=2.5$ (narrow)}
+\end{axis}
+\end{tikzpicture}
+\caption{Normalized filter overlap and payment-to-tail regimes. (a)~Impulse difference $g_2(j)-g_3(j)$ on power-law band $[2,3]$ crosses from negative at $j=0$ ($k=1$) to positive at $j\ge 1$, giving diameter $D=\sum_{j\ge 1}(g_2(j)-g_3(j))_+=1/8$ and $m=3$ window excess $S_3(3)=1/64$ (Eq.~\eqref{eq:filter-overlap}). (b)~Payment-to-tail ratio $R(p)=w_a(p)/S_b(p)$ ($a=2$) splits diverging wide-spread families ($R(p)\to\infty$, $O(\log\log H)$ clocked states), balanced unit-spread families ($R(p)\to 2$), and vanishing narrow-spread families ($R(p)\to 0$, polynomial clocked lower barrier; Theorem~\ref{thm:general-filter} and Table~\ref{tab:filter-phases}).}\label{fig:filter-overlap}
+\end{figure}

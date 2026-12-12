@@ -1,0 +1,18 @@
+[
+  {
+    "shape": [
+      12352,
+      2048
+    ],
+    "probes": 348204,
+    "matches_expected_tree": true
+  },
+  {
+    "shape": [
+      2048,
+      4096
+    ],
+    "probes": 1398581,
+    "matches_expected_tree": true
+  }
+]

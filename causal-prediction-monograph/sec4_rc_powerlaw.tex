@@ -1,0 +1,197 @@
+\section{Exponential and Power-Law Memory Frontiers}\label{sec:rc-powerlaw}
+
+Sections~\ref{sec:labels}--\ref{sec:positive-filters} established the structural tools: shift-aligned incompatibility, sliding-window overlap, layered collisions, and monotone single-crossing estimates. We now apply them to the two principal temporal families---exponential filters with uncertain retention and backward-decay power-law filters---identifying exactly what follows from single crossing and what requires family-specific proofs.
+
+\subsection{Exponential filters over the full retention range}\label{sec:rc-frontier}
+
+Revisit the scalar recurrence from Section~\ref{sec:problem},
+\begin{equation}
+x_t(a) = a x_{t-1}(a) + (1-a)u_t\,,\qquad x_0(a)=0\,,\qquad u_t\in\{0,1\}\,,\qquad a\in[\ell,h]\subset(0,1)\,.
+\label{eq:rc-sys}
+\end{equation}
+Why can we not deduce the whole $[\ell,h]$ theory directly from single-crossing endpoints $g_j(\ell)$ and $g_j(h)$? Because as soon as $h>1/2$, interior parameter maxima emerge: on $[\ell,h]=[3/5,9/10]$ with input word~\texttt{100}, the output equals $g_2(a)=(1-a)a^2$, which peaks at $a=2/3$ with value $4/27\approx 0.14815$, strictly above both endpoints ($18/125=0.144$ and $81/1000=0.081$). Reversing endpoint order cannot sandwich $(1-a)a^2$ between $g_2(\ell)$ and $g_2(h)$ simultaneously for every~$j$. Nevertheless, $\frac{d}{da}((1-a)a^j)=a^{j-1}(j-(j+1)a)$ makes every individual weight $g_j$ quasiconcave, so each $g_j$ still attains its \emph{minimum} at an endpoint, giving exact window laws while interior-cutoff calibration handles upper bounds on periodic and clocked machines.
+
+\begin{proposition}[All-range RC floor and sliding-window minimax]\label{thm:rc-floor-window}
+Fix $0<\ell<h<1$, let $D=\max_{k\ge 1}(h^k-\ell^k)$, and pick any peak exponent $k\ge 1$ attaining $D=h^k-\ell^k$ (\texttt{RCFull.lean}).
+\begin{enumerate}
+\item A chronological full-history decoder achieves uniform error~$e$ across all $a\in[\ell,h]$ if and only if $e\ge D/2$.
+\item For every window length $m\ge 0$, a sliding window achieves uniform error at most~$e$ if and only if
+\begin{equation}
+2e \ge \begin{cases} h^m\,, & 0\le m\le k\,,\\ D + \ell^m\,, & m\ge k\,. \end{cases}
+\label{eq:rc-sliding}
+\end{equation}
+In particular, for $m\ge k$ and $\delta=e-D/2>0$, error $D/2+\delta$ holds if and only if $\ell^m\le 2\delta$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Splitting $x_n(b)-x_n(a)=\sum_{j=0}^{n-1}(g_j(b)-g_j(a))u_{n-j}$ at the pairwise crossing lag $k_{a,b}$ bounds $|x_n(b)-x_n(a)|\le h^m-\ell^m\le D$, while $x_k(\ell)-x_k(h)=h^k-\ell^k=D$ on $1^k$ forces $e\ge D/2$. Since each $g_j$ is quasiconcave on $[\ell,h]$, $\min_{a\in[\ell,h]}g_j(a)=\min(g_j(\ell),g_j(h))$; comparing endpoints across $j<k$ and $j\ge k$ and applying Proposition~\ref{prop:window-minimax} with equal-length $0^N,1^N$ padding proves~\eqref{eq:rc-sliding} (including $m=0$ and ties such as $[\ell,h]=[2/5,3/5]$, where $k=1,2$ tie at $D=1/5$).
+\end{proof}
+
+Put $M(\delta)=\max(1,\lceil-\ln\delta\rceil)$ and $L(\delta)=1+\lfloor\log_2 M(\delta)\rfloor$. Before turning to the tight $P$-periodic frontier and three-way separation, we record how internalizing a periodic phase turns clocked bounds into autonomous ones and scales to $N$ filters without circularity (\texttt{CausalCore.lean}).
+
+\begin{proposition}[Internalizing a $P$-periodic clock]\label{prop:periodic-internalize}
+Let $P\ge 1$, $K\ge 1$, and let $A$ be a $P$-periodic checkpoint of persistent cardinality~$K$ solving $\mathrm{ok}\subseteq\mathcal{U}^*\times\mathcal{Y}$.
+\begin{enumerate}
+\item Tracking $t\bmod P$ explicitly yields an autonomous checkpoint on $(\mathbb{Z}/P\mathbb{Z})\times S$ of cardinality~$PK$; hence any autonomous lower bound $K^*_{\mathrm{aut}}\ge m$ forces $PK\ge m$.
+\item Sharing one common phase register $t\bmod P$ across $N\ge 1$ independent instances yields an $N$-copy joint autonomous checkpoint of allocated state cardinality~$PK^N$ solving all~$N$ copies coordinatewise.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Initializing at $(0\bmod P, s_0)$ and stepping $(p,s)\mapsto((p+1)\bmod P,\tau(p,s,u))$ maintains $|w|\bmod P$ inductively across single or $N$-tuple vectors (\texttt{CausalCore.lean}, Table~\ref{tab:corr-part1}).
+\end{proof}
+
+We now verify both sequential RC lower bounds first---pumping for autonomous checkpoints and geometric equal-time interval packing for clocked ones---before establishing the periodic mesh frontier and joint separation.
+\begin{itemize}
+\item \emph{Autonomous pumping barrier.} Along $1^n 0^k$ ($n=0,1,\dots$), $x_{n+k}(a)=a^k-a^{n+k}$. If an autonomous checkpoint collides states at $0\le i<j$ along $1^n$ while $\ell^{i+k}>2\delta$, cycling $1^{j-i}$ arbitrarily often before reading~$0^k$ forces one state to serve both $\ell^k-\ell^{i+k}$ (at $a=\ell$) and limit $h^k$ (at $a=h$), separating outputs by $D+\ell^{i+k}>D+2\delta$; hence $K^*_{\mathrm{aut}}(\delta)\ge\Omega_{\ell,h}(M(\delta))$.
+\item \emph{Equal-time geometric clocked barrier.} Pad $1^n 0^k$ as $0^p 1^n 0^k$ to common length~$T$, put $r=n+k$, and center $m_k=(h^k+\ell^k)/2$. Correctness places any valid output inside $[m_k-h^r-\delta,\,m_k-\ell^r+\delta]$ (Figure~\ref{fig:memory}(b)). Fixing $B\ge 2$ with $h^B\le\ell/4$ along geometric exponents $r_i=(k+1)B^i$ creates $\Omega_{\ell,h}(L(\delta))$ pairwise disjoint valid-answer intervals at common length~$T$ (and infinitely many at $\delta=0$), forcing $K^*_{\mathrm{clk}}(\delta)\ge\Omega_{\ell,h}(L(\delta))$ and refuting any finite clocked predictor at $\delta=0$.
+\end{itemize}
+
+\begin{theorem}[Uniform $P$-periodic RC frontier]\label{thm:rc-periodic}
+Fix $0<\ell<h<1$ with $D=\max_{k\ge 1}(h^k-\ell^k)$. There exist constants $c(\ell,h)\in\mathbb{N}$ and $\varepsilon(\ell,h)>0$, uniform across all integer periods $P\ge 1$, such that for every slack $\delta\in(0,\varepsilon]$ and every $P\ge 1$, the optimal $P$-periodic state cardinality $K^*_{\mathrm{per}(P)}(\delta)$ at uniform error $D/2+\delta$ satisfies
+\begin{equation}
+\frac{1}{c}\biggl(\left\lfloor\frac{M(\delta)}{P}\right\rfloor + L(\delta)\biggr)
+\le K^*_{\mathrm{per}(P)}(\delta)
+\le c\biggl(\left\lfloor\frac{M(\delta)}{P}\right\rfloor + L(\delta)\biggr)\,.
+\label{eq:rc-periodic}
+\end{equation}
+\end{theorem}
+\begin{proof}[Proof outline]
+For the lower bound, viewing a $P$-periodic checkpoint as clocked gives $K^*_{\mathrm{per}(P)}(\delta)\ge\Omega_{\ell,h}(L(\delta))$, while Proposition~\ref{prop:periodic-internalize}(1) paired with autonomous pumping forces $PK^*_{\mathrm{per}(P)}(\delta)\ge\Omega_{\ell,h}(M(\delta))$. For the upper bound (detailed in Appendix~\ref{app:temporal}), even when $h>1/2$ causes interior extrema, two interior cutoffs $r=(2\ell+h)/3$ and $s=(\ell+2h)/3$ bound non-straddling parameter pairs by compactness away from endpoints and control straddling pairs via consecutive-run age growth. A six-slot periodic age mesh stores an exact $(B_0+1)$-bit prefix buffer, exiting boundary symbol~$b_0$, and six modulo-$P$ candidate ranks per row up to horizon $H=\Theta_{\ell,h}(M(\delta))$ in $2^{B_0+2}(6n+1)=O_{\ell,h}(\lfloor M(\delta)/P\rfloor+L(\delta))$ states for every $P\ge 1$ (\texttt{RCFull.lean}, Table~\ref{tab:corr-part2}).
+\end{proof}
+
+Specializing Theorem~\ref{thm:rc-periodic} at $P=1$ ($O(M)$ states) and $P\ge M/L$ ($O(L)$ states) establishes the full three-way RC separation cleanly without mutual theorem referrals.
+
+\begin{theorem}[All-range RC three-way separation]\label{thm:rc-triple}
+Fix $0<\ell<h<1$ with $D=\max_{k\ge 1}(h^k-\ell^k)$. At zero slack $\delta=0$, no finite clocked checkpoint attains uniform error~$D/2$. For positive slack $\delta\in(0,\varepsilon(\ell,h)]$, optimal sliding-window lengths, autonomous states, and clocked states satisfy
+\begin{equation}
+m^*(\delta)=\Theta_{\ell,h}(M(\delta))\,,\qquad
+K^*_{\mathrm{aut}}(\delta)=\Theta_{\ell,h}(M(\delta))\,,\qquad
+K^*_{\mathrm{clk}}(\delta)=\Theta_{\ell,h}(L(\delta))\,,
+\label{eq:rc-triple}
+\end{equation}
+corresponding to persistent bit widths $\Theta_{\ell,h}(M(\delta))$, $\log_2 M(\delta)+O_{\ell,h}(1)$, and $\log_2\log\log(1/\delta)+O_{\ell,h}(1)$.
+\end{theorem}
+
+\input{figures/rc_figure}
+
+Figure~\ref{fig:memory} displays verified SMT and structural bit counts at $[\ell,h]=[1/4,1/3]$ across $\delta=2^{-p}$ ($p\in\{10,\dots,1024\}$): at $p=1024$, a sliding window consumes $512$ bits whereas an autonomous checkpoint drops to $11$ bits (above the $9$-bit lower bound). Beyond the knee period $P_{\mathrm{knee}}\asymp M(\delta)/L(\delta)$, sharing one phase clock via Proposition~\ref{prop:periodic-internalize}(2) dictates joint autonomous scaling, noting that simultaneous scale separation across~$N$ filters cannot be derived by multiplying individual minima (\texttt{RCProduct.lean}).
+
+\begin{theorem}[Joint autonomous product law]\label{thm:rc-product}
+Fix $0<\ell<h<1$ with $D=\max_{k\ge 1}(h^k-\ell^k)$. There exist constants $C(\ell,h)\in\mathbb{N}$ and $\varepsilon(\ell,h)>0$, independent of~$N$, such that for all $\delta\in(0,\varepsilon]$ and every $N=n+1\ge 1$, the $N$-copy joint autonomous checkpoint optimum obeys
+\begin{equation}
+\frac{M(\delta)\,L(\delta)^{N-1}}{C^N} \le K^*_{\mathrm{aut}}(N,\delta) \le C^N M(\delta)\,L(\delta)^{N-1}\,,
+\label{eq:rc-product}
+\end{equation}
+and its minimal bit width $B^*_{\mathrm{aut}}(N,\delta)=\lceil\log_2 K^*_{\mathrm{aut}}(N,\delta)\rceil$ satisfies
+\begin{equation}
+\Bigl|B^*_{\mathrm{aut}}(N,\delta)-\bigl(\log_2 M(\delta)+(N-1)\log_2 L(\delta)\bigr)\Bigr|\le N\log_2 C+1\,.
+\label{eq:rc-product-bits}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Sharing period $P=1+\lfloor M(\delta)/L(\delta)\rfloor$ in Proposition~\ref{prop:periodic-internalize}(2) and Theorem~\ref{thm:rc-periodic} pays $M(\delta)$ once globally to give $PK^N\le C^N M(\delta)L(\delta)^{N-1}$. Conversely, drive coordinates $2,\dots,N$ with periodic marked blocks across $J=\Theta_{\ell,h}(L(\delta))$ geometric scales $s_j=B^j$, pump coordinate~$1$ on $1^T$ ($T=\Theta_{\ell,h}(M(\delta))$), and average over phase shifts $\varphi\in\prod_{r=1}^n\mathbb{Z}_{4u_r}$: uniform averaging produces one deterministic phase tuple hitting at least $T/4^n$ distinct joint states per scale tuple, yielding $(T/4^n)J^n$ total states (\texttt{RCProduct.lean}, Table~\ref{tab:corr-part2}).
+\end{proof}
+
+Table~\ref{tab:rc-finite} records exact rational verification counts from \texttt{supplement/relaxation\_verify.py} at $[\ell,h]=[1/4,1/2]$, $M_0=2^{32}$ ($2\delta=4^{-M_0}$): at period $P=2^{24}$, two filters share one clock in $47$ autonomous bits ($9.96\times 10^{13}$ joint states), improving on $64$ bits for two separate local machines and $2^{33}$ sliding-window bits.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Period $P$ & Mesh rows $n$ & Private states upper bound & Lower bound $\max(\lceil M_0/P\rceil,\mathrm{chain})$ \\
+\midrule
+$2^{18}$ & 16,420 & 131,364 & 16,384 \\
+$2^{22}$ & 1,068 & 8,548 & 1,024 \\
+$2^{24}$ & 304 & 2,436 & 256 \\
+$2^{26}$ & 116 & 932 & 64 \\
+$2^{32}$ & 64 & 516 & 31 \\
+\bottomrule
+\end{tabular}
+\caption{Exact $P$-periodic RC counts at $[\ell,h]=[1/4,1/2]$ and window $M_0=2^{32}$ (\texttt{supplement/relaxation\_verify.py}; clocked geometric chain lower bound $=31$). At $P=2^{24}$, the joint count for two filters $P(8n+4)^2=99{,}557{,}610{,}356{,}736$ fits in $47$ autonomous bits.}\label{tab:rc-finite}
+\end{table}
+
+\subsection{Power-law filters, offline \texorpdfstring{H\"older}{Holder} compression, and clocked regimes}\label{sec:powerlaw-frontier}
+
+Now fix $2\le a<b$, tail profile $S_z(j)=(j+1)^{-z}$, and weights $g_j(z)=S_z(j)-S_z(j+1)$, with chronological binary response
+\begin{equation}
+y_t(z,w) = \sum_{j=0}^{t-1} g_j(z) u_{t-j}\,,
+\label{eq:pl-output}
+\end{equation}
+and intrinsic diameter $D=S_a(1)-S_b(1)=2^{-a}-2^{-b}$. Reflecting $y\mapsto 1-y$ and $u\mapsto 1-u$ when $u_t=1$ writes outputs in terms of the \emph{deficit} $E_z(w)\in[0,S_z(1)]$ summing $g_j(z)$ over older lags $j\ge1$ matching the newest bit, including the infinite zero padding before startup (use newest bit zero for the empty word), with midpoint $m_0=(S_a(1)+S_b(1))/2$. Because $(S_z)_{z\in[a,b]}$ is an exact $k=1$ single-crossing family (\texttt{PowerLaw.toKernelFamily}, imported acyclically from \texttt{KernelCore.lean} and re-exported as \texttt{GeneralKernel.powerLawFamily}), Theorem~\ref{thm:general-filter}(1) immediately settles full-history floors, sliding windows, and autonomous memory.
+
+\begin{corollary}[Power-law intrinsic error, sliding windows, and autonomous barrier]\label{thm:pl-baseline}
+Fix $2\le a<b$. Full histories attain uniform error $e$ across $z\in[a,b]$ iff $e\ge D/2$; sliding windows of length $m\ge 1$ achieve error $D/2+\delta$ iff $S_b(m)=(m+1)^{-b}\le 2\delta$ (and at $m=0$ iff $1\le D+2\delta$); every $K$-state autonomous checkpoint obeys $S_b(K+1)\le 2\delta$, hence $K\ge\Omega(\delta^{-1/b})$. Error $D/2+\delta$ holds if and only if predicted deficit $v$ satisfies
+\begin{equation}
+E_b(w)-\delta \le v \le E_a(w)+\delta\,.
+\label{eq:pl-corr}
+\end{equation}
+\end{corollary}
+
+Despite the polynomial autonomous lower bound $\Omega(\delta^{-1/b})$, non-causal offline compression collapses all the way to doubly logarithmic label counts across \emph{every} parameter interval $2\le a<b$ via termwise H\"older subadditivity (\texttt{PowerLawFilter.lean}).
+
+\begin{theorem}[H\"older deficit inequality and universal offline compression]\label{thm:pl-offline}
+Fix $2\le a<b$, put $\theta=(a+1)/(b+1)\in(0,1)$, and let $c_{a,b}=\min(1,a 2^{-a-1}b^{-\theta})>0$.
+\begin{enumerate}
+\item Across all $w\in\{0,1\}^*$, $c_{a,b} E_b(w)^\theta\le E_a(w)$, and $\theta$ is sharp: no $s<\theta$ and $c>0$ satisfy $c E_b(w)^s\le E_a(w)$ over all words.
+\item For small $\delta\in(0,\delta_0(a,b))$, timed or untimed offline reports satisfy
+\begin{equation}
+c_1 \ln\ln(1/\delta) \le K^*_{\mathrm{off}}(\delta) \le C_1\bigl(1+\ln\ln(1/\delta)\bigr)\quad\text{labels.}
+\label{eq:pl-offline}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Subadditivity of $x\mapsto x^\theta$ on termwise inequalities $c_{a,b}g_j(b)^\theta\le g_j(a)$ gives $c_{a,b}E_b(w)^\theta\le E_a(w)$, while single-match words at large lag~$d$ separate $d^{-a-1}$ from $d^{-s(b+1)}$, proving sharpness of~$\theta$. Interpolating with linear gain $kE_b(w)\le E_a(w)$ ($k=(a/b)2^{b-a}>1$) absorbs $c_{a,b}$ into $E_b(w)^s\le E_a(w)$ ($s\in(\theta,1)$), so thresholds $\ell_i=\exp(-(1/s)^i)$ solve~\eqref{eq:pl-corr} in $O(\log\log(1/\delta))$ labels; geometric equal-length witnesses $0^{p_K-p_i}1^{p_i-2}0$ ($p_i=2^{B^i}$) match the lower bound.
+\end{proof}
+
+Online clocked memory splits sharply around unit spread $b-a=1$, measured against horizon scale $H\asymp\delta^{-1/b}$. Whenever $0<b-a<1$ (narrow spread), Proposition~\ref{prop:layer-collision} applies to terminal-time safety (strictly weaker than everywhere-history safety in Theorem~\ref{thm:general-filter}(2)) to separate online clocked states polynomially from Theorem~\ref{thm:pl-offline}'s doubly logarithmic offline labels.
+
+\begin{theorem}[Narrow-spread offline-versus-online separation]\label{thm:pl-sep}
+Fix $2\le a<b<a+1$. For any clocked checkpoint $A$ of state count~$K$ whose terminal decoder $\mathrm{dec}_T$ achieves error $D/2+\delta$ at fixed terminal time $T\ge 2n\ge 2$, some layer-$T$ state~$q$ obeys
+\begin{equation}
+\frac{b\,3^{-b-1}}{2}n^{-b}-\delta \le \mathrm{dec}_T(q)+m_0-1 \le 2aK n^{-a-1}+2\delta\,.
+\label{eq:pl-forced}
+\end{equation}
+Thus for sufficiently small $\delta>0$ and $T\ge 2\lfloor(\eta/\delta)^{1/b}\rfloor$, where $\eta=b\,3^{-b-1}/12$, offline reports use $O_{a,b}(\log\log(1/\delta))$ labels whereas deterministic clocked checkpoints on the same histories require at least
+\begin{equation}
+K \ge c_{a,b}\,\delta^{-(1-(b-a))/b} \asymp_{a,b} H^{1-(b-a)}
+\label{eq:pl-narrow}
+\end{equation}
+states. The same lower bound holds for checkpoints valid at every time. The matching bit order $\Theta_{a,b}(\log H)$ uses the upper bound in Theorem~\ref{thm:pl-all-regimes}(3).
+\end{theorem}
+\begin{proof}
+Drive $0^{T-2n}u\,0^{n-1}1$ ($u\in\{0,1\}^n$) so ones land at physical lags $n\le j<2n$ where $g_j(b)\ge b(3n)^{-b-1}$ and $g_j(a)\le a n^{-a-1}$. Proposition~\ref{prop:layer-collision} produces a state obeying~\eqref{eq:pl-forced}, and picking $n=\lfloor(\delta/\eta)^{-1/b}\rfloor$ ($\eta=b 3^{-b-1}/12$) forces $K\ge\Omega_{a,b}(n^{a+1-b})$, yielding~\eqref{eq:pl-narrow}. Rational checks in \texttt{supplement/powerlaw\_verify.py} exhibit $[2,5/2]$, $\delta=2^{-180}$, $T=2^{65}$ with $752$ offline labels vs.\ $\ge 16{,}774{,}144$ clocked states ($10$ vs.\ $\ge 24$ bits), and $[2,3]$, $\delta=2^{-100000}$, $T=2^{5503}$ with $786$ vs.\ $\ge 787$.
+\end{proof}
+
+Across all three spread regimes, the following bounds constrain clocked memory (proved in full in Appendix~\ref{app:temporal} and summarized in Table~\ref{tab:pl-regimes} with explicit state, label, and bit units).
+
+\begin{theorem}[Wide-spread, unit-spread, and transported-histogram bounds]\label{thm:pl-all-regimes}
+Fix $2\le a<b$ and horizon $H\ge 2$ with $S_b(H)\le\delta$ (\texttt{PowerLawFilter.lean}).
+\begin{enumerate}
+\item (Wide spread, $b>a+1$.) Set $\mathrm{depth}_r(H)=\lceil\ln(\lfloor\log_2 H\rfloor+1)/\ln r\rceil$. For some fixed mesh exponent $1<r<b/(a+1)$ there exist $P$-periodic checkpoints in $O_{a,b}(\mathrm{depth}_r(2H)+\lfloor 2H/P\rfloor+1)$ states, clocked checkpoints in $O_{a,b}(\log\log(H+2))$ states, matching the offline order for $H\asymp\delta^{-1/b}$ in Theorem~\ref{thm:pl-offline}, and $(N+1)$-copy shared-clock autonomous checkpoints in $C^{N+1}(H+1)(\mathrm{depth}_r(2H)+2)^N$ states.
+\item (Unit spread, $b=a+1$, $H\asymp\delta^{-1/(a+1)}$.) Clocked checkpoints satisfy $c_a\ln(1/\delta)/(1+\ln\ln(1/\delta))\le K^*_{\mathrm{clk}}(\delta)\le C_a\ln(1/\delta)$ states. Moreover, no non-causal encoder observing $|w|$ and only the first $J\ge 1$ older matching ages beats $\Omega_{a,J}(\log H)$ labels, even though beyond a finite threshold $J_0(a)$ the entire tail $S_{a+1}(j)$ is paid by one slow weight $g_j(a)$.
+\item (Narrow spread, $0<b-a<1$: transported histograms.) Fix mesh exponent $1<r<(b+1)/(a+1)$. Beyond a constant prefix, four-counter periodic buckets of widths $w_{N+k}=2^{\min(\kappa,\lceil r^k\rceil)}$ ($P\in(H,2H]$) with enclosed row weights achieve error $D/2+\delta$ in $K\le 2^{O_{a,b}(\log H)}$ states ($O_{a,b}(\log H)$ bits). Capping only the four counters of the final live row at $C\le B H^{a+1-b/r}$ shrinks $(2w_{\mathrm{last}}+1)^4$ to $(C+1)^4$, saving $4(b/r-a)\log_2 H-O(1)$ packed private bits without tail under-enclosure, whereas small uniform caps across earlier rows break multiplicative enclosure whenever summed weights exceed $R\cdot\mathrm{cap}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}%
+>{\raggedright\arraybackslash}p{.20\linewidth}%
+>{\raggedright\arraybackslash}p{.20\linewidth}%
+>{\raggedright\arraybackslash}p{.26\linewidth}%
+>{\raggedright\arraybackslash}p{.26\linewidth}@{}}
+\toprule
+Regime ($2\le a<b$) & Offline report (labels / bits) & Clocked lower bound (states / bits) & Clocked upper bound (states / bits) \\
+\midrule
+$b-a>1$ (wide) & $\Theta(\log\log H)$ labels\par $\log_2\log\log H+O(1)$ bits & $\Omega(\log\log H)$ states\par $\log_2\log\log H-O(1)$ bits & $O(\log\log H)$ states\par $\log_2\log\log H+O(1)$ bits \\
+$b=a+1$ (unit) & $\Theta(\log\log H)$ labels\par $\log_2\log\log H+O(1)$ bits & $\Omega(\log H/\log\log H)$ states\par $(1-o(1))\log_2\log H$ bits & $O(\log H)$ states\par $\log_2\log H+O(1)$ bits \\
+$0<b-a<1$ (narrow) & $\Theta(\log\log H)$ labels\par $\log_2\log\log H+O(1)$ bits & $\Omega(H^{1-(b-a)})$ states\par $(1-(b-a))\log_2 H-O(1)$ bits & $2^{O(\log H)}$ states\par $O(\log H)$ bits \\
+\bottomrule
+\end{tabular}
+\caption{Power-law offline versus clocked memory at horizon scale $H\asymp\delta^{-1/b}$ ($\delta\downarrow 0$), separating label counts, persistent states, and bits across lower and upper columns.}\label{tab:pl-regimes}
+\end{table}
+
+\paragraph{Design takeaway.}
+On binary inputs, sliding windows are optimal only up to moderate horizons (or small $N=1$ RC parameters when avoiding lookup tables). For small slack~$\delta$, exposing a sublinear periodic clock cuts persistent RC state bits doubly exponentially, sharing one global clock across $N\ge 2$ copies pays $M(\delta)$ once, and transported histogram buckets replace $O(H)$-bit power-law windows by $O(\log H)$ bits at the price of a small shared weight vector.

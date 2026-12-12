@@ -1,0 +1,8 @@
+(set-logic QF_NRA)
+(define-fun ab ((x Real)) Real (ite (< x 0) (- x) x))
+(declare-const b Real)
+(declare-const g Real)
+(assert (= b (/ 1 4)))
+(assert (= g 2))
+(assert (> (ab (- (* g g) (* 2 g b))) 1))
+(check-sat)

@@ -1,0 +1,252 @@
+[
+  {
+    "model": "uncertain_gain",
+    "labels": 1,
+    "radius": "1/2",
+    "centers": [
+      "1/2"
+    ]
+  },
+  {
+    "model": "uncertain_gain",
+    "labels": 2,
+    "radius": "1/3",
+    "centers": [
+      "1/3",
+      "2/3"
+    ]
+  },
+  {
+    "model": "uncertain_gain",
+    "labels": 3,
+    "radius": "2/7",
+    "centers": [
+      "2/7",
+      "4/7",
+      "5/7"
+    ]
+  },
+  {
+    "model": "uncertain_gain",
+    "labels": 4,
+    "radius": "4/15",
+    "centers": [
+      "4/15",
+      "8/15",
+      "2/3",
+      "11/15"
+    ]
+  },
+  {
+    "model": "uncertain_gain",
+    "labels": 5,
+    "radius": "8/31",
+    "centers": [
+      "8/31",
+      "16/31",
+      "20/31",
+      "22/31",
+      "23/31"
+    ]
+  },
+  {
+    "model": "uncertain_gain",
+    "labels": 6,
+    "radius": "16/63",
+    "centers": [
+      "16/63",
+      "32/63",
+      "40/63",
+      "44/63",
+      "46/63",
+      "47/63"
+    ]
+  },
+  {
+    "model": "uncertain_gain",
+    "labels": 8,
+    "radius": "64/255",
+    "centers": [
+      "64/255",
+      "128/255",
+      "32/51",
+      "176/255",
+      "184/255",
+      "188/255",
+      "38/51",
+      "191/255"
+    ]
+  },
+  {
+    "model": "uncertain_gain",
+    "labels": 11,
+    "radius": "512/2047",
+    "centers": [
+      "512/2047",
+      "1024/2047",
+      "1280/2047",
+      "1408/2047",
+      "64/89",
+      "1504/2047",
+      "1520/2047",
+      "1528/2047",
+      "1532/2047",
+      "1534/2047",
+      "1535/2047"
+    ]
+  },
+  {
+    "model": "uncertain_gain",
+    "labels": 16,
+    "radius": "16384/65535",
+    "centers": [
+      "16384/65535",
+      "32768/65535",
+      "8192/13107",
+      "45056/65535",
+      "47104/65535",
+      "48128/65535",
+      "9728/13107",
+      "48896/65535",
+      "49024/65535",
+      "49088/65535",
+      "9824/13107",
+      "49136/65535",
+      "49144/65535",
+      "49148/65535",
+      "9830/13107",
+      "49151/65535"
+    ]
+  },
+  {
+    "model": "additive_sensor",
+    "labels": 1,
+    "radius": "1/2",
+    "centers": [
+      "1/2"
+    ]
+  },
+  {
+    "model": "additive_sensor",
+    "labels": 2,
+    "radius": "7/20",
+    "centers": [
+      "7/20",
+      "13/20"
+    ]
+  },
+  {
+    "model": "additive_sensor",
+    "labels": 3,
+    "radius": "3/10",
+    "centers": [
+      "3/10",
+      "1/2",
+      "7/10"
+    ]
+  },
+  {
+    "model": "additive_sensor",
+    "labels": 4,
+    "radius": "11/40",
+    "centers": [
+      "11/40",
+      "17/40",
+      "23/40",
+      "29/40"
+    ]
+  },
+  {
+    "model": "additive_sensor",
+    "labels": 5,
+    "radius": "13/50",
+    "centers": [
+      "13/50",
+      "19/50",
+      "1/2",
+      "31/50",
+      "37/50"
+    ]
+  },
+  {
+    "model": "additive_sensor",
+    "labels": 6,
+    "radius": "1/4",
+    "centers": [
+      "1/4",
+      "7/20",
+      "9/20",
+      "11/20",
+      "13/20",
+      "3/4"
+    ]
+  },
+  {
+    "model": "additive_sensor",
+    "labels": 8,
+    "radius": "19/80",
+    "centers": [
+      "19/80",
+      "5/16",
+      "31/80",
+      "37/80",
+      "43/80",
+      "49/80",
+      "11/16",
+      "61/80"
+    ]
+  },
+  {
+    "model": "correlated_loads",
+    "labels": 1,
+    "radius": "1",
+    "centers": [
+      "0"
+    ]
+  },
+  {
+    "model": "correlated_loads",
+    "labels": 2,
+    "radius": "17/32",
+    "centers": [
+      "-15/32",
+      "15/32"
+    ]
+  },
+  {
+    "model": "correlated_loads",
+    "labels": 3,
+    "radius": "3/8",
+    "centers": [
+      "-5/8",
+      "0",
+      "5/8"
+    ]
+  },
+  {
+    "model": "correlated_loads",
+    "labels": 4,
+    "radius": "19/64",
+    "centers": [
+      "-45/64",
+      "-15/64",
+      "15/64",
+      "45/64"
+    ]
+  },
+  {
+    "model": "correlated_loads",
+    "labels": 8,
+    "radius": "23/128",
+    "centers": [
+      "-105/128",
+      "-75/128",
+      "-45/128",
+      "-15/128",
+      "15/128",
+      "45/128",
+      "75/128",
+      "105/128"
+    ]
+  }
+]

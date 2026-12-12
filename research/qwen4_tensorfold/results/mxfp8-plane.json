@@ -1,0 +1,212 @@
+[
+  {
+    "layer": 0,
+    "codes": 25427968,
+    "scale_bytes": 794624,
+    "packed_code_bytes": 23417880,
+    "exceptional_groups": 373784
+  },
+  {
+    "layer": 1,
+    "codes": 25427968,
+    "scale_bytes": 794624,
+    "packed_code_bytes": 23496072,
+    "exceptional_groups": 451976
+  },
+  {
+    "layer": 10,
+    "codes": 25427968,
+    "scale_bytes": 794624,
+    "packed_code_bytes": 23416838,
+    "exceptional_groups": 372742
+  },
+  {
+    "layer": 12,
+    "codes": 25427968,
+    "scale_bytes": 794624,
+    "packed_code_bytes": 23419306,
+    "exceptional_groups": 375210
+  },
+  {
+    "layer": 13,
+    "codes": 25427968,
+    "scale_bytes": 794624,
+    "packed_code_bytes": 23411451,
+    "exceptional_groups": 367355
+  },
+  {
+    "layer": 14,
+    "codes": 25427968,
+    "scale_bytes": 794624,
+    "packed_code_bytes": 23445690,
+    "exceptional_groups": 401594
+  },
+  {
+    "layer": 16,
+    "codes": 25427968,
+    "scale_bytes": 794624,
+    "packed_code_bytes": 23468680,
+    "exceptional_groups": 424584
+  },
+  {
+    "layer": 17,
+    "codes": 25427968,
+    "scale_bytes": 794624,
+    "packed_code_bytes": 23470184,
+    "exceptional_groups": 426088
+  },
+  {
+    "layer": 18,
+    "codes": 25427968,
+    "scale_bytes": 794624,
+    "packed_code_bytes": 23441128,
+    "exceptional_groups": 397032
+  },
+  {
+    "layer": 2,
+    "codes": 25427968,
+    "scale_bytes": 794624,
+    "packed_code_bytes": 23408739,
+    "exceptional_groups": 364643
+  },
+  {
+    "layer": 20,
+    "codes": 25427968,
+    "scale_bytes": 794624,
+    "packed_code_bytes": 23444716,
+    "exceptional_groups": 400620
+  },
+  {
+    "layer": 21,
+    "codes": 25427968,
+    "scale_bytes": 794624,
+    "packed_code_bytes": 23452702,
+    "exceptional_groups": 408606
+  },
+  {
+    "layer": 22,
+    "codes": 25427968,
+    "scale_bytes": 794624,
+    "packed_code_bytes": 23455866,
+    "exceptional_groups": 411770
+  },
+  {
+    "layer": 24,
+    "codes": 25427968,
+    "scale_bytes": 794624,
+    "packed_code_bytes": 23485265,
+    "exceptional_groups": 441169
+  },
+  {
+    "layer": 25,
+    "codes": 25427968,
+    "scale_bytes": 794624,
+    "packed_code_bytes": 23455234,
+    "exceptional_groups": 411138
+  },
+  {
+    "layer": 26,
+    "codes": 25427968,
+    "scale_bytes": 794624,
+    "packed_code_bytes": 23426347,
+    "exceptional_groups": 382251
+  },
+  {
+    "layer": 28,
+    "codes": 25427968,
+    "scale_bytes": 794624,
+    "packed_code_bytes": 23435100,
+    "exceptional_groups": 391004
+  },
+  {
+    "layer": 29,
+    "codes": 25427968,
+    "scale_bytes": 794624,
+    "packed_code_bytes": 23426162,
+    "exceptional_groups": 382066
+  },
+  {
+    "layer": 30,
+    "codes": 25427968,
+    "scale_bytes": 794624,
+    "packed_code_bytes": 23491582,
+    "exceptional_groups": 447486
+  },
+  {
+    "layer": 32,
+    "codes": 25427968,
+    "scale_bytes": 794624,
+    "packed_code_bytes": 23499741,
+    "exceptional_groups": 455645
+  },
+  {
+    "layer": 33,
+    "codes": 25427968,
+    "scale_bytes": 794624,
+    "packed_code_bytes": 23422103,
+    "exceptional_groups": 378007
+  },
+  {
+    "layer": 34,
+    "codes": 25427968,
+    "scale_bytes": 794624,
+    "packed_code_bytes": 23491172,
+    "exceptional_groups": 447076
+  },
+  {
+    "layer": 36,
+    "codes": 25427968,
+    "scale_bytes": 794624,
+    "packed_code_bytes": 23504835,
+    "exceptional_groups": 460739
+  },
+  {
+    "layer": 37,
+    "codes": 25427968,
+    "scale_bytes": 794624,
+    "packed_code_bytes": 23456731,
+    "exceptional_groups": 412635
+  },
+  {
+    "layer": 38,
+    "codes": 25427968,
+    "scale_bytes": 794624,
+    "packed_code_bytes": 23541022,
+    "exceptional_groups": 496926
+  },
+  {
+    "layer": 4,
+    "codes": 25427968,
+    "scale_bytes": 794624,
+    "packed_code_bytes": 23501276,
+    "exceptional_groups": 457180
+  },
+  {
+    "layer": 5,
+    "codes": 25427968,
+    "scale_bytes": 794624,
+    "packed_code_bytes": 23429020,
+    "exceptional_groups": 384924
+  },
+  {
+    "layer": 6,
+    "codes": 25427968,
+    "scale_bytes": 794624,
+    "packed_code_bytes": 23443517,
+    "exceptional_groups": 399421
+  },
+  {
+    "layer": 8,
+    "codes": 25427968,
+    "scale_bytes": 794624,
+    "packed_code_bytes": 23427573,
+    "exceptional_groups": 383477
+  },
+  {
+    "layer": 9,
+    "codes": 25427968,
+    "scale_bytes": 794624,
+    "packed_code_bytes": 23417920,
+    "exceptional_groups": 373824
+  }
+]

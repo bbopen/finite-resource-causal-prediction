@@ -1,0 +1,8 @@
+(set-logic QF_NRA)
+(declare-const rho Real) (declare-const budget Real) (declare-const tail Real)
+(declare-const old Real) (declare-const new Real) (declare-const delta Real)
+(assert (and (>= rho 0) (< rho 1) (>= budget 0) (>= tail 0) (<= 0 old)
+             (<= old (+ tail budget)) (<= new (+ (* rho old) delta))
+             (<= 0 delta) (<= delta (* (- 1 rho) budget))))
+(assert (> new (+ (* rho tail) budget)))
+(check-sat)

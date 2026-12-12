@@ -1,0 +1,21 @@
+{
+  "z3": {
+    "reprojection_projected_single_direction": "unsat",
+    "reprojection_unit_energy_diagonal": "unsat",
+    "reprojection_first_neighbor_product": "unsat",
+    "reprojection_second_neighbor_product": "unsat",
+    "reprojection_diag_max": "unsat",
+    "reprojection_absolute_band_bounds": "unsat",
+    "reprojection_gershgorin_radii": "unsat",
+    "reprojection_verified_relative_premise": "unsat",
+    "reprojection_roundoff_spectral_margin": "unsat",
+    "reprojection_unit_energy_alone_counterexample": "sat"
+  },
+  "exact_delta": "25/88",
+  "exact_kappa_upper": "113/63",
+  "u": "1/8388608",
+  "rounded_delta_upper": "1759223184621841/6192449487634432",
+  "rounded_delta_decimal": 0.2840916487304088,
+  "rounded_kappa_upper": "7951672672256273/4433226303012591",
+  "rounded_kappa_decimal": 1.793653679906376
+}

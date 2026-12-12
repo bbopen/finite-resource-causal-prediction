@@ -1,0 +1,38 @@
+{
+  "z3_version": "4.13.3.0",
+  "queries": {
+    "fixed_budget": {
+      "result": "unsat"
+    },
+    "horn_cone": {
+      "result": "unsat",
+      "answer": "(and (= bad\n        (or (exists ((x!1 Real) (x!2 Real))\n              (! (and (>= (+ x!1 x!2) 0.0)\n                      (<= (+ x!1 (* (- 1.0) x!2)) 0.0)\n                      (not (<= x!1 x!2)))\n                 :weight 0))\n            (exists ((x!1 Real) (x!2 Real))\n              (! (and (>= (+ x!1 x!2) 0.0)\n                      (<= (+ x!1 (* (- 1.0) x!2)) 0.0)\n                      (not (<= (* (- 1.0) x!2) x!1)))\n                 :weight 0))))\n     (forall ((A Real) (B Real))\n       (! (= (R A B) (and (>= (+ A B) 0.0) (<= (+ A (* (- 1.0) B)) 0.0)))\n          :weight 0)))"
+    },
+    "horn_path": {
+      "result": "unsat",
+      "answer": "(and (= bad\n        (exists ((x!1 Real) (x!2 Real))\n          (! (and (>= (+ x!1 (* (- 1.0) x!2)) 0.0) (not (<= x!2 x!1)))\n             :weight 0)))\n     (forall ((A Real) (B Real))\n       (! (= (W A B) (>= (+ A (* (- 1.0) B)) 0.0)) :weight 0)))"
+    },
+    "horn_rounded_horizon": {
+      "result": "unsat",
+      "answer": "(and (= bad\n        (or (exists ((x!1 Real) (x!2 Real) (x!3 Real))\n              (! (and (<= (+ x!1 (* (- 1.0) x!2) (* (- 1.0) x!3)) 0.0)\n                      (>= (+ x!1 x!2 x!3) 0.0)\n                      (not (<= (+ (* (- 1.0) x!2) (* (- 1.0) x!3)) x!1)))\n                 :weight 0))\n            (exists ((x!1 Real) (x!2 Real) (x!3 Real))\n              (! (and (<= (+ x!1 (* (- 1.0) x!2) (* (- 1.0) x!3)) 0.0)\n                      (>= (+ x!1 x!2 x!3) 0.0)\n                      (not (<= x!1 (+ x!2 x!3))))\n                 :weight 0))))\n     (forall ((A Real) (B Real) (C Real))\n       (! (= (dyn A B C)\n             (and (<= (+ A (* (- 1.0) B) (* (- 1.0) C)) 0.0) (>= (+ A B C) 0.0)))\n          :weight 0)))"
+    },
+    "mesh_prefix_lower": {
+      "result": "unsat"
+    },
+    "no_decay_counterexample": {
+      "result": "sat"
+    },
+    "nonlinear_edge_bounds": {
+      "result": "unsat"
+    },
+    "signed_path_counterexample": {
+      "result": "sat"
+    },
+    "thomas_pivot": {
+      "result": "unsat"
+    },
+    "variable_gain_weight": {
+      "result": "unsat"
+    }
+  }
+}

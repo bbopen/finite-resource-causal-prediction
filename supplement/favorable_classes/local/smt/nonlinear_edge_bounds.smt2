@@ -1,0 +1,8 @@
+(set-logic QF_NRA)
+(define-fun clip ((x Real) (w Real)) Real (ite (< x (- w)) (- w) (ite (> x w) w x)))
+(declare-const x Real) (declare-const z Real) (declare-const w Real)
+(declare-const a Real) (declare-const c Real)
+(assert (and (<= x z) (>= w 0) (> a 0) (>= c 0)))
+(define-fun dy () Real (+ (* a (- z x)) (* c (- (clip z w) (clip x w)))))
+(assert (or (< dy (* a (- z x))) (> dy (* (+ a c) (- z x)))))
+(check-sat)

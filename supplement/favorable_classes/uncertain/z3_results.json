@@ -1,0 +1,69 @@
+{
+  "z3_version": "4.13.3.0",
+  "queries": {
+    "binary_output_complement": {
+      "result": "unsat"
+    },
+    "capped_suffix_is_good": {
+      "result": "unsat"
+    },
+    "d_telescoping": {
+      "result": "unsat"
+    },
+    "five_symbols_all_poles_all_starts": {
+      "result": "unsat"
+    },
+    "fixed_ceiling_after_ones_switch": {
+      "result": "unsat"
+    },
+    "hidden_pole_floor": {
+      "result": "unsat"
+    },
+    "horn_all_suffix_widths": {
+      "result": "unsat",
+      "answer": "(and (= bad\n        (exists ((x!1 Real) (x!2 Real) (x!3 Real))\n          (! (and (>= (+ x!2 (* (- 1.0) x!3) (* (- 1.0) x!1)) (- (/ 1.0 4.0)))\n                  (<= (+ x!2 (* (- 1.0) x!3) (* (- 1.0) x!1)) (- (/ 1.0 4.0)))\n                  (not (= x!1 (+ (/ 1.0 4.0) x!2 (* (- 1.0) x!3)))))\n             :weight 0)))\n     (forall ((A Real) (B Real) (C Real) (D Real))\n       (! (= (R A B C D)\n             (and (>= (+ A (* (- 1.0) C) (* (- 1.0) D)) (- (/ 1.0 4.0)))\n                  (<= (+ A (* (- 1.0) C) (* (- 1.0) D)) (- (/ 1.0 4.0)))))\n          :weight 0)))"
+    },
+    "large_pole_breaks_monotone_counterexample": {
+      "result": "sat"
+    },
+    "machine14_all_outputs": {
+      "result": "unsat"
+    },
+    "machine14_all_transitions": {
+      "result": "unsat"
+    },
+    "machine14_at_floor_counterexample": {
+      "result": "sat"
+    },
+    "machine14_initial": {
+      "result": "unsat"
+    },
+    "matched_suffix_is_good": {
+      "result": "unsat"
+    },
+    "midpoint_every_admissible_output": {
+      "result": "unsat"
+    },
+    "older_weights_order_base": {
+      "result": "unsat"
+    },
+    "older_weights_order_induction": {
+      "result": "unsat"
+    },
+    "parameter_pair_nonstrict_induction": {
+      "result": "unsat"
+    },
+    "prior_match_threshold_equivalence": {
+      "result": "unsat"
+    },
+    "pumping_finite_conflict": {
+      "result": "unsat"
+    },
+    "suffix_width_symbolic_step": {
+      "result": "unsat"
+    },
+    "threshold_persists_all_later": {
+      "result": "unsat"
+    }
+  }
+}

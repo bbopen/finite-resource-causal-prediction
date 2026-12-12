@@ -1,0 +1,104 @@
+\section{Empirical Highlights, Verification Corpus, Scope, and Open Questions}\label{sec:evidence-scope}\label{sec:verification-scope}
+
+We conclude the main text with representative live PDE and verification benchmarks, exact Lean~4 and SMT verification counts, explicit scope and trust boundaries, and seven unresolved problems. Complete experimental tables (Tables~\ref{tab:heat3d}--\ref{tab:hybrid-composition}), solver protocols, fairness disclosures, and theorem-by-theorem correspondence indices appear in Appendix~\ref{app:eval-correspondence}.
+
+\subsection{Representative empirical runs}\label{sec:eval-highlights}
+
+Live CPU/GPU measurements executed on an isolated $20$-core \texttt{aarch64} workstation ($120.28\text{ GiB}$ RAM) with an \texttt{NVIDIA RTX Spark N1X} GPU under a uniform $180\text{ s}$ cold-process timeout (\texttt{qvbs-verify/\allowbreak sota\_bench.py}, \texttt{heat3d-verify/}). Table~\ref{tab:app-summary} gathers the seven flagship application regimes alongside Figures~\ref{fig:heat3d-par2}--\ref{fig:shootout}, contrasting streaming memory and throughput, sparse lattice reads, million-state 3D diffusion, infinite-state \texttt{p53} chemical master equations, large QVBS/CME campaigns ($241/243$ strict passes across $51/51$ cached families, rejecting $24/24$ adversarial negative controls and keeping strict \texttt{ERROR} rejection on the two malformed raw \texttt{mdp/boxworld} JANI inputs), and head-to-head cold-process runs against Storm~2.0.0~\cite{hensel2022} and Modest \texttt{mcsta}~v3.1.315~\cite{hartmannshermanns2014}.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}%
+>{\raggedright\arraybackslash}p{.205\linewidth}%
+>{\raggedright\arraybackslash}p{.15\linewidth}%
+>{\raggedright\arraybackslash}p{.12\linewidth}%
+>{\raggedright\arraybackslash}p{.235\linewidth}%
+>{\raggedright\arraybackslash}p{.22\linewidth}@{}}
+\toprule
+Domain / Benchmark & Scale & Theory link & Verified accuracy / bound & Runtime \& comparison \\
+\midrule
+Streaming power law (\texttt{PL[2,3]}, $H=2048$) & $H=2{,}048$ lags ($\delta=10^{-3}$) & Thms.~\ref{thm:rand-upper}, \ref{thm:computable-decoders} & excess $\le 2.18{\times}10^{-4}$ (\texttt{RandMax}), $7.58{\times}10^{-8}$ (\texttt{TransportQ}) & $345$ b @ $124.0$~kt/s ($5.9\times$ less mem, $4.3\times$ faster vs.\ window) \\
+Sparse local sensing (screened lattice) & $2^{40}$ sites ($265$-row support) & Cor.~\ref{prop:sparse-residual} & $\le 0.009481$ ($22$ reads) vs.\ $\ge 0.010002$ ($21$ reads) & Exact rational witness; $0$ global matrix solves \\
+3D diffusion (\texttt{HEAT05} / \texttt{HETERO100}) & $N=10^6$ states ($t\in[0,40]$) & Thm.~\ref{thm:ode-multistep-continuous} & width $3.25{\times}10^{-5}$ / $1.94{\times}10^{-5}$ (encloses ARCH-COMP) & $52.93\text{ s}$ / $62.62\text{ s}$ GPU ($2.21\times$ / $2.16\times$ vs.\ 20-core CPU) \\
+Infinite CME (\texttt{ctmc/p53/Steady1}) & Countable lattice ($224^3$ box) & App.~\ref{app:qual-lra-inf} & $[0.0242666514,\allowbreak 0.0242666954]$ (width $<4.4{\times}10^{-8}$) & $4.36\text{ s}$ CPU shell check (disclosed GPU proposal $592.6\text{ s}$/$436.4\text{ s}$) \\
+Large MDP \& symbolic (\texttt{tireworld}, \texttt{exploding}, \texttt{bluetooth}) & $9.17\text{M}$ / $511\text{k}$ / $5.37{\times}10^8$ states & App.~\ref{app:qual-lra-inf} & exact $1458/3125$ (\texttt{exploding.10}); $[2,8229]$ (\texttt{bluetooth}) & $21.67\text{ s}$ / $44.61\text{ s}$ from-scratch / $1.26\text{ s}$ ($18.4\times$ vs.\ Storm DD) \\
+33-case QComp/QVBS cold shootout & $33$ cold-process instances & Sec.~\ref{sec:operators}, App.~\ref{app:operators-numerics} & $33/33$ \texttt{OK}, $24/24$ exact, $24/24$ neg.\ controls rejected & $14.04\text{ s}$ PAR-2 vs.\ $138.71\text{ s}$ sound Storm ($2.02\times$ solve median) \\
+Exact GPU top-$k$ screening, block-max \& lossless coding & $151\text{k}$--$262\text{k}$\newline$\times(1\text{k}$--$5.4\text{k})$ & Thm.~\ref{thm:exact-argmax-pruning}, Prop.~\ref{prop:gpu-top-k-soundness}, Tabs.~\ref{tab:int8-lm-head}--\ref{tab:llm-boundaries} & $0$-ULP exact ($18/18$ SGLang, $129\text{M}$ DeltaNet); $0$ ovf. & $+13.0\%$ \texttt{Qwen4} SGLang ($39.68\text{ tok/s}$), $-0.43\text{ GiB}$ \texttt{Inkling}; \texttt{NWC} \texttt{FP8} $+65\%$ boundary \\
+\bottomrule
+\end{tabular}
+\caption{Applications and measured performance across streaming decoders (Table~\ref{tab:benchmark}), local lattice sensing (\S\ref{sec:spatial-sensing}), 3D linear PDEs (Table~\ref{tab:heat3d}), infinite CMEs and large QVBS models (Table~\ref{tab:qvbs-bulk}), and the 33-case shootout (Tables~\ref{tab:shootout-summary}--\ref{tab:shootout-full}).}\label{tab:app-summary}
+\end{table}
+
+\input{figures/heat3d_par2_figure}
+
+\input{figures/shootout_figure}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}%
+>{\raggedright\arraybackslash}p{.23\linewidth}%
+>{\raggedright\arraybackslash}p{.43\linewidth}%
+>{\raggedright\arraybackslash}p{.28\linewidth}@{}}
+\toprule
+Benchmark / Check & Observed comparator discrepancy & Directed-rounded operator outcome \\
+\midrule
+\texttt{haddad-monmege} ($N=100,300$) & \texttt{storm2\_default} halts at $3.221{\times}10^{17}$ and $4.348{\times}10^{16}$ (true $1.901{\times}10^{30}$, $3.056{\times}10^{90}$); sound modes time out & Verified enclosure in $1.39\text{ s}$ and $1.32\text{ s}$ (within exact bounds) \\
+5 LRA CTMCs (\texttt{cluster}, \texttt{fms}, \texttt{kanban}, \texttt{polling}, \texttt{tandem}) & \texttt{storm2\_sound} returns scalars outside exact Storm-rational stationary brackets on $5/5$ cases (drift $2.86{\times}10^{-10}$ to $1.59{\times}10^{-5}$) & Passes $5/5$ exact row brackets via Eq.~\eqref{eq:stationary-bias} flow cancellation \\
+\texttt{nand} ($40,4$) \& \texttt{coupon.5-2} & ARM64 \texttt{mcsta} (without x86 \texttt{-{-}fpu Safe}) slips outside exact bounds by $2.82{\times}10^{-15}$ and $2.12{\times}10^{-16}$ & Passes $2/2$ exact checks in $7.27\text{ s}$ and $0.42\text{ s}$ \\
+Exactness \& adversarial controls & Negative controls and malformed inputs verified alongside above failure modes & $24/24$ exact checks, $24/24$ negative controls rejected, $2/2$ raw malformed \texttt{boxworld} rejected \\
+\bottomrule
+\end{tabular}
+\caption{Soundness and exactness discrepancies exposed against exact closed-form and Storm-rational oracles on identical \texttt{aarch64} hardware (\S\ref{sec:eval-exactness}).}\label{tab:exactness-failures}
+\end{table}
+
+Full fairness disclosures and bottleneck analyses remain explicit in Section~\ref{sec:eval-exactness} and Table~\ref{tab:hybrid-composition}: \texttt{rabin.10} ($0.12\text{ s}$) and \texttt{blocksworld.10} ($7.81\text{ s}$) replay supplied structural witnesses; \texttt{p53/Steady1} CPU shell replay ($4.36\text{ s}$) checks GPU-proposed bias tables ($592.60\text{ s}$ and $436.35\text{ s}$ outside the trusted check); Python imposes $\sim 0.37\text{ s}$ cold startup on small models; and flat GPU Jacobi trails topological sweeps on \texttt{echoring} and \texttt{ij.20} unless paired with external candidate proposals (Table~\ref{tab:hybrid-composition}).
+
+\subsection{Verification corpus and explicit scope boundaries}\label{sec:verif-corpus}\label{sec:scope-boundaries}
+
+The Lean~4 formalization spans $19$ library modules in \texttt{supplement/terminal/} (Lean~\texttt{4.37.0-rc1} and \texttt{mathlib}; $873$ public and $1{,}159$ total top-level declarations---including $550$ public and $792$ total theorems/lemmas---across $1{,}445$ non-internal kernel constants) together with $2$ companion modules in \texttt{supplement/numerics/} (Lean~\texttt{4.36.0}, \texttt{FloatLib}~\cite{george2026floatlib}, and pure-kernel \texttt{LeanCert}~\cite{radisic2026leancert}; $126$ public top-level declarations---$79$ theorems/lemmas plus $47$ definitions/inductives, $152$ total with private helpers---across $279$ non-internal kernel constants under \texttt{leancert.trust = "kernel"}). Every theorem in both packages builds with zero \texttt{sorry} placeholders, zero custom axioms, and zero \texttt{ofReduceBool}/\texttt{native\_decide} reductions, depending exclusively on standard axioms \texttt{[propext, Classical.choice, Quot.sound]}. Complementing Lean, $105$ Z3~4.13.3~\cite{z3} SMT obligations ($87$ UNSAT, $18$ SAT, Table~\ref{tab:solver} in Appendix~\ref{app:eval-correspondence}), $21$ terminal polyhedral designs, standard-library Python~3.12 rational/streaming verifiers, and CUDA/C++ executables exercise every quantitative table (Table~\ref{tab:repro-quickstart}). Companion suites cover the signed and GPU extensions: \texttt{research/\allowbreak verify\_\allowbreak signed\_\allowbreak operators.py} executes $16{,}960$ rational and series cross-checks across $32$~groups for Section~\ref{sec:signed-pruning}; \texttt{research/\allowbreak spark\_\allowbreak int8\_\allowbreak lm\_\allowbreak head\_\allowbreak kernel.py} and \texttt{bbopen/exact-lm-head}~\cite{bonner2026exactlmhead} benchmark exact $\mathrm{INT8}$ top-$k$ screening and block-max fusion across \texttt{N1X}, \texttt{GB10}, SGLang, and TensorFold; and \texttt{docs/research/qwen4-*.md} with \texttt{research/qwen4\_*/} record the controlled DeltaNet, speculative-head, and \texttt{NWC} $\mathrm{FP8}$ boundary studies.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}%
+>{\raggedright\arraybackslash}p{.25\linewidth}%
+>{\raggedright\arraybackslash}p{.69\linewidth}@{}}
+\toprule
+Verification target & Workspace entry-point command \\
+\midrule
+Lean~4 core ($19$ modules) & \texttt{cd supplement/terminal \&\& lake build} \\
+Lean~4 numerics ($2$ modules) & \texttt{cd supplement/numerics \&\& lake build IEEE754Directed PoissonTaylorCert} \\
+Streaming benchmark & \texttt{python3 supplement/streaming\_benchmark.py} \\
+Z3 SMT suites ($105$ checks) & \texttt{python3 supplement/favorable\_classes/reproduce.py}; \texttt{python3 supplement/closed\_cover/check.py} \\
+\texttt{Heat3D} / \texttt{HETERO100} binaries & \texttt{heat3d-verify/heat3d\_gpu} (\texttt{heat3d\_gpu.cu}) \& \texttt{heat3d-verify/heat3d\_cpu} (\texttt{heat3d\_cpu.cpp}) \\
+QVBS bulk \& 33-case shootout & \texttt{python3 qvbs-verify/bulk\_solve.py}; \texttt{python3 qvbs-verify/sota\_bench.py} \\
+Signed operators \& oscillators ($16{,}960$ checks) & \texttt{python3 research/verify\_signed\_operators.py} \\
+Exact $\mathrm{INT8}$ top-$k$ \& lossless coding & \texttt{python3 research/spark\_int8\_lm\_head\_kernel.py}; \texttt{bbopen/exact-lm-head}~\cite{bonner2026exactlmhead}; \texttt{research/qwen4\_*/} \\
+\bottomrule
+\end{tabular}
+\caption{Workspace commands reproducing Lean~4 builds, Z3/Python suites, PDE runs, and cold-process shootout benchmarks.}\label{tab:repro-quickstart}
+\end{table}
+
+Six structural boundaries delineate scope and remaining unmechanized steps:
+\begin{enumerate}
+\item \emph{Scalar single-parameter restriction.} Main temporal theorems fix one unknown scalar parameter along binary or $[0,1]^*$ streams without stochastic noise, online drift $\theta_t$, or simultaneous multi-parameter coupling~\cite{milanesetempo,milanesevicino,nair2007,liberzon,tarraf}.
+\item \emph{Excess error.} The slack is $\delta=e-E_\infty$ with $E_\infty$ from~\eqref{eq:full-history-radius}. The scalar and supremum-norm results use $E_\infty=D/2$. Known dynamics give $E_\infty=0$.
+\item \emph{Explicit decoder resource separation.} Constructive accounting separates persistent state bits from read-only lookup tables, temporary workspace, and external clocks (Table~\ref{tab:resources} in Appendix~\ref{app:decoders}), exposing the $N\ge 2$ multi-component table amortization threshold (Table~\ref{tab:compositional-amort}).
+\item \emph{Randomized guarantees.} The sketches give pointwise guarantees on fixed streams~\cite{hellmancover1970,hellmancover1971}. Zero-error discrete checkpoints inherit deterministic lower bounds. Theorem~\ref{thm:public-stopping} extends the deterministic bounds to public stopping under~\eqref{eq:uniform-reset}. The separate first-exit calculation concerns the uncapped Morris estimate~\cite{woodruffzhou2021,beneliezer2022}.
+\item \emph{Trusted solver interfaces, compiler lowering, and non-associative hardware reduction order.} Lean~4 verifies abstract $\mathbb{R}$-valued operator inequalities and IEEE-754 \texttt{binary64} mathematical semantics, whereas host/device C++ and CUDA lowering to CPU/PTX machine code relies on unverified compilers~\cite{kohlen2025}. Witness runs (\texttt{rabin.10}, \texttt{blocksworld.10}) replay structural invariants against parsed JANI transitions rather than planning from scratch, and two domain-specific analytical steps remain human-audited rather than formalized in Lean~4: (i)~the Foster--Lyapunov polynomial moment-integrability step ($\mathbb{E}_\pi[W^m]<\infty\implies\pi Q h=0$) linking the unbounded \texttt{p53} generator to countable-state balance~\cite{gupta2014,kuntz2019}, and (ii)~the global event-clock equivalence for \texttt{dtmc/bluetooth} (checked locally over $524{,}288$ transitions plus exact microstep replay). Likewise, Section~\ref{sec:signed-pruning} shows that bit-exact parity against an external floating-point engine requires either reproducing its exact reduction tree (via cancellation probes) or routing near-tied rows through an ambiguity fallback (Proposition~\ref{prop:gpu-top-k-soundness}(3)), and that storage compression translates into wall-clock speedups only when register-resident operand-order decoding costs strictly less than the saved memory transfer (Table~\ref{tab:llm-boundaries}).
+\end{enumerate}
+
+\subsection{Open problems}\label{sec:open-problems}
+
+Seven structural problems remain open:
+\begin{enumerate}
+\item \emph{Unit power-law spread clocked factor.} Tightening unrestricted clocked memory on pure weights $(j+1)^{-z}$ at $b=a+1$ between $\Omega_a(\log H/\log\log H)$ and $O_a(\log H)$ states ($H\asymp\delta^{-1/(a+1)}$, Theorem~\ref{thm:pl-all-regimes}(2)).
+\item \emph{Narrow-spread constant and abstract non-dyadic meshes.} Closing the leading coefficient between $(1-(b-a))\log_2 H$ and $O_{a,b}(\log H)$ for $0<b-a<1$ ($H\asymp\delta^{-1/b}$), and generalizing arbitrary-$P$ six-slot meshes (\texttt{RCFull.PeriodicMesh}) to abstract age ladders (\texttt{AgeLadder}).
+\item \emph{Randomization and continuous inputs.} Which response families without a uniform reset still satisfy Theorem~\ref{thm:public-stopping}? How short can the stopping horizon be, and what changes if failure is evaluated against a single fixed hidden parameter? Other open questions are tight randomized clocked lower bounds for narrow-spread power laws and whether $o((\log(1/\delta))^2)$ online bits suffice for RC on $[0,1]^*$.
+\item \emph{Joint multi-parameter, arbitrary-frequency, and drifting compositions.} Extending the static signed-adjoint and resonant-frequency results of Section~\ref{sec:signed-pruning} to arbitrary frequency intervals $[\omega_1,\omega_2]$, joint $(r,\omega)$ uncertainty, coupled multi-parameter cascades, and time-varying parameters~$\theta_t$.
+\item \emph{Joint lower bound.} Do $N$ power-law filters in the wide-spread regime require \[\Omega_{a,b,N}(H(\log\log H)^{N-1})\] autonomous states? This would match Theorem~\ref{thm:pl-all-regimes}(1) and give a counterpart to Theorem~\ref{thm:rc-product}.
+\item \emph{Hybrid solver wiring, verified GPU codegen, and reduction-order parity.} Connecting external DAG/SCC sweeps and variable pruning directly into single-pass GPU residual verifiers (Table~\ref{tab:hybrid-composition}), linking IEEE-754 Lean specifications to verified PTX/CPU lowering, and formally mechanizing hardware accumulation envelopes, register-order exact unpacking kernels, and cross-engine ambiguity guards (Proposition~\ref{prop:gpu-top-k-soundness}).
+\item \emph{General symbolic MTBDD/BDD operators and infinite-state scaling.} Building a general symbolic MTBDD/BDD linear/Bellman verifier (beyond model-specific reductions such as \texttt{bluetooth}) for structured models like \texttt{consensus.6} and \texttt{ij.20}, mechanizing Foster--Lyapunov polynomial moment integrability in Lean~4, scaling exterior-polynomial LRA solvers to higher-dimensional CMEs, and resolving larger \texttt{exploding-blocksworld} instances (\texttt{.15}, \texttt{.17}), unbounded time horizons (\texttt{cluster/qos4}), and QVBS \texttt{ma}/\texttt{pta} models.
+\end{enumerate}

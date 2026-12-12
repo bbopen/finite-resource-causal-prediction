@@ -1,0 +1,15 @@
+{
+  "horn_mass": {
+    "result": "unsat",
+    "answer": "(and (= bad\n        (exists ((x!1 Real) (x!2 Real))\n          (! (and (>= x!2 0.0)\n                  (<= (+ x!1 x!2) 1.0)\n                  (>= x!1 0.0)\n                  (>= (+ x!1 x!2) 1.0)\n                  (or (not (<= 0.0 x!1))\n                      (not (<= 1.0 (+ x!1 x!2)))\n                      (not (<= 0.0 x!2))\n                      (not (<= (+ x!1 x!2) 1.0))))\n             :weight 0)))\n     (forall ((A Real) (B Real))\n       (! (= (M A B)\n             (and (>= B 0.0) (<= (+ A B) 1.0) (>= A 0.0) (>= (+ A B) 1.0)))\n          :weight 0)))"
+  },
+  "influence_budget": {
+    "result": "unsat"
+  },
+  "three_cell": {
+    "result": "unsat"
+  },
+  "three_cell_attained_counterexample": {
+    "result": "sat"
+  }
+}

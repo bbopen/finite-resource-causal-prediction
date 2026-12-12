@@ -1,0 +1,70 @@
+\section{Constructive Decoders and Streaming Resource Accounting}\label{app:decoders}\label{sec:rational-decoders}\label{sec:streaming-bench}
+
+The asymptotic state bounds of Sections~\ref{sec:positive-filters}--\ref{sec:interfaces} admit explicit finite-precision rational and dyadic realizations separating persistent cross-tick state from immutable lookup tables, temporary arithmetic workspace, external clocks, and per-tick time.
+
+\subsection{Computable \texorpdfstring{$\mathbb{Q}$}{Q}-valued and dyadic table decoders}\label{app:computable-decoders}
+
+\begin{theorem}[Constructive \texorpdfstring{$\mathbb{Q}$}{Q}-valued decoders and dyadic tables]\label{thm:computable-decoders}
+Online exponential-RC and power-law envelopes admit constructive finite-precision implementations at matching persistent state orders (\texttt{ComputableDecoders.lean}):
+\begin{enumerate}
+\item (Lipschitz RC curve and rational \texttt{rcMachineQ}.) For rational endpoints $\ell,h\in\mathbb{Q}$ with $0<\ell<h<1$ and rational slack $\delta\in\mathbb{Q}_{>0}$, each state's upper envelope $z\mapsto\mathrm{upperCurve}(s,z)$ is uniformly $(4/(1-h))$-Lipschitz on $[\ell,h]$ (\texttt{upperCurve\_lipschitz}). Evaluating rational approximations on a uniform $G$-point grid with $G=\lceil 8(h-\ell)/((1-h)\delta)\rceil+1=O_{\ell,h}(1/\delta)$ yields a computable periodic rational checkpoint \texttt{rcMachineQ} (\texttt{rcMachineQ\_exists}) achieving error $D/2+\delta$ in $O_{\ell,h}(\lfloor M(\delta)/P\rfloor+L(\delta))$ states for every $P\ge 1$.
+\item (Phase-indexed dyadic lookup quantization.) Given any clock type~$\mathcal{C}$, $K$-state predictor $A\colon\mathrm{Checkpoint.Machine}\,\mathcal{C}\,(\mathrm{Fin}\,K)\,\mathcal{U}\,\mathbb{R}$, and $[0,1]$-valued readouts achieving error~$e$, \texttt{dyadic\_table\_compression} constructs a lookup map $\mathrm{tbl}\colon\mathcal{C}\to\mathrm{Fin}\,K\to\mathbb{Z}$ storing signed $(p+1)$-bit integers ($p+1=\lceil\log_2(1/\delta)\rceil+2$, $2^{-p}\le\delta$) that incurs total error at most $e+\delta$. Consequently, a phase-independent predictor ($\mathcal{C}=\mathrm{Unit}$) uses $K$ table entries, a generic $P$-periodic predictor ($\mathcal{C}=\mathrm{Fin}\,P$) uses up to $PK$ entries, and unrestricted time ($\mathcal{C}=\mathbb{N}$) yields a finite table only when extra structure eliminates distinct phases.
+\item (Power-law rational decoder \texttt{plMachineQ}.) For $2\le a<b$ and horizon $H\ge 2$ with $(H+1)^{-b}\le\delta/2$, \texttt{plMachineQ} achieves error $D/2+\delta$ in $2^{O_{a,b}(\log H)}$ persistent states while storing an immutable dyadic weight table of at most $n+1=O_{a,b}(\log\log H)$ entries of $p+1=O_{a,b}(\log H)$ bits each ($O_{a,b}(\log H\cdot\log\log H)$ total table bits).
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:resources} separates all four storage and compute components across the constructive predictors, highlighting the structural asymmetry between RC lookup tables ($O(K\log(1/\delta))$ bits unless evaluated on demand) and power-law transported histograms ($O(\log\log H)$ shared weights dot-producted against counters).
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}%
+>{\raggedright\arraybackslash}p{.205\linewidth}%
+>{\raggedright\arraybackslash}p{.225\linewidth}%
+>{\raggedright\arraybackslash}p{.225\linewidth}%
+>{\raggedright\arraybackslash}p{.15\linewidth}%
+>{\raggedright\arraybackslash}p{.11\linewidth}@{}}
+\toprule
+Model / regime & Persistent ckpt bits & Read-only table bits & Workspace & Step time \\
+\midrule
+RC sliding window & $\Theta_{\ell,h}(M(\delta))$ & $O_{\ell,h}(M\log(1/\delta))$ & $1$ rational acc. & $O(M)$ \\
+RC autonomous (det.) & $\Theta_{\ell,h}(\log M(\delta))$ & $O_{\ell,h}(M\log(1/\delta))$ & grid eval / lookup & $O(1/\delta)$ or $O(1)$ \\
+RC periodic ($\mathbb{Q}$ / dyadic) & $O_{\ell,h}(\log(\lfloor M/P\rfloor+L))$ & $O_{\ell,h}(P(\lfloor M/P\rfloor+L)\log(1/\delta))$ & Lipschitz grid eval & $O(1)$ w/ table \\
+RC clocked ($\mathbb{Q}$) & $O_{\ell,h}(\log L(\delta))$ & $O_{\ell,h}(L\log(1/\delta))$ (if periodic) / $0$ eval & Lipschitz grid eval & $O(1/\delta)$ or eval \\
+RC randomized Morris & $O_{\ell,h}(\log(1/\eta)+\log\log M)$ & $0$ (formula) or table & Morris step + golden & $O(1)$ \\
+RC real window ($[0,1]$) & $\Theta_{\ell,h}((\log(1/\delta))^2)$ & $O_{\ell,h}(M\log(1/\delta))$ & $m$-lag quant.\ sum & $O(M)$ \\
+\midrule
+PL sliding window & $\Theta_{a,b}(H)$ & $O_{a,b}(H\log(1/\delta))$ & $H$-lag weight sum & $O(H)$ \\
+PL histogram (dyadic) & $O_{a,b}(\log H)$ & $O_{a,b}(\log H\cdot\log\log H)$ & $n$-term dot prod. & $O(\log\log H)$ \\
+PL randomized sketch & $O_{a,b}(\log(1/\eta)+(\log\log H)^2)$ & $O_{a,b}(\log\log H)$ & $O(\log\log H)$ max & $O(\log\log H)$ \\
+\bottomrule
+\end{tabular}
+\caption{Asymptotic resource decomposition separating persistent checkpoint bits, immutable decoder/weight lookup tables (accounting for phase-indexed $P$-periodic tables vs.\ phase-free weight vectors), temporary workspace, and step time ($M=\max(1,\lceil-\ln\delta\rceil)$, $L=1+\lfloor\log_2 M\rfloor$, $H\asymp\delta^{-1/b}$).}\label{tab:resources}
+\end{table}
+
+\subsection{Executable streaming benchmarks}\label{app:streaming-bench}
+
+Table~\ref{tab:benchmark} compares power-law predictors on the same input streams. At fixed horizon $H=2048$ and $\delta=10^{-3}$, the window stores $2048$ bits. Including lookup tables, \texttt{PL-TransportQ} uses $381+475=856$ bits and \texttt{PL-RandMaxGeom} uses $269+76=345$ bits. Section~\ref{sec:shared-accounting} uses the equal-error comparison at $H=999$ to count storage when several predictors share a table.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Suite & Predictor & $\delta$ & Max excess & Fail rate & Ckpt bits & Table bits & kticks/s \\
+\midrule
+PL $[2,3]$ & \texttt{PL-Window} & $10^{-2}$ & $7.812\times 10^{-3}$ & $0.000$ & $3$ & $0$ & $2523.5$ \\
+PL $[2,3]$ & \texttt{PL-TransportQ} & $10^{-2}$ & $5.127\times 10^{-3}$ & $0.000$ & $33$ & $65$ & $608.2$ \\
+PL $[2,3]$ & \texttt{PL-Window} & $10^{-5}$ & $9.871\times 10^{-6}$ & $0.000$ & $36$ & $0$ & $812.5$ \\
+PL $[2,3]$ & \texttt{PL-TransportQ} & $10^{-5}$ & $6.163\times 10^{-8}$ & $0.000$ & $193$ & $432$ & $133.8$ \\
+\midrule
+PL $[2,3]$ equal-err & \texttt{PL-Window(H=999)} & $10^{-9}$ & $5.000\times 10^{-10}$ & $0.000$ & $999$ & $0$ & $58.5$ \\
+PL $[2,3]$ equal-err & \texttt{PL-TransportQ(H=999)} & $10^{-9}$ & $1.519\times 10^{-13}$ & $0.000$ & $325$ & $792$ & $65.2$ \\
+\midrule
+PL $[2,3]$ fixed-$H$ & \texttt{PL-Window(H=2048)} & $10^{-3}$ & $5.812\times 10^{-11}$ & $0.000$ & $2048$ & $0$ & $29.0$ \\
+PL $[2,3]$ fixed-$H$ & \texttt{PL-TransportQ(H=2048)} & $10^{-3}$ & $7.582\times 10^{-8}$ & $0.000$ & $381$ & $475$ & $39.9$ \\
+PL $[2,3]$ fixed-$H$ & \texttt{PL-RandMaxGeom(H=2048)} & $10^{-3}$ & $2.175\times 10^{-4}$ & $0.000$ & $269$ & $76$ & $124.0$ \\
+\bottomrule
+\end{tabular}
+\caption{Power-law predictors in \texttt{supplement/streaming\_benchmark.py}. The last column reports thousands of updates per second in Python~3.12.}\label{tab:benchmark}
+\end{table}

@@ -1,0 +1,8 @@
+{
+  "queries": 22,
+  "label_bits": 8,
+  "sensor_Q10_max_error": "1/2048",
+  "bounded_error_including_Q10": "5883225759508364061/590295810358705651712",
+  "bound_decimal": 0.009966572108877579,
+  "test_vectors": 102
+}

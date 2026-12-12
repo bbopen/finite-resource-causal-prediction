@@ -1,0 +1,90 @@
+\section{Continuous-Time Operator Enclosures and Verified Numerics}\label{sec:operators}\label{sec:pos-adjoint-ode}\label{sec:verified-operators}
+
+Theorem~\ref{thm:comp-adjoint} uses sparse positive adjoints to bound global error on static networks. We now lift the same principle to high-dimensional continuous-time linear Metzler flows ($y(t)=e^{tA}x_0$ with $x_0$ inside an uncertain box) and show how hardware IEEE-754 directed arithmetic discharges every analytic enclosure premise inside Lean~4's kernel without floating-point assumptions or \texttt{libm} transcendental calls. Auxiliary operator families---Markov cumulative rewards, Bellman/OVI residual repair, Duhamel--Bernstein trajectory slabs, stationary flow balance, and infinite-state CME truncations---appear with full proofs in Appendix~\ref{app:operators-numerics}.
+
+\subsection{Uniformized positive-adjoint box enclosures}\label{sec:unif-ode}
+
+Consider a continuous-time Metzler system on $\mathbb{R}^N$ induced by weighted directed conductances $g_{ij}\ge 0$ ($g_{ii}=0$) and boundary cooling rates $b_i\ge 0$:
+\begin{equation}
+(Av)_i = \sum_{j=1}^N g_{ij}(v_j - v_i) - b_i v_i = -\Bigl(\sum_{l=1}^N g_{il} + b_i\Bigr)v_i + \sum_{j=1}^N g_{ij}v_j\,.
+\label{eq:graph-laplacian}
+\end{equation}
+Fixing any uniformization rate $\mu>0$ obeying $\sum_{j=1}^N g_{ij}+b_i\le\mu$ at every vertex~$i$ defines $P=I+\mu^{-1}A$, proved entrywise nonnegative and row-substochastic ($\sum_j P_{ij}=1-b_i/\mu\le 1$) in \texttt{PositiveAdjointODE.lean} (Table~\ref{tab:corr-part6}). Rather than wrapping $N$-dimensional spatial zonotopes under box initial sets $x_0\in[x_{\mathrm{lo}},x_{\mathrm{hi}}]$ ($\forall i,\ x_{\mathrm{lo},i}\le x_i\le x_{\mathrm{hi},i}$), evolve the nonnegative backward adjoint vector from nonnegative query weights $c\in\mathbb{R}_{\ge 0}^N$:
+\begin{equation}
+w(t) = \mathcal{U}^*_{\mu,t}(c) := \sum_{k=0}^\infty p_k(\mu t)\,(P^\top)^k c\,,\qquad p_k(u):=e^{-u}\frac{u^k}{k!}\,.
+\label{eq:unif-adjoint}
+\end{equation}
+Absolute series convergence and Cauchy multiplication verify entrywise nonnegativity, monotonicity in~$c$, $\ell_1$ contraction ($\|w(t)\|_1\le\|c\|_1$), the semigroup law $\mathcal{U}^*_{\mu,t_1+t_2}(c)=\mathcal{U}^*_{\mu,t_2}(\mathcal{U}^*_{\mu,t_1}(c))$, and exact forward--adjoint duality $\langle w,e^{tA}v\rangle=\langle\mathcal{U}^*_{\mu,t}(w),v\rangle$ (Table~\ref{tab:corr-part6}). Consequently, scalar box extrema collapse onto endpoints:
+\begin{equation}
+\langle w(t), x_{\mathrm{lo}}\rangle \le \langle w(t), x\rangle \le \langle w(t), x_{\mathrm{hi}}\rangle \qquad\forall x\in[x_{\mathrm{lo}},x_{\mathrm{hi}}]\,.
+\label{eq:box-obs}
+\end{equation}
+
+To replace~\eqref{eq:unif-adjoint}--\eqref{eq:box-obs} by finite directed-rounded sweeps across both discrete macro-steps $t_n=nh$ and the continuum $t_n+\tau$ ($\tau\in[0,h]$), set $\mathcal{T}^*_{\mu h,K}(v):=\sum_{k=0}^K p_k(\mu h)(P^\top)^k v$, Poisson remainder $\tau_K(u):=1-\sum_{k=0}^K p_k(u)$, and exact unimodal interval ceiling on $[u_a,u_b]\subset[0,\infty)$:
+\begin{equation}
+p_k^{\max}(u_a,u_b) := \begin{cases}
+p_k(u_a), & k\le u_a\,,\\
+p_k(u_b), & u_b\le k\,,\\
+p_k(k), & u_a < k < u_b\,.
+\end{cases}
+\label{eq:poisson-unimodal}
+\end{equation}
+Derivative signs of $p_k(u)$ verify $p_k(u)\le p_k^{\max}(u_a,u_b)$ everywhere on $[u_a,u_b]$ and $\tau_K(u)\le\tau_K(u_b)$. Transporting a bounded nonnegative residual across macro-steps yields uniform discrete and continuous-time box bounds (Theorem~\ref{thm:ode-multistep-continuous}).
+
+\begin{theorem}[Multi-step and continuous-time adjoint box enclosure]\label{thm:ode-multistep-continuous}
+Let $P\in\mathbb{R}_{\ge 0}^{N\times N}$ obey $\sum_j P_{ij}\le 1$ rowwise, $c,x_{\mathrm{hi}}\in\mathbb{R}_{\ge 0}^N$ with $\max_i x_{\mathrm{hi},i}\le M_0$, and fix $\mu,h\ge 0$ and truncation order $K\in\mathbb{N}$ (\texttt{PositiveAdjointODE.lean}).
+\begin{enumerate}
+\item (Macro-step induction.) Suppose $\{\widehat{w}_n\}_{n\ge 0}\subset\mathbb{R}_{\ge 0}^N$ and $\{r_n\}_{n\ge 0}\subset\mathbb{R}_{\ge 0}$ satisfy $\widehat{w}_0\ge c$, $r_0\ge 0$, $\mathcal{T}^*_{\mu h,K}(\widehat{w}_n)\le \widehat{w}_{n+1}$ coordinatewise, and $r_n + \|\widehat{w}_n\|_1\tau_K(\mu h)\le r_{n+1}$ for all $n\ge 0$. Then at every~$n$, there exists residual $\eta_n\in\mathbb{R}_{\ge 0}^N$ with $\|\eta_n\|_1\le r_n$ and
+\begin{equation}
+w(nh) \le \widehat{w}_n + \eta_n \qquad\text{coordinatewise.}
+\label{eq:multistep-upper}
+\end{equation}
+Dually, if $\{w^{\mathrm{lo}}_n\}_{n\ge 0}\subset\mathbb{R}_{\ge 0}^N$ satisfies $w^{\mathrm{lo}}_0\le c$ and $w^{\mathrm{lo}}_{n+1}\le\mathcal{T}^*_{\mu h,K}(w^{\mathrm{lo}}_n)$, then $w^{\mathrm{lo}}_n\le w(nh)$ everywhere.
+\item (Continuous-time partition peak bound.) Fix macro-step $t_n=nh$, scalar upper moments $s^{\mathrm{hi}}_k \ge \langle (P^\top)^k\widehat{w}_n,x_{\mathrm{hi}}\rangle$ ($0\le k\le K$), and subintervals $\{[u_{a,r},u_{b,r}]\}_{r=0}^R$ ($u_{a,r}\ge 0$) covering $[0,\mu h]$. If $B\in\mathbb{R}$ dominates every cover element,
+\begin{equation}
+\sum_{k=0}^K p_k^{\max}(u_{a,r},u_{b,r})\,s^{\mathrm{hi}}_k + M_0\Bigl(\|\widehat{w}_n\|_1\,\tau_K(u_{b,r}) + r_n\Bigr) \le B \qquad \forall r\in\{0,\dots,R\}\,,
+\label{eq:continuous-partition-ub}
+\end{equation}
+then $\langle w(t_n+\tau),x_{\mathrm{hi}}\rangle \le B$ for every instant $\tau\in[0,h]$ simultaneously.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+At $n\to n+1$, semigroup propagation gives $w((n+1)h)=\mathcal{U}^*_{\mu,h}(w(nh))\le \mathcal{U}^*_{\mu,h}(\widehat{w}_n)+\mathcal{U}^*_{\mu,h}(\eta_n)$. Splitting $\mathcal{U}^*_{\mu,h}(\widehat{w}_n)=\mathcal{T}^*_{\mu h,K}(\widehat{w}_n)+\mathrm{err}_n$ produces $\mathrm{err}_n\ge 0$ with $\|\mathrm{err}_n\|_1\le\|\widehat{w}_n\|_1\tau_K(\mu h)$; defining $\eta_{n+1}:=\mathrm{err}_n+\mathcal{U}^*_{\mu,h}(\eta_n)$ preserves nonnegativity and yields $\|\eta_{n+1}\|_1\le r_{n+1}$ by $\ell_1$ contraction. Dropping truncation tails gives the lower bound. On $t_n+\tau$ with $\mu\tau\in[u_{a,r},u_{b,r}]$, pairing $w(t_n+\tau)=\mathcal{U}^*_{\mu,\tau}(w(t_n))$ against $x_{\mathrm{hi}}\le M_0\mathbf{1}$ separates $\langle\mathcal{T}^*_{\mu\tau,K}(\widehat{w}_n),x_{\mathrm{hi}}\rangle$, the tail $\le M_0\|\widehat{w}_n\|_1\tau_K(u_{b,r})$, and transported residual $\le M_0 r_n$; substituting~\eqref{eq:poisson-unimodal} gives~\eqref{eq:continuous-partition-ub} (\texttt{PositiveAdjointODE.lean}, Table~\ref{tab:corr-part6}). Notably, adaptive branch-and-bound refinement across $[0,\mu h]$ reuses the same $(K+1)$ scalar moments $s^{\mathrm{hi}}_k$ with zero sparse matrix--vector products inside the continuous-time maximization loop.
+\end{proof}
+
+\paragraph{Worked macro-step on \texttt{HEAT05}.}
+On the $N=10^6$-state \texttt{HEAT05} benchmark (Section~\ref{sec:eval-heat3d} and Table~\ref{tab:heat3d}), $t\in[0,40]$ splits into $80$ macro-steps of length $h=0.5$ with uniformized truncation order $K=486$. Starting each macro-step from $\widehat{w}_n$ ($w(0)=e_{x_c}$ at the box center), $K$ sparse matrix--vector products generate both the upward step $\widehat{w}_{n+1}\ge\mathcal{T}^*_{\mu h,K}(\widehat{w}_n)$ and $K+1$ scalar moments $s_k^{\mathrm{hi}}=\langle (P^\top)^k\widehat{w}_n,x_{\mathrm{hi}}\rangle$. Adaptive branch-and-bound then maximizes~\eqref{eq:continuous-partition-ub} across subintervals $[u_{a,r},u_{b,r}]\subset[0,\mu h]$ using only those $487$ scalars, completing upper and lower continuous-time enclosures inside $[0.01005442,0.01008689]$ (width $3.25\times 10^{-5}$) in $52.93\text{ s}$ total GPU time.
+
+\subsection{Discharging operator inequalities in IEEE-754 \texttt{binary64} arithmetic}\label{sec:numerics-bridge}
+
+All $\mathbb{R}$-valued premises in Theorem~\ref{thm:ode-multistep-continuous} are instantiated on CPUs and NVIDIA GPUs via hardware directed rounding (\texttt{FE\_DOWNWARD}/\texttt{FE\_UPWARD}, explicit non-fused CUDA intrinsics \texttt{\_\_dadd\_rd}/\texttt{\_\_dmul\_ru}), formalized in \texttt{supplement/numerics/} across \texttt{IEEE754Directed.lean} (\texttt{FloatLib}~\cite{george2026floatlib}) and \texttt{PoissonTaylorCert.lean} (pure-kernel \texttt{LeanCert}~\cite{radisic2026leancert}, checked under \texttt{leancert.trust = "kernel"} without \texttt{ofReduceBool} or \texttt{native\_decide}). Full theorem specifications reside in Appendix~\ref{app:operators-numerics}; four mechanisms close the specification boundary cleanly:
+\begin{itemize}
+\item \emph{Exact 53-bit scaling and hardware self-checks:} Common-denominator integer scaling keeps rational transition numerators and uniformization rates $<2^{52}$ exact in \texttt{binary64}, bracketing entries within $1$~ULP and checking rounding-mode behavior via unit self-checks.
+\item \emph{Associativity-free sequential and tree CSR reductions:} Real addition is associative whereas directed floating-point reduction order changes endpoints; both sequential CSR sweeps (factored through generic relational fold soundness \texttt{directed\_\allowbreak list\_\allowbreak fold\_\allowbreak sound}) and balanced binary-tree block reductions are proved sound relative to the exact real sum.
+\item \emph{\texttt{libm}-free Taylor exponentials and binary-squaring trees:} Evaluating $e^{-r}$ on $[0,0.5]$ via $26$-term alternating Taylor sums (remainder $<37/10^{36}$) feeds scaled mantissa--exponent intervals \texttt{Scaled\allowbreak Interval64}. To match the actual C++/CUDA range reduction (\texttt{heat3d\_\allowbreak common.hpp:\allowbreak 180--204}) rather than linear recurrence multiplication, inductive tree soundness (\texttt{MulTree}) establishes correctness for arbitrary finite nonnegative multiplication orders, specializing directly to the binary-squaring evaluator \texttt{scaledPowSq}.
+\item \emph{Poisson recurrences and pure-kernel constants:} Directed step recurrences, subnormal guards, mode-anchored QVBS normalization, and concrete constants (\texttt{p53} Michaelis--Menten rates and \texttt{Steady1} margins) verify without external floating-point oracles (full Lean declaration map in Table~\ref{tab:corr-part6-numerics}).
+\end{itemize}
+
+\subsection{Reusable mechanisms versus operator-specific obligations}\label{sec:non-collapse}
+
+Inductive order enclosure and positive-adjoint pairing organize upper bounds across Parts~I--VI, yet neither principle eliminates the model-specific analytic or arithmetic obligations needed by concrete solver families. Table~\ref{tab:non-collapse-boundary} records this exact boundary explicitly.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}%
+>{\raggedright\arraybackslash}p{.18\linewidth}%
+>{\raggedright\arraybackslash}p{.29\linewidth}%
+>{\raggedright\arraybackslash}p{.47\linewidth}@{}}
+\toprule
+Result family & Reusable principle & Additional domain obligation \\
+\midrule
+Uniformized ODE (\S\ref{sec:unif-ode}) & Box duality puts extrema on endpoints; induction tracks nonnegative residuals. & Row-substochastic $P$, semigroup/adjoint pairing, $\ell_1$ contraction, unimodal Poisson weights; continuous bounds require cover partition, bounded upper initial vector, and per-cell moments. \\
+Bellman \& slabs (App.~\ref{app:operators-numerics}) & Order induction covers min/max sweeps, OVI, and repaired super-fixpoints. & Maxima over actions lack a linear adjoint; repair needs actionwise drift; DTMC lower bounds need transience; Duhamel slabs require interval-integrable linear defects and degree-$7$ Bernstein knot velocities. \\
+Stationary \& ranks (App.~\ref{app:operators-numerics}) & Positive averaging bounds stationary means; monotone sweeps bound finite horizons. & Zero-drift cancellation requires summable weighted balance on countable states; qualitative $P_{\max}=1$ needs unit-mass non-goal rows and progress ranks; adaptive interval ranks apply to time-indexed transition laws $Q(t,s,u)$; multi-slab bounds require pathwise first-exit decomposition. \\
+Directed arithmetic (\S\ref{sec:numerics-bridge}) & Sound interval primitives discharge local inequality premises. & Exact 53-bit scaling, intermediate finiteness, sign hypotheses, operation order across non-associative trees, binary-squaring evaluation-order soundness, and Taylor remainders. \\
+Sharp spectral (App.~\ref{app:spatial-spectral}) & Verified spectral radius bounds goal residuals (Eq.~\eqref{eq:goal-residual}). & Sharp $32041/18816$ BitFSAI conditioning needs SPD congruence, Loewner order, and limiting homogeneous Fourier modes; row norms alone do not give exact endpoints. \\
+\bottomrule
+\end{tabular}
+\caption{Exact boundary between reusable order/adjoint mechanisms and specialized analytical or arithmetic premises across operator families (App.~\ref{app:spatial-spectral} and App.~\ref{app:operators-numerics}).}\label{tab:non-collapse-boundary}
+\end{table}

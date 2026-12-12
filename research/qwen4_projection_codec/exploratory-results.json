@@ -1,0 +1,853 @@
+{
+  "device": "NVIDIA GB10",
+  "pytorch": "2.14.1+cu130",
+  "layers": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    20,
+    21,
+    22,
+    24,
+    25,
+    26,
+    28,
+    29,
+    30,
+    32,
+    33,
+    34,
+    36,
+    37,
+    38
+  ],
+  "matrices": [
+    {
+      "layer": 0,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38852352,
+      "literal_tiles": 1820
+    },
+    {
+      "layer": 0,
+      "matrix": "output",
+      "shape": [
+        2048,
+        4096
+      ],
+      "raw_bytes": 16777216,
+      "packed_bytes": 12886080,
+      "literal_tiles": 641
+    },
+    {
+      "layer": 1,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38891968,
+      "literal_tiles": 2439
+    },
+    {
+      "layer": 1,
+      "matrix": "output",
+      "shape": [
+        2048,
+        4096
+      ],
+      "raw_bytes": 16777216,
+      "packed_bytes": 12879616,
+      "literal_tiles": 540
+    },
+    {
+      "layer": 2,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38851200,
+      "literal_tiles": 1802
+    },
+    {
+      "layer": 2,
+      "matrix": "output",
+      "shape": [
+        2048,
+        4096
+      ],
+      "raw_bytes": 16777216,
+      "packed_bytes": 12878336,
+      "literal_tiles": 520
+    },
+    {
+      "layer": 4,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38886976,
+      "literal_tiles": 2361
+    },
+    {
+      "layer": 4,
+      "matrix": "output",
+      "shape": [
+        2048,
+        4096
+      ],
+      "raw_bytes": 16777216,
+      "packed_bytes": 12881216,
+      "literal_tiles": 565
+    },
+    {
+      "layer": 5,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38859840,
+      "literal_tiles": 1937
+    },
+    {
+      "layer": 5,
+      "matrix": "output",
+      "shape": [
+        2048,
+        4096
+      ],
+      "raw_bytes": 16777216,
+      "packed_bytes": 12879040,
+      "literal_tiles": 531
+    },
+    {
+      "layer": 6,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38867968,
+      "literal_tiles": 2064
+    },
+    {
+      "layer": 6,
+      "matrix": "output",
+      "shape": [
+        2048,
+        4096
+      ],
+      "raw_bytes": 16777216,
+      "packed_bytes": 12878272,
+      "literal_tiles": 519
+    },
+    {
+      "layer": 8,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38856640,
+      "literal_tiles": 1887
+    },
+    {
+      "layer": 8,
+      "matrix": "output",
+      "shape": [
+        2048,
+        4096
+      ],
+      "raw_bytes": 16777216,
+      "packed_bytes": 12876992,
+      "literal_tiles": 499
+    },
+    {
+      "layer": 9,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38849728,
+      "literal_tiles": 1779
+    },
+    {
+      "layer": 9,
+      "matrix": "output",
+      "shape": [
+        2048,
+        4096
+      ],
+      "raw_bytes": 16777216,
+      "packed_bytes": 12876928,
+      "literal_tiles": 498
+    },
+    {
+      "layer": 10,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38847616,
+      "literal_tiles": 1746
+    },
+    {
+      "layer": 10,
+      "matrix": "output",
+      "shape": [
+        2048,
+        4096
+      ],
+      "raw_bytes": 16777216,
+      "packed_bytes": 12877440,
+      "literal_tiles": 506
+    },
+    {
+      "layer": 12,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38860352,
+      "literal_tiles": 1945
+    },
+    {
+      "layer": 12,
+      "matrix": "output",
+      "shape": [
+        2048,
+        4096
+      ],
+      "raw_bytes": 16777216,
+      "packed_bytes": 12877248,
+      "literal_tiles": 503
+    },
+    {
+      "layer": 13,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38850112,
+      "literal_tiles": 1785
+    },
+    {
+      "layer": 13,
+      "matrix": "output",
+      "shape": [
+        2048,
+        4096
+      ],
+      "raw_bytes": 16777216,
+      "packed_bytes": 12879488,
+      "literal_tiles": 538
+    },
+    {
+      "layer": 14,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38867712,
+      "literal_tiles": 2060
+    },
+    {
+      "layer": 14,
+      "matrix": "output",
+      "shape": [
+        2048,
+        4096
+      ],
+      "raw_bytes": 16777216,
+      "packed_bytes": 12878720,
+      "literal_tiles": 526
+    },
+    {
+      "layer": 16,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38877696,
+      "literal_tiles": 2216
+    },
+    {
+      "layer": 16,
+      "matrix": "output",
+      "shape": [
+        2048,
+        4096
+      ],
+      "raw_bytes": 16777216,
+      "packed_bytes": 12877888,
+      "literal_tiles": 513
+    },
+    {
+      "layer": 17,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38875456,
+      "literal_tiles": 2181
+    },
+    {
+      "layer": 17,
+      "matrix": "output",
+      "shape": [
+        2048,
+        4096
+      ],
+      "raw_bytes": 16777216,
+      "packed_bytes": 12879872,
+      "literal_tiles": 544
+    },
+    {
+      "layer": 18,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38869376,
+      "literal_tiles": 2086
+    },
+    {
+      "layer": 18,
+      "matrix": "output",
+      "shape": [
+        2048,
+        4096
+      ],
+      "raw_bytes": 16777216,
+      "packed_bytes": 12881408,
+      "literal_tiles": 568
+    },
+    {
+      "layer": 20,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38870848,
+      "literal_tiles": 2109
+    },
+    {
+      "layer": 20,
+      "matrix": "output",
+      "shape": [
+        2048,
+        4096
+      ],
+      "raw_bytes": 16777216,
+      "packed_bytes": 12877440,
+      "literal_tiles": 506
+    },
+    {
+      "layer": 21,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38871936,
+      "literal_tiles": 2126
+    },
+    {
+      "layer": 21,
+      "matrix": "output",
+      "shape": [
+        2048,
+        4096
+      ],
+      "raw_bytes": 16777216,
+      "packed_bytes": 12877312,
+      "literal_tiles": 504
+    },
+    {
+      "layer": 22,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38879040,
+      "literal_tiles": 2237
+    },
+    {
+      "layer": 22,
+      "matrix": "output",
+      "shape": [
+        2048,
+        4096
+      ],
+      "raw_bytes": 16777216,
+      "packed_bytes": 12881600,
+      "literal_tiles": 571
+    },
+    {
+      "layer": 24,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38884672,
+      "literal_tiles": 2325
+    },
+    {
+      "layer": 24,
+      "matrix": "output",
+      "shape": [
+        2048,
+        4096
+      ],
+      "raw_bytes": 16777216,
+      "packed_bytes": 12875200,
+      "literal_tiles": 471
+    },
+    {
+      "layer": 25,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38879360,
+      "literal_tiles": 2242
+    },
+    {
+      "layer": 25,
+      "matrix": "output",
+      "shape": [
+        2048,
+        4096
+      ],
+      "raw_bytes": 16777216,
+      "packed_bytes": 12888128,
+      "literal_tiles": 673
+    },
+    {
+      "layer": 26,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38858752,
+      "literal_tiles": 1920
+    },
+    {
+      "layer": 26,
+      "matrix": "output",
+      "shape": [
+        2048,
+        4096
+      ],
+      "raw_bytes": 16777216,
+      "packed_bytes": 12880640,
+      "literal_tiles": 556
+    },
+    {
+      "layer": 28,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38863168,
+      "literal_tiles": 1989
+    },
+    {
+      "layer": 28,
+      "matrix": "output",
+      "shape": [
+        2048,
+        4096
+      ],
+      "raw_bytes": 16777216,
+      "packed_bytes": 12875840,
+      "literal_tiles": 481
+    },
+    {
+      "layer": 29,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38857472,
+      "literal_tiles": 1900
+    },
+    {
+      "layer": 29,
+      "matrix": "output",
+      "shape": [
+        2048,
+        4096
+      ],
+      "raw_bytes": 16777216,
+      "packed_bytes": 12884160,
+      "literal_tiles": 611
+    },
+    {
+      "layer": 30,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38892352,
+      "literal_tiles": 2445
+    },
+    {
+      "layer": 30,
+      "matrix": "output",
+      "shape": [
+        2048,
+        4096
+      ],
+      "raw_bytes": 16777216,
+      "packed_bytes": 12878336,
+      "literal_tiles": 520
+    },
+    {
+      "layer": 32,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38895936,
+      "literal_tiles": 2501
+    },
+    {
+      "layer": 32,
+      "matrix": "output",
+      "shape": [
+        2048,
+        4096
+      ],
+      "raw_bytes": 16777216,
+      "packed_bytes": 12880896,
+      "literal_tiles": 560
+    },
+    {
+      "layer": 33,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38853888,
+      "literal_tiles": 1844
+    },
+    {
+      "layer": 33,
+      "matrix": "output",
+      "shape": [
+        2048,
+        4096
+      ],
+      "raw_bytes": 16777216,
+      "packed_bytes": 12887744,
+      "literal_tiles": 667
+    },
+    {
+      "layer": 34,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38883136,
+      "literal_tiles": 2301
+    },
+    {
+      "layer": 34,
+      "matrix": "output",
+      "shape": [
+        2048,
+        4096
+      ],
+      "raw_bytes": 16777216,
+      "packed_bytes": 12879104,
+      "literal_tiles": 532
+    },
+    {
+      "layer": 36,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38911040,
+      "literal_tiles": 2737
+    },
+    {
+      "layer": 36,
+      "matrix": "output",
+      "shape": [
+        2048,
+        4096
+      ],
+      "raw_bytes": 16777216,
+      "packed_bytes": 12878656,
+      "literal_tiles": 525
+    },
+    {
+      "layer": 37,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38879296,
+      "literal_tiles": 2241
+    },
+    {
+      "layer": 37,
+      "matrix": "output",
+      "shape": [
+        2048,
+        4096
+      ],
+      "raw_bytes": 16777216,
+      "packed_bytes": 12883584,
+      "literal_tiles": 602
+    },
+    {
+      "layer": 38,
+      "matrix": "input",
+      "shape": [
+        12352,
+        2048
+      ],
+      "raw_bytes": 50593792,
+      "packed_bytes": 38913024,
+      "literal_tiles": 2768
+    },
+    {
+      "layer": 38,
+      "matrix": "output",
+      "shape": [
+        2048,
+        4096
+      ],
+      "raw_bytes": 16777216,
+      "packed_bytes": 12883008,
+      "literal_tiles": 593
+    }
+  ],
+  "parity": {
+    "0-input": {
+      "output_elements": 148224,
+      "native_bit_mismatch_1": 27,
+      "native_bit_mismatch_2": 24,
+      "native_bit_mismatch_4": 21,
+      "native_bit_mismatch_8": 21
+    },
+    "0-output": {
+      "output_elements": 24576,
+      "native_bit_mismatch_1": 4,
+      "native_bit_mismatch_2": 6,
+      "native_bit_mismatch_4": 3,
+      "native_bit_mismatch_8": 4
+    },
+    "20-input": {
+      "output_elements": 148224,
+      "native_bit_mismatch_1": 16,
+      "native_bit_mismatch_2": 15,
+      "native_bit_mismatch_4": 14,
+      "native_bit_mismatch_8": 17
+    },
+    "20-output": {
+      "output_elements": 24576,
+      "native_bit_mismatch_1": 3,
+      "native_bit_mismatch_2": 2,
+      "native_bit_mismatch_4": 3,
+      "native_bit_mismatch_8": 3
+    },
+    "38-input": {
+      "output_elements": 148224,
+      "native_bit_mismatch_1": 25,
+      "native_bit_mismatch_2": 22,
+      "native_bit_mismatch_4": 21,
+      "native_bit_mismatch_8": 19
+    },
+    "38-output": {
+      "output_elements": 24576,
+      "native_bit_mismatch_1": 3,
+      "native_bit_mismatch_2": 4,
+      "native_bit_mismatch_4": 4,
+      "native_bit_mismatch_8": 4
+    }
+  },
+  "screen": {
+    "input": {
+      "certified": 0,
+      "tested": 395264
+    },
+    "output": {
+      "certified": 0,
+      "tested": 65536
+    }
+  },
+  "ms": {
+    "native": [
+      11.204147338867188,
+      13.54589385986328,
+      13.73095703125,
+      13.591148376464844,
+      13.703935241699218,
+      13.566304016113282,
+      13.746067810058594,
+      13.703372192382812,
+      13.58155517578125
+    ],
+    "dense-1": [
+      8.01459197998047,
+      8.09214096069336,
+      10.666432189941407,
+      10.740742492675782,
+      10.771155548095702,
+      10.470738983154297,
+      10.606489562988282,
+      10.513555145263672,
+      10.762432098388672
+    ],
+    "dense-2": [
+      7.790873718261719,
+      7.947007751464843,
+      10.943238067626954,
+      10.853024291992188,
+      10.807711791992187,
+      10.795097351074219,
+      10.843852996826172,
+      10.825702667236328,
+      10.839315032958984
+    ],
+    "dense-4": [
+      7.698079681396484,
+      11.058924865722656,
+      10.885849761962891,
+      10.924639892578124,
+      10.895155334472657,
+      10.897241973876953,
+      10.880435180664062,
+      10.921171569824219,
+      10.862777709960938
+    ],
+    "dense-8": [
+      7.727308654785157,
+      11.130470275878906,
+      11.351411437988281,
+      11.342668914794922,
+      11.40219497680664,
+      11.353177642822265,
+      11.457695770263673,
+      11.376761627197265,
+      11.422720336914063
+    ],
+    "packed-1": [
+      6.864031982421875,
+      9.744338989257812,
+      9.812204742431641,
+      9.869580841064453,
+      9.870764923095702,
+      10.259744262695312,
+      9.864460754394532,
+      9.825267028808593,
+      9.85849609375
+    ],
+    "packed-2": [
+      6.565837097167969,
+      9.287980651855468,
+      9.0840576171875,
+      9.279840087890625,
+      9.397337341308594,
+      10.172825622558594,
+      9.374291229248048,
+      9.379853057861329,
+      9.585254669189453
+    ],
+    "packed-4": [
+      6.550681304931641,
+      8.83916778564453,
+      9.028844451904297,
+      8.982809448242188,
+      8.984524536132813,
+      8.866278076171875,
+      9.01038055419922,
+      8.985049438476562,
+      8.842227172851562
+    ],
+    "packed-8": [
+      6.675334167480469,
+      9.152992248535156,
+      8.861625671386719,
+      8.991577911376954,
+      8.892774200439453,
+      9.021721649169923,
+      8.838623809814454,
+      8.85998077392578,
+      9.05638427734375
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "repository": "bbopen/bitfsai",
+  "git_commit": "79832ee2aad58c37e5cf9ed5aa820c346a2b0d7e",
+  "header_git_blob": "8ea02a6b1d5195ac643fea8b466deb2f2109eed5",
+  "compiler": "c++ (GCC) 16.1.1 20260430",
+  "compile_flags": [
+    "-O2",
+    "-std=c++17",
+    "-fno-fast-math"
+  ],
+  "edge_range": "k / 4096 for integer k = 768 through 1280 inclusive",
+  "directions": "all nonzero signed codes -8 through 7",
+  "edge_values": 513,
+  "accepted_rows": 7695,
+  "rational_coefficient_checks": 23085,
+  "relative_error_limit": "1/8388608",
+  "sha256_of_rows": "a506430550742b7626ab41e1896d59387bba56c7fdba0aae1c25f08d8413c32d"
+}
